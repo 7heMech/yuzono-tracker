@@ -638,6 +638,17 @@
     "nsfw": false
   },
   {
+    "id": "6048846597387652068",
+    "name": "AnimesFHD",
+    "lang": "pt-BR",
+    "baseUrl": "https://animesfhd.net",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.pt.animesfhd",
+    "extName": "AnimesFHD",
+    "extVersion": "16.1",
+    "extVersionCode": 1,
+    "nsfw": false
+  },
+  {
     "id": "8456322126210259639",
     "name": "AnimeSogo",
     "lang": "en",
