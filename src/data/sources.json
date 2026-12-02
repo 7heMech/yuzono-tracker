@@ -3369,8 +3369,8 @@
     "baseUrl": "https://www.wcoanimedub.tv",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.wcoanimedub",
     "extName": "WcoAnimeDub",
-    "extVersion": "14.12",
-    "extVersionCode": 12,
+    "extVersion": "16.13",
+    "extVersionCode": 13,
     "nsfw": false
   },
   {
@@ -3380,8 +3380,8 @@
     "baseUrl": "https://www.wcoanimesub.tv",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.wcoanimesub",
     "extName": "WcoAnimeSub",
-    "extVersion": "14.12",
-    "extVersionCode": 12,
+    "extVersion": "16.13",
+    "extVersionCode": 13,
     "nsfw": false
   },
   {
@@ -3391,8 +3391,8 @@
     "baseUrl": "https://www.wcoforever.net",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.wcoforever",
     "extName": "WcoForever",
-    "extVersion": "14.12",
-    "extVersionCode": 12,
+    "extVersion": "16.13",
+    "extVersionCode": 13,
     "nsfw": false
   },
   {
@@ -3402,8 +3402,8 @@
     "baseUrl": "https://www.wcoflix.tv",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.wcofun",
     "extName": "Wcofun",
-    "extVersion": "14.26",
-    "extVersionCode": 26,
+    "extVersion": "16.27",
+    "extVersionCode": 27,
     "nsfw": false
   },
   {
@@ -3413,8 +3413,8 @@
     "baseUrl": "https://www.wcostream.tv",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.wcostream",
     "extName": "WCOStream",
-    "extVersion": "14.17",
-    "extVersionCode": 17,
+    "extVersion": "16.18",
+    "extVersionCode": 18,
     "nsfw": false
   },
   {
@@ -3424,8 +3424,8 @@
     "baseUrl": "https://www.wco.tv",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.wcotv",
     "extName": "WcoTv",
-    "extVersion": "14.12",
-    "extVersionCode": 12,
+    "extVersion": "16.13",
+    "extVersionCode": 13,
     "nsfw": false
   },
   {
