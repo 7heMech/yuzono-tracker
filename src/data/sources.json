@@ -74,7 +74,8 @@
     "extName": "AniKuro",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "nsfw": true,
+    "removed": "2026-12-03"
   },
   {
     "id": "4361637123039891722",
