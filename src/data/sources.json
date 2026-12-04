@@ -645,8 +645,8 @@
     "baseUrl": "https://animesfhd.net",
     "extPkg": "eu.kanade.tachiyomi.animeextension.pt.animesfhd",
     "extName": "AnimesFHD",
-    "extVersion": "16.1",
-    "extVersionCode": 1,
+    "extVersion": "16.2",
+    "extVersionCode": 2,
     "nsfw": false
   },
   {
@@ -1486,8 +1486,8 @@
     "baseUrl": "https://gotaku.to",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.gotaku",
     "extName": "Gotaku",
-    "extVersion": "16.10",
-    "extVersionCode": 10,
+    "extVersion": "16.11",
+    "extVersionCode": 11,
     "nsfw": true
   },
   {
