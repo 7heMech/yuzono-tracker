@@ -2638,8 +2638,8 @@
     "baseUrl": "https://www.newgrounds.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.newgrounds",
     "extName": "Newgrounds",
-    "extVersion": "14.3",
-    "extVersionCode": 3,
+    "extVersion": "16.4",
+    "extVersionCode": 4,
     "nsfw": true
   },
   {
