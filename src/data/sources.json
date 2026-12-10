@@ -1486,8 +1486,8 @@
     "baseUrl": "https://gotaku.to",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.gotaku",
     "extName": "Gotaku",
-    "extVersion": "16.11",
-    "extVersionCode": 11,
+    "extVersion": "16.12",
+    "extVersionCode": 12,
     "nsfw": true
   },
   {
@@ -2020,9 +2020,9 @@
     "baseUrl": "https://latanime.org",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.latanime",
     "extName": "Latanime",
-    "extVersion": "14.46",
-    "extVersionCode": 46,
-    "nsfw": false
+    "extVersion": "16.47",
+    "extVersionCode": 47,
+    "nsfw": true
   },
   {
     "id": "508651506167756898",
