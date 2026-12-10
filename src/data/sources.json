@@ -8,17 +8,18 @@
     "extName": "123Anime",
     "extVersion": "14.5",
     "extVersionCode": 5,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "1023516189537091690",
     "name": "Anichi",
     "lang": "en",
-    "baseUrl": "https://anichi.to",
+    "baseUrl": "https://anichi.cz",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.anichi",
     "extName": "Anichi",
-    "extVersion": "16.13",
-    "extVersionCode": 13,
+    "extVersion": "16.14",
+    "extVersionCode": 14,
     "nsfw": true
   },
   {
@@ -187,17 +188,18 @@
     "extName": "Anime1.me",
     "extVersion": "14.5",
     "extVersionCode": 5,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "528782559387795213",
     "name": "Anime4Up",
     "lang": "ar",
-    "baseUrl": "https://w1.anime4up.rest",
+    "baseUrl": "https://animee4up.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ar.anime4up",
     "extName": "Anime4up",
-    "extVersion": "14.82",
-    "extVersionCode": 82,
+    "extVersion": "14.83",
+    "extVersionCode": 83,
     "nsfw": false
   },
   {
@@ -231,7 +233,8 @@
     "extName": "AnimeBum",
     "extVersion": "14.24",
     "extVersionCode": 24,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "9099608567050495800",
@@ -292,6 +295,17 @@
     "nsfw": false
   },
   {
+    "id": "8357740258782507555",
+    "name": "AnimeHeaven",
+    "lang": "en",
+    "baseUrl": "https://animeheaven.me",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.en.animeheaven",
+    "extName": "AnimeHeaven",
+    "extVersion": "16.1",
+    "extVersionCode": 1,
+    "nsfw": false
+  },
+  {
     "id": "7117595939095792520",
     "name": "Animeiat",
     "lang": "ar",
@@ -300,7 +314,8 @@
     "extName": "Animeiat",
     "extVersion": "14.2",
     "extVersionCode": 2,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "3757015232925755985",
@@ -354,8 +369,8 @@
     "baseUrl": "https://animekaitv.to",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.kotokai",
     "extName": "AnimeKai (Unoriginal)",
-    "extVersion": "16.13",
-    "extVersionCode": 13,
+    "extVersion": "16.14",
+    "extVersionCode": 14,
     "nsfw": true
   },
   {
@@ -409,8 +424,8 @@
     "baseUrl": "https://animelib.org/ru",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ru.animelib",
     "extName": "Animelib",
-    "extVersion": "14.20",
-    "extVersionCode": 20,
+    "extVersion": "14.21",
+    "extVersionCode": 21,
     "nsfw": true
   },
   {
@@ -422,7 +437,8 @@
     "extName": "AnimeMovil",
     "extVersion": "14.52",
     "extVersionCode": 52,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "1547119562002827048",
@@ -455,7 +471,8 @@
     "extName": "AnimeOnline.Ninja",
     "extVersion": "14.69",
     "extVersionCode": 69,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "8542735178285060053",
@@ -475,8 +492,8 @@
     "baseUrl": "https://animepahe.pw",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.animepahe",
     "extName": "AnimePahe",
-    "extVersion": "16.59",
-    "extVersionCode": 59,
+    "extVersion": "16.60",
+    "extVersionCode": 60,
     "nsfw": true
   },
   {
@@ -516,11 +533,11 @@
     "id": "4435835034990361158",
     "name": "Animerco",
     "lang": "ar",
-    "baseUrl": "https://zeta.animerco.org",
+    "baseUrl": "https://jet.animerco.org",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ar.animerco",
     "extName": "Animerco",
-    "extVersion": "14.61",
-    "extVersionCode": 61,
+    "extVersion": "14.62",
+    "extVersionCode": 62,
     "nsfw": false
   },
   {
@@ -631,11 +648,11 @@
     "id": "1863212142777957799",
     "name": "AnimeSaturn",
     "lang": "it",
-    "baseUrl": "https://animesaturn.net",
+    "baseUrl": "https://www.animesaturn.net",
     "extPkg": "eu.kanade.tachiyomi.animeextension.it.animesaturn",
     "extName": "Anime Saturn",
-    "extVersion": "14.16",
-    "extVersionCode": 16,
+    "extVersion": "14.17",
+    "extVersionCode": 17,
     "nsfw": false
   },
   {
@@ -658,6 +675,17 @@
     "extName": "AnimeSogo",
     "extVersion": "16.13",
     "extVersionCode": 13,
+    "nsfw": true
+  },
+  {
+    "id": "4822448058854680831",
+    "name": "AnimeSuge",
+    "lang": "en",
+    "baseUrl": "https://animesuge.cz",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.en.animesuge",
+    "extName": "AnimeSuge",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
     "nsfw": true
   },
   {
@@ -711,19 +739,19 @@
     "baseUrl": "https://animevost.org",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ru.animevost",
     "extName": "Animevost",
-    "extVersion": "14.11",
-    "extVersionCode": 11,
+    "extVersion": "14.12",
+    "extVersionCode": 12,
     "nsfw": false
   },
   {
     "id": "6851436110983735038",
     "name": "Animevost Mirror",
     "lang": "ru",
-    "baseUrl": "https://v13.vost.pw",
+    "baseUrl": "https://v14.vost.pw",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ru.animevost",
     "extName": "Animevost",
-    "extVersion": "14.11",
-    "extVersionCode": 11,
+    "extVersion": "14.12",
+    "extVersionCode": 12,
     "nsfw": false
   },
   {
@@ -735,7 +763,8 @@
     "extName": "AnimeVostFr",
     "extVersion": "14.3",
     "extVersionCode": 3,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "2012957501886720048",
@@ -746,7 +775,8 @@
     "extName": "AnimeWorld India",
     "extVersion": "14.25",
     "extVersionCode": 25,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "1553651966725515829",
@@ -757,7 +787,8 @@
     "extName": "AnimeWorld India",
     "extVersion": "14.25",
     "extVersionCode": 25,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "8052146309028882026",
@@ -768,7 +799,8 @@
     "extName": "AnimeWorld India",
     "extVersion": "14.25",
     "extVersionCode": 25,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "7823261278652377392",
@@ -779,7 +811,8 @@
     "extName": "AnimeWorld India",
     "extVersion": "14.25",
     "extVersionCode": 25,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "2355355781711866618",
@@ -790,7 +823,8 @@
     "extName": "AnimeWorld India",
     "extVersion": "14.25",
     "extVersionCode": 25,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "2763344039098801472",
@@ -801,7 +835,8 @@
     "extName": "AnimeWorld India",
     "extVersion": "14.25",
     "extVersionCode": 25,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "7406666490782122257",
@@ -812,7 +847,8 @@
     "extName": "AnimeWorld India",
     "extVersion": "14.25",
     "extVersionCode": 25,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "9003594241787941843",
@@ -823,7 +859,8 @@
     "extName": "AnimeWorld India",
     "extVersion": "14.25",
     "extVersionCode": 25,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "8757775099454174589",
@@ -834,7 +871,8 @@
     "extName": "AnimeWorld India",
     "extVersion": "14.25",
     "extVersionCode": 25,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "6601315231151625432",
@@ -879,7 +917,8 @@
     "extName": "AnimeYT.es",
     "extVersion": "14.34",
     "extVersionCode": 34,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "1578760449259207021",
@@ -908,11 +947,11 @@
     "id": "3404118931365067168",
     "name": "AniPM",
     "lang": "en",
-    "baseUrl": "https://ani.pm",
+    "baseUrl": "https://anipm.pk",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.anipm",
     "extName": "AniPM",
-    "extVersion": "16.9",
-    "extVersionCode": 9,
+    "extVersion": "16.10",
+    "extVersionCode": 10,
     "nsfw": true
   },
   {
@@ -945,8 +984,8 @@
     "baseUrl": "https://animewave.to",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.aniwave",
     "extName": "AniWave (Unoriginal)",
-    "extVersion": "16.15",
-    "extVersionCode": 15,
+    "extVersion": "16.16",
+    "extVersionCode": 16,
     "nsfw": true
   },
   {
@@ -958,17 +997,18 @@
     "extName": "AniWaves.ru",
     "extVersion": "16.7",
     "extVersionCode": 7,
-    "nsfw": true
+    "nsfw": true,
+    "removed": "2026-12-10"
   },
   {
     "id": "4565983297271071094",
     "name": "Aniweek",
     "lang": "ko",
-    "baseUrl": "https://aniweek.com",
+    "baseUrl": "https://a101.aniweek.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ko.aniweek",
     "extName": "Aniweek",
-    "extVersion": "14.20",
-    "extVersionCode": 20,
+    "extVersion": "14.21",
+    "extVersionCode": 21,
     "nsfw": false
   },
   {
@@ -1063,11 +1103,11 @@
     "id": "1014227790860730234",
     "name": "AV1Encodes",
     "lang": "en",
-    "baseUrl": "https://av1encodes.com",
+    "baseUrl": "https://animealpha.cc",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.av1encodes",
     "extName": "AV1Encodes",
-    "extVersion": "16.5",
-    "extVersionCode": 5,
+    "extVersion": "16.6",
+    "extVersionCode": 6,
     "nsfw": false
   },
   {
@@ -1115,14 +1155,25 @@
     "nsfw": true
   },
   {
+    "id": "4754747369317005541",
+    "name": "Chikianimation",
+    "lang": "en",
+    "baseUrl": "https://chikianimation.com",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.en.chikianimation",
+    "extName": "Chikianimation",
+    "extVersion": "16.1",
+    "extVersionCode": 1,
+    "nsfw": false
+  },
+  {
     "id": "8639880285552928628",
     "name": "ChineseAnime",
     "lang": "all",
-    "baseUrl": "https://www.chineseanime.in",
+    "baseUrl": "https://chineseanime.in",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.chineseanime",
     "extName": "ChineseAnime",
-    "extVersion": "14.37",
-    "extVersionCode": 37,
+    "extVersion": "14.38",
+    "extVersionCode": 38,
     "nsfw": false
   },
   {
@@ -1152,11 +1203,11 @@
     "id": "661928073480792687",
     "name": "CineCalidad",
     "lang": "es",
-    "baseUrl": "https://www.cinecalidad.ec",
+    "baseUrl": "https://www.cinecalidad.am",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.cinecalidad",
     "extName": "CineCalidad",
-    "extVersion": "14.40",
-    "extVersionCode": 40,
+    "extVersion": "14.41",
+    "extVersionCode": 41,
     "nsfw": false
   },
   {
@@ -1190,7 +1241,8 @@
     "extName": "Cuevana3Ch",
     "extVersion": "14.69",
     "extVersionCode": 69,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "1487248605713977697",
@@ -1246,7 +1298,8 @@
     "extName": "desu-online",
     "extVersion": "14.23",
     "extVersionCode": 23,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "4976463260586484820",
@@ -1323,17 +1376,18 @@
     "extName": "Doramogo",
     "extVersion": "14.22",
     "extVersionCode": 22,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "8402300441936118056",
     "name": "Egy Dead",
     "lang": "ar",
-    "baseUrl": "https://egydead.space",
+    "baseUrl": "https://tv11.egydead.live",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ar.egydead",
     "extName": "Egy Dead",
-    "extVersion": "14.31",
-    "extVersionCode": 31,
+    "extVersion": "14.32",
+    "extVersionCode": 32,
     "nsfw": false
   },
   {
@@ -1345,7 +1399,8 @@
     "extName": "EmpireStreaming",
     "extVersion": "14.31",
     "extVersionCode": 31,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "6683521813386506618",
@@ -1367,7 +1422,8 @@
     "extName": "EstrenosDoramas",
     "extVersion": "14.22",
     "extVersionCode": 22,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "1270541458457028378",
@@ -1378,7 +1434,8 @@
     "extName": "FanPelis",
     "extVersion": "14.27",
     "extVersionCode": 27,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "2519606900652086617",
@@ -1403,6 +1460,17 @@
     "nsfw": false
   },
   {
+    "id": "5264620024545157065",
+    "name": "FlixHub",
+    "lang": "en",
+    "baseUrl": "https://flixhub.net",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.en.flixhub",
+    "extName": "FlixHub",
+    "extVersion": "16.1",
+    "extVersionCode": 1,
+    "nsfw": false
+  },
+  {
     "id": "2400169316701597839",
     "name": "FlixLatam",
     "lang": "es",
@@ -1411,6 +1479,17 @@
     "extName": "FlixLatam",
     "extVersion": "14.31",
     "extVersionCode": 31,
+    "nsfw": false
+  },
+  {
+    "id": "1425651484399947758",
+    "name": "FM FTP",
+    "lang": "bn",
+    "baseUrl": "https://fmftp.net",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.bn.fmftp",
+    "extName": "FM FTP",
+    "extVersion": "16.1",
+    "extVersionCode": 1,
     "nsfw": false
   },
   {
@@ -1505,11 +1584,11 @@
     "id": "1202443264869837465",
     "name": "Hackstore",
     "lang": "es",
-    "baseUrl": "https://www.hackstore.fo",
+    "baseUrl": "https://hackstore.is",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.hackstore",
     "extName": "Hackstore",
-    "extVersion": "14.45",
-    "extVersionCode": 45,
+    "extVersion": "14.46",
+    "extVersionCode": 46,
     "nsfw": false
   },
   {
@@ -1638,11 +1717,11 @@
     "id": "5832452298268268088",
     "name": "HentaiSaturn",
     "lang": "it",
-    "baseUrl": "https://www.hentaisaturn.com",
+    "baseUrl": "https://www.hentaisaturn.tv",
     "extPkg": "eu.kanade.tachiyomi.animeextension.it.hentaisaturn",
     "extName": "Hentai Saturn",
-    "extVersion": "14.6",
-    "extVersionCode": 6,
+    "extVersion": "14.7",
+    "extVersionCode": 7,
     "nsfw": true
   },
   {
@@ -1688,7 +1767,8 @@
     "extName": "HomeCine",
     "extVersion": "14.23",
     "extVersionCode": 23,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "8733115911403916257",
@@ -1856,7 +1936,8 @@
     "extName": "Jkhentai",
     "extVersion": "14.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "nsfw": true,
+    "removed": "2026-12-10"
   },
   {
     "id": "865558085806297637",
@@ -1888,8 +1969,8 @@
     "baseUrl": "https://kartoons.to",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.kartoons",
     "extName": "Kartoons",
-    "extVersion": "16.3",
-    "extVersionCode": 3,
+    "extVersion": "16.4",
+    "extVersionCode": 4,
     "nsfw": false
   },
   {
@@ -1921,8 +2002,8 @@
     "baseUrl": "https://kaa.lt",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.kickassanime",
     "extName": "KickAssAnime",
-    "extVersion": "14.64",
-    "extVersionCode": 64,
+    "extVersion": "14.65",
+    "extVersionCode": 65,
     "nsfw": false
   },
   {
@@ -1954,8 +2035,8 @@
     "baseUrl": "https://kisskh.ovh",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.kisskh",
     "extName": "KissKH",
-    "extVersion": "16.12",
-    "extVersionCode": 12,
+    "extVersion": "16.13",
+    "extVersionCode": 13,
     "nsfw": true
   },
   {
@@ -1973,22 +2054,22 @@
     "id": "4677878836897500878",
     "name": "Kuramanime",
     "lang": "id",
-    "baseUrl": "https://v8.kuramanime.tel",
+    "baseUrl": "https://v20.kuramanime.ing",
     "extPkg": "eu.kanade.tachiyomi.animeextension.id.kuramanime",
     "extName": "Kuramanime",
-    "extVersion": "14.26",
-    "extVersionCode": 26,
+    "extVersion": "14.27",
+    "extVersionCode": 27,
     "nsfw": false
   },
   {
     "id": "2083695115646974607",
     "name": "Kuronime",
     "lang": "id",
-    "baseUrl": "https://tv1.kuronime.vip",
+    "baseUrl": "https://kuronime.sbs",
     "extPkg": "eu.kanade.tachiyomi.animeextension.id.kuronime",
     "extName": "Kuronime",
-    "extVersion": "14.14",
-    "extVersionCode": 14,
+    "extVersion": "14.15",
+    "extVersionCode": 15,
     "nsfw": false
   },
   {
@@ -2006,11 +2087,11 @@
     "id": "5419283741928374105",
     "name": "LaMovie",
     "lang": "es",
-    "baseUrl": "https://la.movie",
+    "baseUrl": "https://lamovie.org",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.lamovie",
     "extName": "LaMovie",
-    "extVersion": "14.31",
-    "extVersionCode": 31,
+    "extVersion": "14.32",
+    "extVersionCode": 32,
     "nsfw": false
   },
   {
@@ -2105,11 +2186,11 @@
     "id": "4812325950703384298",
     "name": "MhdFlix",
     "lang": "es",
-    "baseUrl": "https://ww1.mhdflix.com",
+    "baseUrl": "https://ww2.mhdflix.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.mhdflix",
     "extName": "MhdFlix",
-    "extVersion": "14.27",
-    "extVersionCode": 27,
+    "extVersion": "14.28",
+    "extVersionCode": 28,
     "nsfw": false
   },
   {
@@ -2194,11 +2275,11 @@
     "id": "2828515480418041073",
     "name": "Movies Mod",
     "lang": "en",
-    "baseUrl": "https://moviesmod.zone",
+    "baseUrl": "https://moviesmod.free",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.moviesmod",
     "extName": "MoviesMod",
-    "extVersion": "16.5",
-    "extVersionCode": 5,
+    "extVersion": "16.6",
+    "extVersionCode": 6,
     "nsfw": false
   },
   {
@@ -2266,7 +2347,8 @@
     "extName": "MyKdrama",
     "extVersion": "14.22",
     "extVersionCode": 22,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "4864082317433034574",
@@ -2629,7 +2711,8 @@
     "extName": "NeoNime",
     "extVersion": "14.28",
     "extVersionCode": 28,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "1105406593306973475",
@@ -2713,11 +2796,11 @@
     "id": "2573103800968432770",
     "name": "Oploverz",
     "lang": "id",
-    "baseUrl": "https://oploverz.site",
+    "baseUrl": "https://aku.oploverz.diy",
     "extPkg": "eu.kanade.tachiyomi.animeextension.id.oploverz",
     "extName": "Oploverz",
-    "extVersion": "16.30",
-    "extVersionCode": 30,
+    "extVersion": "16.31",
+    "extVersionCode": 31,
     "nsfw": false
   },
   {
@@ -2790,11 +2873,11 @@
     "id": "4917265654298497443",
     "name": "PelisPlusPh",
     "lang": "es",
-    "baseUrl": "https://www.pelisplushd.la",
+    "baseUrl": "https://pelisplushd.la",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.pelisplusph",
     "extName": "PelisPlusPh",
-    "extVersion": "14.97",
-    "extVersionCode": 97,
+    "extVersion": "14.98",
+    "extVersionCode": 98,
     "nsfw": false
   },
   {
@@ -2806,7 +2889,8 @@
     "extName": "PelisPlusTo",
     "extVersion": "14.97",
     "extVersionCode": 97,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "2457282111412357647",
@@ -2979,44 +3063,44 @@
     "id": "665657603807796138",
     "name": "StreamingUnity (Movie)",
     "lang": "en",
-    "baseUrl": "https://streamingunity.fun",
+    "baseUrl": "https://streamingunity.day",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.streamingcommunity",
     "extName": "StreamingCommunity",
-    "extVersion": "14.25",
-    "extVersionCode": 25,
+    "extVersion": "14.26",
+    "extVersionCode": 26,
     "nsfw": false
   },
   {
     "id": "502708102217708509",
     "name": "StreamingUnity (Movie)",
     "lang": "it",
-    "baseUrl": "https://streamingunity.fun",
+    "baseUrl": "https://streamingunity.day",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.streamingcommunity",
     "extName": "StreamingCommunity",
-    "extVersion": "14.25",
-    "extVersionCode": 25,
+    "extVersion": "14.26",
+    "extVersionCode": 26,
     "nsfw": false
   },
   {
     "id": "349088835984594821",
     "name": "StreamingUnity (Tv)",
     "lang": "en",
-    "baseUrl": "https://streamingunity.fun",
+    "baseUrl": "https://streamingunity.day",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.streamingcommunity",
     "extName": "StreamingCommunity",
-    "extVersion": "14.25",
-    "extVersionCode": 25,
+    "extVersion": "14.26",
+    "extVersionCode": 26,
     "nsfw": false
   },
   {
     "id": "7246470104959245892",
     "name": "StreamingUnity (Tv)",
     "lang": "it",
-    "baseUrl": "https://streamingunity.fun",
+    "baseUrl": "https://streamingunity.day",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.streamingcommunity",
     "extName": "StreamingCommunity",
-    "extVersion": "14.25",
-    "extVersionCode": 25,
+    "extVersion": "14.26",
+    "extVersionCode": 26,
     "nsfw": false
   },
   {
@@ -3117,7 +3201,8 @@
     "extName": "Tiodonghua.com",
     "extVersion": "14.28",
     "extVersionCode": 28,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "754333127542778562",
@@ -3134,11 +3219,11 @@
     "id": "8903679906651673401",
     "name": "Toonitalia",
     "lang": "it",
-    "baseUrl": "https://toonitalia.green",
+    "baseUrl": "https://toonitalia.xyz",
     "extPkg": "eu.kanade.tachiyomi.animeextension.it.toonitalia",
     "extName": "Toonitalia",
-    "extVersion": "14.39",
-    "extVersionCode": 39,
+    "extVersion": "14.40",
+    "extVersionCode": 40,
     "nsfw": false
   },
   {
@@ -3183,7 +3268,8 @@
     "extName": "TR Anime Izle",
     "extVersion": "14.41",
     "extVersionCode": 41,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "5869353240534047560",
@@ -3305,7 +3391,8 @@
     "extName": "VerSeriesOnline",
     "extVersion": "14.23",
     "extVersionCode": 23,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "5371141424049189102",
@@ -3327,17 +3414,18 @@
     "extName": "VoirCartoon",
     "extVersion": "14.22",
     "extVersionCode": 22,
-    "nsfw": true
+    "nsfw": true,
+    "removed": "2026-12-10"
   },
   {
     "id": "8596049504378147571",
     "name": "Vostfree",
     "lang": "fr",
-    "baseUrl": "https://vostfree.ws",
+    "baseUrl": "https://ipv4.vostfree.ws",
     "extPkg": "eu.kanade.tachiyomi.animeextension.fr.vostfree",
     "extName": "Vostfree",
-    "extVersion": "14.44",
-    "extVersionCode": 44,
+    "extVersion": "14.45",
+    "extVersionCode": 45,
     "nsfw": false
   },
   {
@@ -3347,8 +3435,8 @@
     "baseUrl": "https://www.vvvvid.it",
     "extPkg": "eu.kanade.tachiyomi.animeextension.it.vvvvid",
     "extName": "VVVVID",
-    "extVersion": "14.2",
-    "extVersionCode": 2,
+    "extVersion": "16.3",
+    "extVersionCode": 3,
     "nsfw": false
   },
   {
@@ -3444,11 +3532,11 @@
     "id": "8940958730943730988",
     "name": "WIT ANIME",
     "lang": "ar",
-    "baseUrl": "https://witanime.cyou",
+    "baseUrl": "https://www.witanime.net",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ar.witanime",
     "extName": "WIT ANIME",
-    "extVersion": "14.66",
-    "extVersionCode": 66,
+    "extVersion": "14.67",
+    "extVersionCode": 67,
     "nsfw": false
   },
   {
@@ -3526,7 +3614,8 @@
     "extName": "zeroanime",
     "extVersion": "14.17",
     "extVersionCode": 17,
-    "nsfw": false
+    "nsfw": false,
+    "removed": "2026-12-10"
   },
   {
     "id": "7487458127391606163",
@@ -3554,33 +3643,33 @@
     "id": "7363299109912773155",
     "name": "توك توك سينما",
     "lang": "ar",
-    "baseUrl": "https://tuktukhd.com",
+    "baseUrl": "https://www.tuktukcinemas.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ar.tuktukcinema",
     "extName": "Tuktuk Cinema",
-    "extVersion": "14.12",
-    "extVersionCode": 12,
+    "extVersion": "14.13",
+    "extVersionCode": 13,
     "nsfw": false
   },
   {
     "id": "9014633682469494124",
     "name": "سيما ليك",
     "lang": "ar",
-    "baseUrl": "https://m.cimaleek.to",
+    "baseUrl": "https://m.cimaleek.pw",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ar.cimaleek",
     "extName": "Cimaleek",
-    "extVersion": "14.13",
-    "extVersionCode": 13,
+    "extVersion": "14.14",
+    "extVersionCode": 14,
     "nsfw": false
   },
   {
     "id": "4544379135186887077",
     "name": "عرب سيد",
     "lang": "ar",
-    "baseUrl": "https://m.asd.homes",
+    "baseUrl": "https://m.myseed.tv",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ar.arabseed",
     "extName": "Arab Seed",
-    "extVersion": "14.33",
-    "extVersionCode": 33,
+    "extVersion": "14.34",
+    "extVersionCode": 34,
     "nsfw": false
   },
   {
