@@ -12,6 +12,28 @@
     "removed": "2026-12-10"
   },
   {
+    "id": "4451630128151415904",
+    "name": "AgniSYS",
+    "lang": "bn",
+    "baseUrl": "http://182.252.81.180:8096",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.bn.agnisys",
+    "extName": "AgniSYS",
+    "extVersion": "16.2",
+    "extVersionCode": 2,
+    "nsfw": true
+  },
+  {
+    "id": "2688910832866325183",
+    "name": "Amader FTP",
+    "lang": "bn",
+    "baseUrl": "http://amaderftp.net:8096",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.bn.amaderftp",
+    "extName": "Amader FTP",
+    "extVersion": "16.2",
+    "extVersionCode": 2,
+    "nsfw": false
+  },
+  {
     "id": "1023516189537091690",
     "name": "Anichi",
     "lang": "en",
@@ -1144,6 +1166,17 @@
     "nsfw": false
   },
   {
+    "id": "7309731732699516411",
+    "name": "Bijoy",
+    "lang": "bn",
+    "baseUrl": "http://10.20.30.50",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.bn.jellyfinbijoy",
+    "extName": "Bijoy",
+    "extVersion": "16.2",
+    "extVersionCode": 2,
+    "nsfw": false
+  },
+  {
     "id": "1437838328434413410",
     "name": "BLZone",
     "lang": "en",
@@ -1436,6 +1469,17 @@
     "extVersionCode": 27,
     "nsfw": false,
     "removed": "2026-12-10"
+  },
+  {
+    "id": "4178313091122649270",
+    "name": "Fanush",
+    "lang": "bn",
+    "baseUrl": "http://103.132.95.221:8096",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.bn.fanush",
+    "extName": "Fanush",
+    "extVersion": "16.2",
+    "extVersionCode": 2,
+    "nsfw": false
   },
   {
     "id": "2519606900652086617",
@@ -2947,6 +2991,17 @@
     "extVersion": "16.21",
     "extVersionCode": 21,
     "nsfw": true
+  },
+  {
+    "id": "2547646051989995049",
+    "name": "RoarZone",
+    "lang": "bn",
+    "baseUrl": "https://play.roarzone.net",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.bn.roarzone",
+    "extName": "RoarZone",
+    "extVersion": "16.2",
+    "extVersionCode": 2,
+    "nsfw": false
   },
   {
     "id": "9212790518101043860",
