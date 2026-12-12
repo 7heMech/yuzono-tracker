@@ -220,7 +220,7 @@
     "baseUrl": "https://animee4up.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ar.anime4up",
     "extName": "Anime4up",
-    "extVersion": "14.83",
+    "extVersion": "16.83",
     "extVersionCode": 83,
     "nsfw": false
   },
@@ -323,8 +323,8 @@
     "baseUrl": "https://animeheaven.me",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.animeheaven",
     "extName": "AnimeHeaven",
-    "extVersion": "16.1",
-    "extVersionCode": 1,
+    "extVersion": "16.2",
+    "extVersionCode": 2,
     "nsfw": false
   },
   {
@@ -706,8 +706,8 @@
     "baseUrl": "https://animesuge.cz",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.animesuge",
     "extName": "AnimeSuge",
-    "extVersion": "16.12",
-    "extVersionCode": 12,
+    "extVersion": "16.13",
+    "extVersionCode": 13,
     "nsfw": true
   },
   {
@@ -1084,7 +1084,7 @@
     "baseUrl": "https://ww1.asia2tv.pw",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ar.asia2tv",
     "extName": "asia2tv",
-    "extVersion": "14.40",
+    "extVersion": "16.40",
     "extVersionCode": 40,
     "nsfw": false
   },
@@ -1194,8 +1194,8 @@
     "baseUrl": "https://chikianimation.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.chikianimation",
     "extName": "Chikianimation",
-    "extVersion": "16.1",
-    "extVersionCode": 1,
+    "extVersion": "16.2",
+    "extVersionCode": 2,
     "nsfw": false
   },
   {
@@ -1318,7 +1318,7 @@
     "baseUrl": "https://torrentio.strem.fun",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.debridindex",
     "extName": "Debrid Index",
-    "extVersion": "14.3",
+    "extVersion": "16.3",
     "extVersionCode": 3,
     "nsfw": false
   },
@@ -1349,11 +1349,11 @@
     "id": "7603322996207490882",
     "name": "Disney",
     "lang": "all",
-    "baseUrl": "https://net89.cc",
+    "baseUrl": "https://net89.cc/mobile",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.netmirror",
     "extName": "NetMirror",
-    "extVersion": "16.1",
-    "extVersionCode": 1,
+    "extVersion": "16.2",
+    "extVersionCode": 2,
     "nsfw": false
   },
   {
@@ -1829,11 +1829,11 @@
     "id": "6987612825125549417",
     "name": "Hotstar",
     "lang": "all",
-    "baseUrl": "https://net89.cc",
+    "baseUrl": "https://net89.cc/mobile",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.netmirror",
     "extName": "NetMirror",
-    "extVersion": "16.1",
-    "extVersionCode": 1,
+    "extVersion": "16.2",
+    "extVersionCode": 2,
     "nsfw": false
   },
   {
@@ -2230,11 +2230,11 @@
     "id": "2298919224493029286",
     "name": "Marvel",
     "lang": "all",
-    "baseUrl": "https://net89.cc",
+    "baseUrl": "https://net89.cc/mobile",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.netmirror",
     "extName": "NetMirror",
-    "extVersion": "16.1",
-    "extVersionCode": 1,
+    "extVersion": "16.2",
+    "extVersionCode": 2,
     "nsfw": false
   },
   {
@@ -2795,11 +2795,11 @@
     "id": "3283448669051288826",
     "name": "Netflix",
     "lang": "all",
-    "baseUrl": "https://net89.cc",
+    "baseUrl": "https://net89.cc/mobile",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.netmirror",
     "extName": "NetMirror",
-    "extVersion": "16.1",
-    "extVersionCode": 1,
+    "extVersion": "16.2",
+    "extVersionCode": 2,
     "nsfw": false
   },
   {
@@ -2809,8 +2809,8 @@
     "baseUrl": "https://pc.netmovie.site",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.netmovie",
     "extName": "NetMovie",
-    "extVersion": "16.1",
-    "extVersionCode": 1,
+    "extVersion": "16.2",
+    "extVersionCode": 2,
     "nsfw": false
   },
   {
@@ -3017,22 +3017,22 @@
     "id": "8798245974048091402",
     "name": "Pixar",
     "lang": "all",
-    "baseUrl": "https://net89.cc",
+    "baseUrl": "https://net89.cc/mobile",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.netmirror",
     "extName": "NetMirror",
-    "extVersion": "16.1",
-    "extVersionCode": 1,
+    "extVersion": "16.2",
+    "extVersionCode": 2,
     "nsfw": false
   },
   {
     "id": "3005230886814906489",
     "name": "Prime Video",
     "lang": "all",
-    "baseUrl": "https://net89.cc",
+    "baseUrl": "https://net89.cc/mobile",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.netmirror",
     "extName": "NetMirror",
-    "extVersion": "16.1",
-    "extVersionCode": 1,
+    "extVersion": "16.2",
+    "extVersionCode": 2,
     "nsfw": false
   },
   {
@@ -3195,11 +3195,11 @@
     "id": "2941670699342839936",
     "name": "Star Wars",
     "lang": "all",
-    "baseUrl": "https://net89.cc",
+    "baseUrl": "https://net89.cc/mobile",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.netmirror",
     "extName": "NetMirror",
-    "extVersion": "16.1",
-    "extVersionCode": 1,
+    "extVersion": "16.2",
+    "extVersionCode": 2,
     "nsfw": false
   },
   {
@@ -3209,7 +3209,7 @@
     "baseUrl": "https://streamingunity.day",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.streamingcommunity",
     "extName": "StreamingCommunity",
-    "extVersion": "14.26",
+    "extVersion": "16.26",
     "extVersionCode": 26,
     "nsfw": false
   },
@@ -3220,7 +3220,7 @@
     "baseUrl": "https://streamingunity.day",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.streamingcommunity",
     "extName": "StreamingCommunity",
-    "extVersion": "14.26",
+    "extVersion": "16.26",
     "extVersionCode": 26,
     "nsfw": false
   },
@@ -3231,7 +3231,7 @@
     "baseUrl": "https://streamingunity.day",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.streamingcommunity",
     "extName": "StreamingCommunity",
-    "extVersion": "14.26",
+    "extVersion": "16.26",
     "extVersionCode": 26,
     "nsfw": false
   },
@@ -3242,7 +3242,7 @@
     "baseUrl": "https://streamingunity.day",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.streamingcommunity",
     "extName": "StreamingCommunity",
-    "extVersion": "14.26",
+    "extVersion": "16.26",
     "extVersionCode": 26,
     "nsfw": false
   },
@@ -3264,7 +3264,7 @@
     "baseUrl": "https://subsplease.org",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.subsplease",
     "extName": "Subsplease",
-    "extVersion": "14.9",
+    "extVersion": "16.9",
     "extVersionCode": 9,
     "nsfw": false
   },
@@ -3811,7 +3811,7 @@
     "baseUrl": "https://m.myseed.tv",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ar.arabseed",
     "extName": "Arab Seed",
-    "extVersion": "14.34",
+    "extVersion": "16.34",
     "extVersionCode": 34,
     "nsfw": false
   },
