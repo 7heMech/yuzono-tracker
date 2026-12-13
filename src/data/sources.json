@@ -1352,8 +1352,8 @@
     "baseUrl": "https://net89.cc/mobile",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.netmirror",
     "extName": "NetMirror",
-    "extVersion": "16.2",
-    "extVersionCode": 2,
+    "extVersion": "16.3",
+    "extVersionCode": 3,
     "nsfw": false
   },
   {
@@ -1598,7 +1598,7 @@
     "baseUrl": "https://drive.google.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.googledrive",
     "extName": "Google Drive",
-    "extVersion": "14.19",
+    "extVersion": "16.19",
     "extVersionCode": 19,
     "nsfw": false
   },
@@ -1832,8 +1832,8 @@
     "baseUrl": "https://net89.cc/mobile",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.netmirror",
     "extName": "NetMirror",
-    "extVersion": "16.2",
-    "extVersionCode": 2,
+    "extVersion": "16.3",
+    "extVersionCode": 3,
     "nsfw": false
   },
   {
@@ -2233,8 +2233,8 @@
     "baseUrl": "https://net89.cc/mobile",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.netmirror",
     "extName": "NetMirror",
-    "extVersion": "16.2",
-    "extVersionCode": 2,
+    "extVersion": "16.3",
+    "extVersionCode": 3,
     "nsfw": false
   },
   {
@@ -2798,8 +2798,8 @@
     "baseUrl": "https://net89.cc/mobile",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.netmirror",
     "extName": "NetMirror",
-    "extVersion": "16.2",
-    "extVersionCode": 2,
+    "extVersion": "16.3",
+    "extVersionCode": 3,
     "nsfw": false
   },
   {
@@ -3020,8 +3020,8 @@
     "baseUrl": "https://net89.cc/mobile",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.netmirror",
     "extName": "NetMirror",
-    "extVersion": "16.2",
-    "extVersionCode": 2,
+    "extVersion": "16.3",
+    "extVersionCode": 3,
     "nsfw": false
   },
   {
@@ -3031,8 +3031,8 @@
     "baseUrl": "https://net89.cc/mobile",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.netmirror",
     "extName": "NetMirror",
-    "extVersion": "16.2",
-    "extVersionCode": 2,
+    "extVersion": "16.3",
+    "extVersionCode": 3,
     "nsfw": false
   },
   {
@@ -3198,8 +3198,8 @@
     "baseUrl": "https://net89.cc/mobile",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.netmirror",
     "extName": "NetMirror",
-    "extVersion": "16.2",
-    "extVersionCode": 2,
+    "extVersion": "16.3",
+    "extVersionCode": 3,
     "nsfw": false
   },
   {
@@ -3888,7 +3888,7 @@
     "baseUrl": "https://rou.video/home",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.rouvideo",
     "extName": "RouVideo",
-    "extVersion": "14.16",
+    "extVersion": "16.16",
     "extVersionCode": 16,
     "nsfw": true
   },
@@ -3899,7 +3899,7 @@
     "baseUrl": "https://rou.video/home",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.rouvideo",
     "extName": "RouVideo",
-    "extVersion": "14.16",
+    "extVersion": "16.16",
     "extVersionCode": 16,
     "nsfw": true
   },
@@ -3910,7 +3910,7 @@
     "baseUrl": "https://rou.video/home",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.rouvideo",
     "extName": "RouVideo",
-    "extVersion": "14.16",
+    "extVersion": "16.16",
     "extVersionCode": 16,
     "nsfw": true
   },
@@ -3921,7 +3921,7 @@
     "baseUrl": "https://rou.video/home",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.rouvideo",
     "extName": "RouVideo",
-    "extVersion": "14.16",
+    "extVersion": "16.16",
     "extVersionCode": 16,
     "nsfw": true
   }
