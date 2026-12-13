@@ -12,6 +12,17 @@
     "removed": "2026-12-10"
   },
   {
+    "id": "3182148692117841976",
+    "name": "4KHDHub",
+    "lang": "all",
+    "baseUrl": "https://4khdhub.one",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.fourkhdhub",
+    "extName": "4KHDHub",
+    "extVersion": "16.1",
+    "extVersionCode": 1,
+    "nsfw": false
+  },
+  {
     "id": "4451630128151415904",
     "name": "AgniSYS",
     "lang": "bn",
@@ -31,6 +42,17 @@
     "extName": "Amader FTP",
     "extVersion": "16.2",
     "extVersionCode": 2,
+    "nsfw": false
+  },
+  {
+    "id": "1376941743793088814",
+    "name": "AniChan",
+    "lang": "en",
+    "baseUrl": "https://anichan.to",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.en.anichan",
+    "extName": "AniChan",
+    "extVersion": "16.1",
+    "extVersionCode": 1,
     "nsfw": false
   },
   {
@@ -667,6 +689,17 @@
     "removed": "2026-09-29"
   },
   {
+    "id": "2506580508258452219",
+    "name": "AnimeSalt",
+    "lang": "en",
+    "baseUrl": "https://animesalt.me",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.en.animesalt",
+    "extName": "Animesalt",
+    "extVersion": "16.1",
+    "extVersionCode": 1,
+    "nsfw": false
+  },
+  {
     "id": "1863212142777957799",
     "name": "AnimeSaturn",
     "lang": "it",
@@ -941,6 +974,17 @@
     "extVersionCode": 34,
     "nsfw": false,
     "removed": "2026-12-10"
+  },
+  {
+    "id": "4342025866776215131",
+    "name": "Animostream",
+    "lang": "en",
+    "baseUrl": "https://www.animostream.xyz",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.en.animostream",
+    "extName": "Animostream",
+    "extVersion": "16.1",
+    "extVersionCode": 1,
+    "nsfw": false
   },
   {
     "id": "1578760449259207021",
@@ -1424,6 +1468,17 @@
     "removed": "2026-12-10"
   },
   {
+    "id": "4845587833704076862",
+    "name": "Dramanice",
+    "lang": "en",
+    "baseUrl": "https://dramanice.cl",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.en.dramanice",
+    "extName": "Dramanice",
+    "extVersion": "16.1",
+    "extVersionCode": 1,
+    "nsfw": false
+  },
+  {
     "id": "8402300441936118056",
     "name": "Egy Dead",
     "lang": "ar",
@@ -1543,6 +1598,17 @@
     "baseUrl": "https://fmftp.net",
     "extPkg": "eu.kanade.tachiyomi.animeextension.bn.fmftp",
     "extName": "FM FTP",
+    "extVersion": "16.1",
+    "extVersionCode": 1,
+    "nsfw": false
+  },
+  {
+    "id": "2076164030475023198",
+    "name": "Fojik",
+    "lang": "bn",
+    "baseUrl": "https://fojik.site",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.bn.fojik",
+    "extName": "Fojik",
     "extVersion": "16.1",
     "extVersionCode": 1,
     "nsfw": false
@@ -2156,7 +2222,7 @@
     "baseUrl": "https://lamovie.org",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.lamovie",
     "extName": "LaMovie",
-    "extVersion": "14.32",
+    "extVersion": "16.32",
     "extVersionCode": 32,
     "nsfw": false
   },
@@ -3819,10 +3885,10 @@
     "id": "1378291029586884571",
     "name": "فاصل اعلاني",
     "lang": "ar",
-    "baseUrl": "https://www.faselhds.biz",
+    "baseUrl": "https://www.faselhd.cc",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ar.faselhd",
     "extName": "FASELHD",
-    "extVersion": "14.32",
+    "extVersion": "16.32",
     "extVersionCode": 32,
     "nsfw": false
   },
