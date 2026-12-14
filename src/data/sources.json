@@ -3131,8 +3131,8 @@
     "baseUrl": "https://reanime.cz",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.reanime",
     "extName": "Re:ANIME",
-    "extVersion": "16.21",
-    "extVersionCode": 21,
+    "extVersion": "16.22",
+    "extVersionCode": 22,
     "nsfw": true
   },
   {
