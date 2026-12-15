@@ -1084,7 +1084,7 @@
     "baseUrl": "https://aniworld.to",
     "extPkg": "eu.kanade.tachiyomi.animeextension.de.aniworld",
     "extName": "AniWorld",
-    "extVersion": "14.43",
+    "extVersion": "16.43",
     "extVersionCode": 43,
     "nsfw": false
   },
@@ -1407,8 +1407,8 @@
     "baseUrl": "https://docchi.pl",
     "extPkg": "eu.kanade.tachiyomi.animeextension.pl.docchi",
     "extName": "Docchi",
-    "extVersion": "16.20",
-    "extVersionCode": 20,
+    "extVersion": "16.22",
+    "extVersionCode": 22,
     "nsfw": true
   },
   {
@@ -3788,8 +3788,8 @@
     "baseUrl": "https://yfantasy.me",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.yfantasy",
     "extName": "YFantasy",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
