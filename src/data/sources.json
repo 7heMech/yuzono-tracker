@@ -694,9 +694,9 @@
     "lang": "en",
     "baseUrl": "https://animesalt.me",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.animesalt",
-    "extName": "Animesalt",
-    "extVersion": "16.1",
-    "extVersionCode": 1,
+    "extName": "Animesalt (Unoriginal)",
+    "extVersion": "16.2",
+    "extVersionCode": 2,
     "nsfw": false
   },
   {
