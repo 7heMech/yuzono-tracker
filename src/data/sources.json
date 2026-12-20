@@ -62,8 +62,8 @@
     "baseUrl": "https://anichi.cz",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.anichi",
     "extName": "Anichi",
-    "extVersion": "16.14",
-    "extVersionCode": 14,
+    "extVersion": "16.16",
+    "extVersionCode": 16,
     "nsfw": true
   },
   {
@@ -106,8 +106,8 @@
     "baseUrl": "https://anikototv.bz",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.anikoto",
     "extName": "Anikoto",
-    "extVersion": "16.14",
-    "extVersionCode": 14,
+    "extVersion": "16.16",
+    "extVersionCode": 16,
     "nsfw": true
   },
   {
@@ -413,8 +413,8 @@
     "baseUrl": "https://animekaitv.to",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.kotokai",
     "extName": "AnimeKai (Unoriginal)",
-    "extVersion": "16.14",
-    "extVersionCode": 14,
+    "extVersion": "16.16",
+    "extVersionCode": 16,
     "nsfw": true
   },
   {
@@ -706,8 +706,8 @@
     "baseUrl": "https://www.animesaturn.net",
     "extPkg": "eu.kanade.tachiyomi.animeextension.it.animesaturn",
     "extName": "Anime Saturn",
-    "extVersion": "16.18",
-    "extVersionCode": 18,
+    "extVersion": "16.19",
+    "extVersionCode": 19,
     "nsfw": false
   },
   {
@@ -728,8 +728,8 @@
     "baseUrl": "https://animesogo.to",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.animesogo",
     "extName": "AnimeSogo",
-    "extVersion": "16.13",
-    "extVersionCode": 13,
+    "extVersion": "16.15",
+    "extVersionCode": 15,
     "nsfw": true
   },
   {
@@ -739,8 +739,8 @@
     "baseUrl": "https://animesuge.cz",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.animesuge",
     "extName": "AnimeSuge",
-    "extVersion": "16.13",
-    "extVersionCode": 13,
+    "extVersion": "16.15",
+    "extVersionCode": 15,
     "nsfw": true
   },
   {
@@ -1010,14 +1010,553 @@
     "nsfw": false
   },
   {
+    "id": "7143116453239428158",
+    "name": "AniPM",
+    "lang": "af",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "2089903502468081979",
+    "name": "AniPM",
+    "lang": "ak",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "4486285147860227929",
+    "name": "AniPM",
+    "lang": "all",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "1106868769609282246",
+    "name": "AniPM",
+    "lang": "ar",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "2519225277415868591",
+    "name": "AniPM",
+    "lang": "br",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "3422968877688873960",
+    "name": "AniPM",
+    "lang": "ca",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "1359386709347134379",
+    "name": "AniPM",
+    "lang": "ch",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "3146848755986215514",
+    "name": "AniPM",
+    "lang": "cmn",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "8045120446710958724",
+    "name": "AniPM",
+    "lang": "cr",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "5166289260360203113",
+    "name": "AniPM",
+    "lang": "cs",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "2100492688029833926",
+    "name": "AniPM",
+    "lang": "da",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "1691310148869378607",
+    "name": "AniPM",
+    "lang": "de",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "6833924788250313451",
+    "name": "AniPM",
+    "lang": "el",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
     "id": "3404118931365067168",
     "name": "AniPM",
     "lang": "en",
     "baseUrl": "https://anipm.pk",
-    "extPkg": "eu.kanade.tachiyomi.animeextension.en.anipm",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
     "extName": "AniPM",
-    "extVersion": "16.11",
-    "extVersionCode": 11,
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "1478040935124377660",
+    "name": "AniPM",
+    "lang": "es",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "8277099977423242438",
+    "name": "AniPM",
+    "lang": "eu",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "1094009895730496530",
+    "name": "AniPM",
+    "lang": "fa",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "4174971494213890141",
+    "name": "AniPM",
+    "lang": "fi",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "2177431855843475878",
+    "name": "AniPM",
+    "lang": "fil",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "5462371099688326593",
+    "name": "AniPM",
+    "lang": "fr",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "3753360161422736001",
+    "name": "AniPM",
+    "lang": "gl",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "8538023739296753779",
+    "name": "AniPM",
+    "lang": "ha",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "7867799958607939735",
+    "name": "AniPM",
+    "lang": "he",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "7267735863335373469",
+    "name": "AniPM",
+    "lang": "hi",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "3498394012599693202",
+    "name": "AniPM",
+    "lang": "hr",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "7951063715348058032",
+    "name": "AniPM",
+    "lang": "hu",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "8021968394011133611",
+    "name": "AniPM",
+    "lang": "id",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "7326540585913596644",
+    "name": "AniPM",
+    "lang": "it",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "3680549839114602208",
+    "name": "AniPM",
+    "lang": "jv",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "7755187671465492247",
+    "name": "AniPM",
+    "lang": "ko",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "55182239859521682",
+    "name": "AniPM",
+    "lang": "ku",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "4730106174656034788",
+    "name": "AniPM",
+    "lang": "ml",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "321476193183410986",
+    "name": "AniPM",
+    "lang": "ms",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "8203168681703391967",
+    "name": "AniPM",
+    "lang": "new",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "3481348149700792115",
+    "name": "AniPM",
+    "lang": "nl",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "7867324825992023106",
+    "name": "AniPM",
+    "lang": "no",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "3164561857449290351",
+    "name": "AniPM",
+    "lang": "pl",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "4565307729721448084",
+    "name": "AniPM",
+    "lang": "pt",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "893900929707656310",
+    "name": "AniPM",
+    "lang": "ro",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "6708845382769057497",
+    "name": "AniPM",
+    "lang": "ru",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "2459573731017299565",
+    "name": "AniPM",
+    "lang": "sk",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "2214017158551761473",
+    "name": "AniPM",
+    "lang": "sv",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "7113379112565914279",
+    "name": "AniPM",
+    "lang": "ta",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "3074074851079913298",
+    "name": "AniPM",
+    "lang": "te",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "1094450508474751554",
+    "name": "AniPM",
+    "lang": "th",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "5803821250991335522",
+    "name": "AniPM",
+    "lang": "tr",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "1403769669985081696",
+    "name": "AniPM",
+    "lang": "uk",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "4080812972954503175",
+    "name": "AniPM",
+    "lang": "vi",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "7755555978096041325",
+    "name": "AniPM",
+    "lang": "yue",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
+    "nsfw": true
+  },
+  {
+    "id": "6424188495684807788",
+    "name": "AniPM",
+    "lang": "zh",
+    "baseUrl": "https://anipm.pk",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.anipm",
+    "extName": "AniPM",
+    "extVersion": "16.12",
+    "extVersionCode": 12,
     "nsfw": true
   },
   {
@@ -1050,8 +1589,8 @@
     "baseUrl": "https://animewave.to",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.aniwave",
     "extName": "AniWave (Unoriginal)",
-    "extVersion": "16.16",
-    "extVersionCode": 16,
+    "extVersion": "16.18",
+    "extVersionCode": 18,
     "nsfw": true
   },
   {
@@ -1730,8 +2269,8 @@
     "baseUrl": "https://hanime.tv",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.hanime",
     "extName": "hanime.tv",
-    "extVersion": "16.27",
-    "extVersionCode": 27,
+    "extVersion": "16.28",
+    "extVersionCode": 28,
     "nsfw": true
   },
   {
@@ -1786,8 +2325,8 @@
     "baseUrl": "https://www.hentaitorrents.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.hentaitorrent",
     "extName": "Hentai Torrent (Torrent)",
-    "extVersion": "16.7",
-    "extVersionCode": 7,
+    "extVersion": "16.8",
+    "extVersionCode": 8,
     "nsfw": true
   },
   {
@@ -1838,11 +2377,11 @@
     "id": "5832452298268268088",
     "name": "HentaiSaturn",
     "lang": "it",
-    "baseUrl": "https://www.hentaisaturn.tv",
+    "baseUrl": "https://hentaisaturn.tv",
     "extPkg": "eu.kanade.tachiyomi.animeextension.it.hentaisaturn",
     "extName": "Hentai Saturn",
-    "extVersion": "16.8",
-    "extVersionCode": 8,
+    "extVersion": "16.9",
+    "extVersionCode": 9,
     "nsfw": true
   },
   {
@@ -1953,8 +2492,8 @@
     "baseUrl": "https://jav.guru",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.javguru",
     "extName": "Jav Guru",
-    "extVersion": "16.50",
-    "extVersionCode": 50,
+    "extVersion": "16.51",
+    "extVersionCode": 51,
     "nsfw": true
   },
   {
@@ -2920,8 +3459,8 @@
     "baseUrl": "https://nyaa.si",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.nyaatorrent",
     "extName": "Nyaa (Torrent)",
-    "extVersion": "16.8",
-    "extVersionCode": 8,
+    "extVersion": "16.9",
+    "extVersionCode": 9,
     "nsfw": true
   },
   {
@@ -2931,8 +3470,8 @@
     "baseUrl": "https://sukebei.nyaa.si",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.nyaatorrent",
     "extName": "Nyaa (Torrent)",
-    "extVersion": "16.8",
-    "extVersionCode": 8,
+    "extVersion": "16.9",
+    "extVersionCode": 9,
     "nsfw": true
   },
   {
@@ -3091,6 +3630,17 @@
     "nsfw": false
   },
   {
+    "id": "3208952811632821250",
+    "name": "Pornhub",
+    "lang": "en",
+    "baseUrl": "https://www.pornhub.com",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.en.pornhub",
+    "extName": "Pornhub",
+    "extVersion": "16.1",
+    "extVersionCode": 1,
+    "nsfw": true
+  },
+  {
     "id": "3005230886814906489",
     "name": "Prime Video",
     "lang": "all",
@@ -3108,8 +3658,8 @@
     "baseUrl": "https://www.ptorrents.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.ptorrent",
     "extName": "PTorrent (Torrent)",
-    "extVersion": "16.7",
-    "extVersionCode": 7,
+    "extVersion": "16.8",
+    "extVersionCode": 8,
     "nsfw": true
   },
   {
