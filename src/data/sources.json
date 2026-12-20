@@ -580,8 +580,8 @@
     "baseUrl": "https://jet.animerco.org",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ar.animerco",
     "extName": "Animerco",
-    "extVersion": "16.63",
-    "extVersionCode": 63,
+    "extVersion": "16.64",
+    "extVersionCode": 64,
     "nsfw": false
   },
   {
@@ -1485,8 +1485,8 @@
     "baseUrl": "https://tv11.egydead.live",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ar.egydead",
     "extName": "Egy Dead",
-    "extVersion": "16.33",
-    "extVersionCode": 33,
+    "extVersion": "16.34",
+    "extVersionCode": 34,
     "nsfw": false
   },
   {
@@ -3844,8 +3844,8 @@
     "baseUrl": "https://animeblkom.net",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ar.animeblkom",
     "extName": "Anime Blkom",
-    "extVersion": "16.32",
-    "extVersionCode": 32,
+    "extVersion": "16.33",
+    "extVersionCode": 33,
     "nsfw": false
   },
   {
