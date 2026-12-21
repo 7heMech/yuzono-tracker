@@ -2459,8 +2459,8 @@
     "baseUrl": "https://jable.tv",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.jable",
     "extName": "Jable",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -2470,8 +2470,8 @@
     "baseUrl": "https://jable.tv",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.jable",
     "extName": "Jable",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -2481,8 +2481,8 @@
     "baseUrl": "https://jable.tv",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.jable",
     "extName": "Jable",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -4402,11 +4402,11 @@
     "id": "7363299109912773155",
     "name": "توك توك سينما",
     "lang": "ar",
-    "baseUrl": "https://www.tuktukcinemas.com",
+    "baseUrl": "https://tuktukcinema.top",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ar.tuktukcinema",
     "extName": "Tuktuk Cinema",
-    "extVersion": "16.15",
-    "extVersionCode": 15,
+    "extVersion": "16.16",
+    "extVersionCode": 16,
     "nsfw": false
   },
   {
