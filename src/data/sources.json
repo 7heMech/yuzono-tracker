@@ -264,8 +264,8 @@
     "baseUrl": "https://animebalkan.org",
     "extPkg": "eu.kanade.tachiyomi.animeextension.sr.animebalkan",
     "extName": "AnimeBalkan",
-    "extVersion": "16.21",
-    "extVersionCode": 21,
+    "extVersion": "16.22",
+    "extVersionCode": 22,
     "nsfw": false
   },
   {
@@ -380,8 +380,8 @@
     "baseUrl": "https://animeindo.skin",
     "extPkg": "eu.kanade.tachiyomi.animeextension.id.animeindo",
     "extName": "AnimeIndo",
-    "extVersion": "16.34",
-    "extVersionCode": 34,
+    "extVersion": "16.35",
+    "extVersionCode": 35,
     "nsfw": false
   },
   {
@@ -391,8 +391,8 @@
     "baseUrl": "https://animesonline.io",
     "extPkg": "eu.kanade.tachiyomi.animeextension.pt.animeito",
     "extName": "AnimeIto",
-    "extVersion": "16.20",
-    "extVersionCode": 20,
+    "extVersion": "16.21",
+    "extVersionCode": 21,
     "nsfw": false
   },
   {
@@ -424,8 +424,8 @@
     "baseUrl": "https://animekhor.org",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.animekhor",
     "extName": "AnimeKhor",
-    "extVersion": "16.33",
-    "extVersionCode": 33,
+    "extVersion": "16.34",
+    "extVersionCode": 34,
     "nsfw": false
   },
   {
@@ -502,8 +502,8 @@
     "baseUrl": "https://animenosub.to",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.animenosub",
     "extName": "Animenosub",
-    "extVersion": "16.34",
-    "extVersionCode": 34,
+    "extVersion": "16.35",
+    "extVersionCode": 35,
     "nsfw": true
   },
   {
@@ -947,8 +947,8 @@
     "baseUrl": "https://animexin.dev",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.animexin",
     "extName": "AnimeXin",
-    "extVersion": "16.34",
-    "extVersionCode": 34,
+    "extVersion": "16.35",
+    "extVersionCode": 35,
     "nsfw": false
   },
   {
@@ -1700,8 +1700,8 @@
     "baseUrl": "https://asyaanimeleri.top",
     "extPkg": "eu.kanade.tachiyomi.animeextension.tr.asyaanimeleri",
     "extName": "AsyaAnimeleri",
-    "extVersion": "16.29",
-    "extVersionCode": 29,
+    "extVersion": "16.30",
+    "extVersionCode": 30,
     "nsfw": false
   },
   {
@@ -1760,6 +1760,17 @@
     "nsfw": false
   },
   {
+    "id": "2588009398454069423",
+    "name": "Bingr",
+    "lang": "en",
+    "baseUrl": "https://bingr.ac",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.en.bingr",
+    "extName": "Bingr",
+    "extVersion": "16.1",
+    "extVersionCode": 1,
+    "nsfw": true
+  },
+  {
     "id": "1437838328434413410",
     "name": "BLZone",
     "lang": "en",
@@ -1788,8 +1799,8 @@
     "baseUrl": "https://chineseanime.in",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.chineseanime",
     "extName": "ChineseAnime",
-    "extVersion": "16.40",
-    "extVersionCode": 40,
+    "extVersion": "16.41",
+    "extVersionCode": 41,
     "nsfw": false
   },
   {
@@ -1968,8 +1979,8 @@
     "baseUrl": "https://donghuastream.org",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.donghuastream",
     "extName": "DonghuaStream",
-    "extVersion": "16.34",
-    "extVersionCode": 34,
+    "extVersion": "16.35",
+    "extVersionCode": 35,
     "nsfw": false
   },
   {
@@ -2503,8 +2514,8 @@
     "baseUrl": "https://javgg.net",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.javgg",
     "extName": "JavGG",
-    "extVersion": "16.25",
-    "extVersionCode": 25,
+    "extVersion": "16.26",
+    "extVersionCode": 26,
     "nsfw": true
   },
   {
@@ -2794,8 +2805,8 @@
     "baseUrl": "https://lmanime.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.lmanime",
     "extName": "LMAnime",
-    "extVersion": "16.32",
-    "extVersionCode": 32,
+    "extVersion": "16.33",
+    "extVersionCode": 33,
     "nsfw": false
   },
   {
@@ -2816,8 +2827,8 @@
     "baseUrl": "https://luciferdonghua.in",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.luciferdonghua",
     "extName": "LuciferDonghua",
-    "extVersion": "16.30",
-    "extVersionCode": 30,
+    "extVersion": "16.31",
+    "extVersionCode": 31,
     "nsfw": false
   },
   {
@@ -2882,8 +2893,8 @@
     "baseUrl": "https://minioppai.org",
     "extPkg": "eu.kanade.tachiyomi.animeextension.id.minioppai",
     "extName": "MiniOppai",
-    "extVersion": "16.21",
-    "extVersionCode": 21,
+    "extVersion": "16.22",
+    "extVersionCode": 22,
     "nsfw": true
   },
   {
@@ -3039,8 +3050,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3050,8 +3061,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3061,8 +3072,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3072,8 +3083,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3083,8 +3094,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3094,8 +3105,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3105,8 +3116,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3116,8 +3127,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3127,8 +3138,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3138,8 +3149,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3149,8 +3160,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3160,8 +3171,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3171,8 +3182,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3182,8 +3193,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3193,8 +3204,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3204,8 +3215,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3215,8 +3226,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3226,8 +3237,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3237,8 +3248,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3248,8 +3259,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3259,8 +3270,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3270,8 +3281,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3281,8 +3292,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3292,8 +3303,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3303,8 +3314,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3314,8 +3325,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3325,8 +3336,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3336,8 +3347,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3347,8 +3358,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3358,8 +3369,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3369,8 +3380,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3380,8 +3391,8 @@
     "baseUrl": "https://myreadingmanga.info",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.myreadingmanga",
     "extName": "MyReadingManga",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "nsfw": true
   },
   {
@@ -3792,8 +3803,8 @@
     "baseUrl": "https://smartanimes.net",
     "extPkg": "eu.kanade.tachiyomi.animeextension.pt.smartanimes",
     "extName": "SmartAnimes",
-    "extVersion": "16.12",
-    "extVersionCode": 12,
+    "extVersion": "16.13",
+    "extVersionCode": 13,
     "nsfw": true
   },
   {
@@ -3903,8 +3914,8 @@
     "baseUrl": "https://supjav.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.supjav",
     "extName": "SupJav",
-    "extVersion": "16.33",
-    "extVersionCode": 33,
+    "extVersion": "16.34",
+    "extVersionCode": 34,
     "nsfw": true
   },
   {
@@ -3914,8 +3925,8 @@
     "baseUrl": "https://supjav.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.supjav",
     "extName": "SupJav",
-    "extVersion": "16.33",
-    "extVersionCode": 33,
+    "extVersion": "16.34",
+    "extVersionCode": 34,
     "nsfw": true
   },
   {
@@ -3925,8 +3936,8 @@
     "baseUrl": "https://supjav.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.supjav",
     "extName": "SupJav",
-    "extVersion": "16.33",
-    "extVersionCode": 33,
+    "extVersion": "16.34",
+    "extVersionCode": 34,
     "nsfw": true
   },
   {
@@ -4037,8 +4048,8 @@
     "baseUrl": "https://tranimaci.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.tr.tranimeci",
     "extName": "TRAnimeCI",
-    "extVersion": "16.12",
-    "extVersionCode": 12,
+    "extVersion": "16.13",
+    "extVersionCode": 13,
     "nsfw": false
   },
   {
