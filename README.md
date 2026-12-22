@@ -133,18 +133,15 @@ migrations to local D1 before the server starts.
 
 ### Pin the Bun version
 
-Workers Builds ships Bun 1.2.15 by default and does not read the
-`packageManager` field in `package.json`. For Bun the only override is a build
-variable. Set it once, in the Worker's Settings → Build → Build Variables and
-Secrets:
+`package.json` pins Bun to `1.5.0` through `packageManager` and `engines.bun`.
+GitHub Actions workflows read `package.json` via `bun-version-file`, and
+Cloudflare Workers Builds reads `packageManager` directly. If you set
+`BUN_VERSION` in the Worker's Settings → Build → Build Variables and Secrets,
+update it to `1.5.0` or remove it so `packageManager` takes effect:
 
 ```
-BUN_VERSION = 1.4.0
+BUN_VERSION = 1.5.0
 ```
-
-`packageManager` and `engines.bun` are declared in `package.json` all the
-same. They pin every other CI and keep local installs honest, and they are the
-place to look when the build variable needs bumping.
 
 ### Two things Cloudflare cannot do for you
 

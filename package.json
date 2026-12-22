@@ -3,9 +3,9 @@
   "type": "module",
   "version": "0.1.0",
   "private": true,
-  "packageManager": "bun@1.4.0",
+  "packageManager": "bun@1.5.0",
   "engines": {
-    "bun": ">=1.4.0"
+    "bun": ">=1.5.0"
   },
   "scripts": {
     "predev": "bun run db:local",
@@ -36,7 +36,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@cloudflare/workers-types": "^4.20260101.0",
-    "@types/bun": "^1.3.14",
+    "@types/bun": "^1.5.0",
     "drizzle-kit": "^0.31.10",
     "typescript": "^5.9.0",
     "wrangler": "^4.124.0"

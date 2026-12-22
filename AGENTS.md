@@ -4,7 +4,7 @@
 
 **Do not use `node`, `npm`, `npx`, `yarn`, `pnpm`, or `python`/`python3`/`pip`.**
 
-Only `bun` (`>=1.4.0`, `packageManager` in `package.json`) is the package manager and script runner.
+Only `bun` (`>=1.5.0`, `packageManager` in `package.json`) is the package manager and script runner.
 
 | Instead of | Use |
 |---|---|
