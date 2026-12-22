@@ -391,8 +391,8 @@
     "baseUrl": "https://animeindo.skin",
     "extPkg": "eu.kanade.tachiyomi.animeextension.id.animeindo",
     "extName": "AnimeIndo",
-    "extVersion": "16.36",
-    "extVersionCode": 36,
+    "extVersion": "16.37",
+    "extVersionCode": 37,
     "nsfw": false
   },
   {
@@ -2252,6 +2252,17 @@
     "nsfw": false
   },
   {
+    "id": "4588571202311546505",
+    "name": "Fullraces",
+    "lang": "en",
+    "baseUrl": "https://fullraces.com",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.en.fullraces",
+    "extName": "Fullraces",
+    "extVersion": "16.1",
+    "extVersionCode": 1,
+    "nsfw": false
+  },
+  {
     "id": "7920607630206318931",
     "name": "Fun Anime TV",
     "lang": "pt-BR",
@@ -3812,8 +3823,8 @@
     "baseUrl": "https://samatoden.blogspot.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.samatodenvideos",
     "extName": "Samato's Den: Videos",
-    "extVersion": "16.3",
-    "extVersionCode": 3,
+    "extVersion": "16.4",
+    "extVersionCode": 4,
     "nsfw": true
   },
   {
@@ -4350,6 +4361,17 @@
     "extVersion": "16.12",
     "extVersionCode": 12,
     "nsfw": false
+  },
+  {
+    "id": "5721624271368055797",
+    "name": "WatchAnimeZ",
+    "lang": "en",
+    "baseUrl": "https://watchanimez.me",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.en.watchanimez",
+    "extName": "WatchAnimeZ",
+    "extVersion": "16.1",
+    "extVersionCode": 1,
+    "nsfw": true
   },
   {
     "id": "56571030545639789",
