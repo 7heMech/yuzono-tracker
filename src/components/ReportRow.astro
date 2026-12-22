@@ -2,6 +2,7 @@
 import VoteButton from './VoteButton.astro';
 import { hostOf } from '../lib/host';
 import { getSource, langDir, langLabel } from '../lib/sources';
+import type { Rating } from '../lib/rating';
 import {
   CAUSE_LABELS,
   fixedLabel,
@@ -60,12 +61,7 @@ const why = !rebuilt && r.cause && r.cause !== 'other' ? CAUSE_LABELS[r.cause] :
 const redundant = r.cause === 'extractor' && r.stage === 'video';
 const whatBroke = !rebuilt && r.stage && !redundant ? STAGE_FAILURE[r.stage] : null;
 
-/* The catalogue answers for a source that exists, the row only for a request —
-   the same rule the sync and the report page use, so all three agree. Worth
-   saying on the row because a row is not always reached through the board's
-   toggle: /me, a source page and a pasted link all show rows unfiltered, and
-   until now none of them gave any indication. */
-const adult = source ? source.nsfw : r.nsfw;
+const rating: Rating = source ? source.rating : r.rating;
 
 /* A source request's address, which is the one fact the row was missing: every
    request headline reads "Add <name>", so the row said the name twice and the
@@ -120,7 +116,8 @@ const asked = r.kind === 'feature' ? KIND_LABELS.feature : null;
           <span>Filed {relativeAge(r.createdAt)} ago</span>
         )
       }
-      {adult && <span class="adult">18+</span>}
+      {rating === 'mixed' && <span class="rating-mixed">Mixed</span>}
+      {rating === 'nsfw' && <span class="rating-nsfw">NSFW</span>}
       {r.githubIssue && <span class="gh">#{r.githubIssue}</span>}
     </span>
   </a>
@@ -165,9 +162,12 @@ const asked = r.kind === 'feature' ? KIND_LABELS.feature : null;
     color: var(--text-secondary);
     font-size: var(--text-xs);
   }
-  /* Two words on the row are coloured, and both say what they mean without one.
-     18+ is the other; it borrows the same red the dead-source notice uses. */
-  .adult {
+  .rating-mixed {
+    color: var(--mixed);
+    font-weight: var(--weight-medium);
+    font-size: var(--text-xs);
+  }
+  .rating-nsfw {
     color: var(--dead);
     font-weight: var(--weight-medium);
     font-size: var(--text-xs);

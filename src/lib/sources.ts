@@ -1,4 +1,5 @@
 import rawCatalogue from '../data/sources.json';
+import type { Rating } from './rating';
 
 /**
  * One row of src/data/sources.json, exactly as `bun run sync:sources` writes it.
@@ -16,7 +17,7 @@ export type SourceRow = {
   extName: string;
   extVersion: string;
   extVersionCode: number;
-  nsfw: boolean;
+  rating: Rating;
   /**
    * The day the source left the upstream extension index, as `YYYY-MM-DD`.
    * Absent on a live source; stamped by mergeCatalogue in scripts/sync-sources.ts.
@@ -116,14 +117,6 @@ export function withSlugs(rows: SourceRow[]): Source[] {
 
 const all = withSlugs(catalogue);
 
-/**
- * Every catalogue entry, tombstones included.
- *
- * Reports hold a bare `source_id` with no foreign key, so resolution has to
- * cover delisted rows or every report about them loses its name, its page and
- * its place in the 18+ reconcile at once. Read this rather than SOURCES
- * anywhere an existing id must still resolve.
- */
 export const ALL_SOURCES: Source[] = all;
 
 /**
@@ -214,7 +207,7 @@ export const PICKER_ROWS = SOURCES.map((s) => ({
   id: s.id,
   name: s.name,
   lang: s.lang,
-  nsfw: s.nsfw,
+  rating: s.rating,
   extName: s.extName,
   extVersion: s.extVersion,
 }));

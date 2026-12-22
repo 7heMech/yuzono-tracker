@@ -58,6 +58,7 @@ export const POST: APIRoute = async (ctx) => {
       created_at: string;
       updated_at: string;
       reactions?: Record<string, number>;
+      user?: { login?: string } | null;
       pull_request?: unknown;
     };
   };
@@ -73,21 +74,6 @@ export const POST: APIRoute = async (ctx) => {
     return new Response('wrong repo', { status: 202 });
   }
 
-  /* Closed and reopened drive the status; opened is here so an issue filed on
-     GitHub rather than on the board reaches /review at once instead of waiting
-     for the reconcile — the transition table returns "no change" for a newly
-     opened issue, so this populates the queue without touching any status.
-
-     `labeled` and `unlabeled` are here because a label is the only 18+ signal
-     for an issue whose source is not in the catalogue, and dropping the event
-     meant adding the label upstream did nothing at all until the next daily
-     pass — which is precisely the complaint that got them added. The pass they
-     trigger stores the new label set and lets reconcileNsfw act on it; it does
-     not re-classify anything else, so a label added to an issue that already
-     matched a catalogue source correctly changes nothing.
-
-     Title edits stay ignored: they are noisy, they never move a status, and
-     re-deriving a title would fight the moderator who fixed it here. */
   const ACTED_ON = ['opened', 'closed', 'reopened', 'labeled', 'unlabeled'];
   if (!ACTED_ON.includes(String(payload.action))) {
     return new Response('ignored', { status: 202 });
@@ -107,6 +93,7 @@ export const POST: APIRoute = async (ctx) => {
     createdAt: unix(issue.created_at),
     updatedAt: unix(issue.updated_at),
     reactions: issue.reactions?.['+1'] ?? 0,
+    author: issue.user?.login ?? null,
   };
 
   const result = await syncIssues([snapshot], { origin: ctx.url.origin });

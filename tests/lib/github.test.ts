@@ -1,10 +1,14 @@
 import { describe, expect, test } from 'bun:test';
 import {
+  causeOf,
   classifyIssue,
   closedStatusFor,
+  isIgnoredIssue,
   isMismatch,
+  langOf,
   matchSourceHow,
-  nsfwFor,
+  problemOf,
+  ratingFor,
   promoteTitle,
   promoteUrl,
   reportIdFromBody,
@@ -12,6 +16,7 @@ import {
   sign,
   sourceLinkFromBody,
   signatureHex,
+  stageOf,
   transitionFor,
   verifySignature,
   type IssueSnapshot,
@@ -211,39 +216,29 @@ describe('classifyIssue', () => {
     expect(c.proposedName).toBe('Nonexistent Site');
   });
 
-  test('the 18+ flag comes from the catalogue, not the label', () => {
-    // The catalogue owns it for a known source, exactly as filing does, so a
-    // stray label cannot flip a source's rating for everyone.
+  test('the content rating comes from the catalogue, not the label', () => {
     const c = classifyIssue(issue({ title: 'AniDB [EN]: video will not play', labels: [] }));
-    expect(c.nsfw).toBe(true);
+    expect(c.rating).toBe('mixed');
   });
 
   test('a matched source overrides the label in both directions', () => {
-    // The half that was actually broken in production. scripts/import-issues.ts
-    // read the label unconditionally, so hanime.tv — whose issue carried no
-    // `18+` label — was stored as safe and its report sat on the default board.
-    // 46 of 174 catalogue-backed rows disagreed with the catalogue this way.
     const adultNoLabel = classifyIssue(issue({ title: 'hanime.tv [EN]: site is down', labels: [] }));
     expect(adultNoLabel.sourceId).not.toBeNull();
-    expect(adultNoLabel.nsfw).toBe(true);
+    expect(adultNoLabel.rating).toBe('nsfw');
 
-    // And the converse: a label on a source the catalogue calls safe does not
-    // hide it. The label is not a second opinion, it is ignored outright.
     const tameWithLabel = classifyIssue(
       issue({ title: 'French Anime [FR]: video will not play', labels: ['18+'] }),
     );
     expect(tameWithLabel.sourceId).not.toBeNull();
-    expect(tameWithLabel.nsfw).toBe(false);
+    expect(tameWithLabel.rating).toBe('safe');
   });
 
-  test('with no catalogue entry the label is all there is', () => {
-    // A request for a site that does not exist yet, or an issue whose source
-    // could not be matched. Here the label is the only signal, so it is trusted.
+  test('with no catalogue entry the label maps to nsfw', () => {
     const c = classifyIssue(
       issue({ title: 'Nonexistent Site [EN]: broken', labels: ['18+'] }),
     );
     expect(c.sourceId).toBeNull();
-    expect(c.nsfw).toBe(true);
+    expect(c.rating).toBe('nsfw');
   });
 
   test('labels drive the kind', () => {
@@ -311,7 +306,7 @@ describe('promotion', () => {
       cause: null,
       proposedUrl: 'https://aniwaves.ru',
       body: null,
-      nsfw: false,
+      rating: 'safe',
     };
     const u = new URL(promoteUrl(req, 'yuzono/anime-extensions', 'https://t.example'));
     expect(u.searchParams.get('name')).toBe('AniWaves');
@@ -322,7 +317,7 @@ describe('promotion', () => {
     expect(u.searchParams.get('body')).toBe('Tracked at https://t.example/report/478');
   });
 
-  test('a source request includes the NSFW hint and body in other-details', () => {
+  test('a source request includes the rating hint and body in other-details', () => {
     const req: PromotableReport = {
       id: 10,
       kind: 'request' as const,
@@ -334,13 +329,23 @@ describe('promotion', () => {
       cause: null,
       proposedUrl: 'https://example.com',
       body: 'Please add this site',
-      nsfw: true,
+      rating: 'nsfw',
     };
     const u = new URL(promoteUrl(req, 'a/b', 'https://t'));
     const other = u.searchParams.get('other-details')!;
     expect(other).toContain('Please add this site');
     expect(other).toContain('18+/NSFW = yes');
     expect(other).toContain('Tracked at https://t/report/10');
+
+    const mixedReq: PromotableReport = { ...req, rating: 'mixed' };
+    const mixedOther = new URL(promoteUrl(mixedReq, 'a/b', 'https://t')).searchParams.get('other-details')!;
+    expect(mixedOther).toContain('18+/NSFW = mixed');
+    expect(mixedOther).toContain('Tracked at https://t/report/10');
+
+    const safeReq: PromotableReport = { ...req, rating: 'safe' };
+    const safeOther = new URL(promoteUrl(safeReq, 'a/b', 'https://t')).searchParams.get('other-details')!;
+    expect(safeOther).not.toContain('18+/NSFW');
+    expect(safeOther).toContain('Tracked at https://t/report/10');
   });
 
   test('a bug report prefills source, language and app fields', () => {
@@ -415,7 +420,7 @@ describe('promotion', () => {
       cause: null,
       proposedUrl: 'https://long.example',
       body: 'x'.repeat(5000),
-      nsfw: true,
+      rating: 'nsfw',
     };
     const other = new URL(promoteUrl(req, 'a/b', 'https://t')).searchParams.get('other-details')!;
     expect(other).toContain('Tracked at https://t/report/99');
@@ -436,7 +441,7 @@ describe('promotion', () => {
       cause: null,
       proposedUrl: 'https://cjk.example',
       body: '汉'.repeat(1000),
-      nsfw: true,
+      rating: 'nsfw',
     };
     const other = new URL(promoteUrl(req, 'a/b', 'https://t')).searchParams.get('other-details')!;
     expect(other).toContain('Tracked at https://t/report/101');
@@ -455,7 +460,7 @@ describe('promotion', () => {
       cause: null,
       proposedUrl: 'https://example.com/' + 'p/'.repeat(200),
       body: 'y'.repeat(5000),
-      nsfw: false,
+      rating: 'safe',
     };
     const url = promoteUrl(req, 'a/b', 'https://t');
     expect(url.length).toBeLessThanOrEqual(8000);
@@ -476,7 +481,7 @@ describe('promotion', () => {
       cause: null,
       proposedUrl: 'https://example.com/' + 'p/'.repeat(500),
       body: 'x'.repeat(500),
-      nsfw: false,
+      rating: 'safe',
     };
     const url = promoteUrl(req, 'a/b', 'https://t');
     expect(url.length).toBeLessThanOrEqual(8000);
@@ -506,39 +511,29 @@ describe('promotion', () => {
   });
 });
 
-describe('nsfwFor', () => {
-  /**
-   * The rule three callers answer to: `classifyIssue` above, the one-off
-   * importer in scripts/import-issues.ts, and `reconcileNsfw` in
-   * lib/github-sync.ts. They disagreed for months — the importer trusted the
-   * label even when it had matched a source — which is the whole reason this is
-   * a named, exported function rather than an expression in one of them.
-   */
-  test('a catalogue entry decides, whatever the labels say', () => {
-    expect(nsfwFor({ nsfw: true }, [])).toBe(true);
-    expect(nsfwFor({ nsfw: true }, ['18+'])).toBe(true);
-    expect(nsfwFor({ nsfw: false }, ['18+'])).toBe(false);
-    expect(nsfwFor({ nsfw: false }, [])).toBe(false);
+describe('ratingFor', () => {
+  test('a catalogue entry decides across all three ratings, whatever the labels say', () => {
+    expect(ratingFor({ rating: 'nsfw' }, [])).toBe('nsfw');
+    expect(ratingFor({ rating: 'nsfw' }, ['18+'])).toBe('nsfw');
+    expect(ratingFor({ rating: 'mixed' }, [])).toBe('mixed');
+    expect(ratingFor({ rating: 'mixed' }, ['18+'])).toBe('mixed');
+    expect(ratingFor({ rating: 'safe' }, ['18+'])).toBe('safe');
+    expect(ratingFor({ rating: 'safe' }, [])).toBe('safe');
   });
 
-  test('with no entry, the label speaks', () => {
-    // Both spellings of absent: a request has no source at all, and an
-    // unmatched issue resolves the lookup to undefined.
+  test('with no entry, the label maps to nsfw and otherwise safe', () => {
     for (const missing of [undefined, null]) {
-      expect(nsfwFor(missing, ['18+'])).toBe(true);
-      expect(nsfwFor(missing, [])).toBe(false);
-      expect(nsfwFor(missing, ['Source request', '18+'])).toBe(true);
+      expect(ratingFor(missing, ['18+'])).toBe('nsfw');
+      expect(ratingFor(missing, [])).toBe('safe');
+      expect(ratingFor(missing, ['Source request', '18+'])).toBe('nsfw');
     }
   });
 
   test('only the exact label counts', () => {
-    // Guards the `labels LIKE '%"18+"%'` test reconcileNsfw runs against the
-    // stored JSON array: a label that merely contains the digits must not read
-    // as the flag.
-    expect(nsfwFor(null, ['18'])).toBe(false);
-    expect(nsfwFor(null, ['NSFW'])).toBe(false);
-    expect(nsfwFor(null, ['not-18+'])).toBe(false);
-    expect(nsfwFor(null, ['18+ '])).toBe(false);
+    expect(ratingFor(null, ['18'])).toBe('safe');
+    expect(ratingFor(null, ['NSFW'])).toBe('safe');
+    expect(ratingFor(null, ['not-18+'])).toBe('safe');
+    expect(ratingFor(null, ['18+ '])).toBe('safe');
   });
 });
 
@@ -748,10 +743,177 @@ describe('tombstoned sources', () => {
   );
 
   test.skipIf(!noobsubsGone)(
-    'the nsfw flag comes from the last known catalogue value',
+    'the rating comes from the last known catalogue value',
     () => {
       const dead = REMOVED_SOURCES.find((s) => s.id === NOOBSUBS)!;
-      expect(nsfwFor(dead, [])).toBe(dead.nsfw);
+      expect(ratingFor(dead, [])).toBe(dead.rating);
     },
   );
+});
+
+describe('isIgnoredIssue', () => {
+  test('ignores dependency and workflow bot labels and authors', () => {
+    expect(isIgnoredIssue({ labels: ['dependencies'], author: 'octocat' })).toBe(true);
+    expect(isIgnoredIssue({ labels: ['github_actions'], author: 'octocat' })).toBe(true);
+    expect(isIgnoredIssue({ labels: [], author: 'renovate[bot]' })).toBe(true);
+    expect(isIgnoredIssue({ labels: [], author: 'dependabot[bot]' })).toBe(true);
+    expect(isIgnoredIssue({ labels: [], author: 'github-actions[bot]' })).toBe(true);
+    expect(isIgnoredIssue({ labels: ['Bug'], author: 'octocat' })).toBe(false);
+    expect(isIgnoredIssue({ labels: [], author: null })).toBe(false);
+  });
+});
+
+describe('non-Latin, accent, and multi-language matching', () => {
+  test('matches non-Latin sources by package tail, slug, and native name', () => {
+    const xiaoxintv = matchSourceHow('Xiaoxintv [ZH]: Missing Thumbnails');
+    expect(xiaoxintv).toEqual({ sourceId: '7859804793032054884', how: 'exact' });
+
+    const iyf = matchSourceHow('IYF [ZH]: Domain Changed');
+    expect(iyf).toEqual({ sourceId: '3164438094592800620', how: 'exact' });
+
+    const native = matchSourceHow('小宝影院 [ZH]: broken');
+    expect(native).toEqual({ sourceId: '7859804793032054884', how: 'exact' });
+
+    const turk = matchSourceHow('Turk Anime TV [TR]: broken');
+    expect(turk.how).toBe('exact');
+    expect(getSource(turk.sourceId)?.name).toBe('Türk Anime TV');
+  });
+
+  test('picks the matching language for multi-language sources', () => {
+    const rouZh = matchSourceHow('RouVideo [ZH]: broken');
+    const rouEn = matchSourceHow('RouVideo [EN]: broken');
+    expect(rouZh).toEqual({ sourceId: '6055459097979921364', how: 'exact' });
+    expect(rouEn).toEqual({ sourceId: '1757861758959207324', how: 'exact' });
+
+    const supJa = matchSourceHow('SupJav [JA]: broken');
+    const supEn = matchSourceHow('SupJav [EN]: broken');
+    expect(supJa.how).toBe('exact');
+    expect(supEn.how).toBe('exact');
+    expect(getSource(supJa.sourceId)?.lang).toBe('ja');
+    expect(getSource(supEn.sourceId)?.lang).toBe('en');
+  });
+});
+
+describe('title parsing with colons, parens, and missing separators', () => {
+  test('preserves colons inside source names and supports missing separator after lang tag', () => {
+    const reAnime = matchSourceHow("Re:ANIME [EN]: Video won't play");
+    expect(reAnime).toEqual({ sourceId: '7105156973687362431', how: 'exact' });
+    expect(problemOf("Re:ANIME [EN]: Video won't play")).toBe("Video won't play");
+
+    const samato = matchSourceHow("Samato's Den: Videos [ES]: No videos");
+    expect(samato).toEqual({ sourceId: '9061916959875958361', how: 'exact' });
+    expect(problemOf("Samato's Den: Videos [ES]: No videos")).toBe('No videos');
+
+    const tightColon = matchSourceHow('AnimeFire:broken');
+    expect(tightColon.how).toBe('exact');
+    expect(getSource(tightColon.sourceId)?.name).toBe('Anime Fire');
+
+    const noColon = matchSourceHow('Kuramanime [ID] No Available Video');
+    expect(noColon.how).toBe('exact');
+    expect(getSource(noColon.sourceId)?.name).toBe('Kuramanime');
+    expect(problemOf('Kuramanime [ID] No Available Video')).toBe('No Available Video');
+
+    const parenLang = matchSourceHow('Jutsu tv (ru) new player');
+    expect(parenLang.how).toBe('exact');
+    expect(getSource(parenLang.sourceId)?.name).toBe('Jutsu TV');
+    expect(langOf('Jutsu tv (ru) new player', parenLang.sourceId)).toBe('ru');
+    expect(problemOf('Jutsu tv (ru) new player')).toBe('New player');
+
+    const spacedColon = classifyIssue(
+      issue({ title: 'Anime-Stream [DE] : Browsing broken', labels: ['Bug'] }),
+    );
+    expect(spacedColon.how).toBe('exact');
+    expect(spacedColon.title).toBe('Browsing broken');
+    expect(spacedColon.stage).toBe('browse');
+    expect(spacedColon.problem).toBe('no-browse');
+    expect(spacedColon.confident).toBe(true);
+  });
+});
+
+describe('causeOf and stageOf refinements', () => {
+  test('maps geo, cloudflare, browsing, listings, accented episodios, and cant play', () => {
+    const geo = classifyIssue(
+      issue({
+        title: 'SmartAnimes [PT]: Cover images are not shown',
+        labels: ['Bug', 'Geo-blocked'],
+      }),
+    );
+    expect(geo.cause).toBe('geo');
+    expect(geo.stage).toBe('browse');
+    expect(geo.problem).toBe('blocked');
+    expect(geo.confident).toBe(true);
+
+    expect(stageOf('Access denied', 'cloudflare')).toBe('browse');
+    expect(stageOf('StackOverflowError on all listings', 'other')).toBe('browse');
+    expect(stageOf('Nenhum Episódio Encontrado', 'other')).toBe('episodes');
+    expect(causeOf([], "Can't Play")).toBe('extractor');
+    expect(stageOf("Can't Play", causeOf([], "Can't Play"))).toBe('video');
+  });
+});
+
+describe('sourceLinkFromBody punctuation stripping', () => {
+  test('strips quotes and angle brackets around URLs', () => {
+    expect(sourceLinkFromBody('### Source link\n\n"https://kawaii-anime.com"\n')).toBe(
+      'https://kawaii-anime.com',
+    );
+    expect(sourceLinkFromBody('### Source link\n\n<https://example.com/>\n')).toBe(
+      'https://example.com',
+    );
+  });
+});
+
+describe('request, feature, and meta classification confidence', () => {
+  test('scores source requests, feature requests, and meta requests accurately', () => {
+    const goodReq = classifyIssue(
+      issue({
+        title: 'Add PirateXplay',
+        labels: ['Source request'],
+        body: '### Source link\n\nhttps://piratexplay.cc\n',
+      }),
+    );
+    expect(goodReq.kind).toBe('request');
+    expect(goodReq.confident).toBe(true);
+    expect(goodReq.proposedUrl).toBe('https://piratexplay.cc');
+    expect(goodReq.why).toBe('Source request for "PirateXplay" with site link.');
+
+    const noLinkReq = classifyIssue(
+      issue({
+        title: 'MovieBox [Multi]: Source Request',
+        labels: ['Source request'],
+        body: '### Source link\n\nmentioned below\n',
+      }),
+    );
+    expect(noLinkReq.confident).toBe(false);
+    expect(noLinkReq.why).toBe('Source request for "MovieBox", with no site link in the issue body.');
+
+    const genericReq = classifyIssue(
+      issue({
+        title: 'Source request',
+        labels: ['Source request'],
+        body: '### Source link\n\nhttps://example.com\n',
+      }),
+    );
+    expect(genericReq.confident).toBe(false);
+    expect(genericReq.why).toBe('Source request title does not name a specific site.');
+
+    const goodFeature = classifyIssue(
+      issue({
+        title: 'AniDB [EN]: Add subtitle toggle',
+        labels: ['Feature request'],
+      }),
+    );
+    expect(goodFeature.kind).toBe('feature');
+    expect(goodFeature.confident).toBe(true);
+    expect(goodFeature.why).toBe('Feature request for AniDB.');
+
+    const meta = classifyIssue(
+      issue({
+        title: 'Improve docs',
+        labels: ['Meta request'],
+      }),
+    );
+    expect(meta.kind).toBe('meta');
+    expect(meta.confident).toBe(false);
+    expect(meta.why).toBe('Meta request awaiting moderator review.');
+  });
 });

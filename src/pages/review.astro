@@ -130,11 +130,17 @@ const rows = queue.map((row) => {
                 <div><dt>Seen</dt><dd>{relativeAge(row.seenAt)} ago</dd></div>
               </dl>
               <div class="issue-actions">
-                {c.sourceId && (
+                {(c.sourceId || c.kind === 'request' || c.kind === 'meta' || c.kind === 'removal') && (
                   <form method="POST">
                     <input type="hidden" name="intent" value="issue-adopt" />
                     <input type="hidden" name="number" value={row.number} />
-                    <button class="btn" type="submit">File a report for {source?.name}</button>
+                    <button class="btn" type="submit">
+                      {c.sourceId
+                        ? `File a report for ${source?.name}`
+                        : c.kind === 'request'
+                          ? `File a request for ${c.proposedName}`
+                          : `File a ${c.kind} report`}
+                    </button>
                   </form>
                 )}
                 <form method="POST" class="link-form">

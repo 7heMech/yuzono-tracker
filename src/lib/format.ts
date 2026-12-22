@@ -77,10 +77,6 @@ export function stalledLabel(createdAt: number, now = Date.now() / 1000): string
  * defect in the other direction. The word comes from statusLabel, so a request
  * reads "Won't add" where a bug reads "Won't fix"; `kind` therefore trails as
  * the last parameter, reversing statusLabel's argument order.
- *
- * Rows whose status_changed_at was never set return null and keep the plain
- * status word rather than a fabricated date. updated_at is no substitute:
- * reconcileNsfw touches it on every pass, so it is not a closing date.
  */
 export function fixedLabel(
   status: string,

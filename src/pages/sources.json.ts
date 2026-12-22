@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { SOURCES, langLabel, sourcePath } from '../lib/sources';
+import { RATING_CODES } from '../lib/rating';
 
 /**
  * The live source catalogue as a build-time static file, for SourceFinder.
@@ -27,9 +28,10 @@ import { SOURCES, langLabel, sourcePath } from '../lib/sources';
  *       times. These are labels, not codes: the finder only ever displays
  *       them, and resolving them here means langLabel() runs 38 times at build
  *       rather than once per row in every visitor's browser.
- *   s — [name, path, langIndex, nsfw ? 1 : 0, extName?]. extName is present
- *       only on the sources where it differs from the name; the rest would be
- *       storing the same string twice.
+ *   s — [name, path, langIndex, ratingCode, extName?]. ratingCode uses 0 for
+ *       safe, 1 for nsfw, and 2 for mixed. extName is present only on the
+ *       sources where it differs from the name; the rest would be storing the
+ *       same string twice.
  *
  * `path` is the finished URL from sourcePath(), not the slug. The client must
  * not be in the business of building that string: the trailing slash is what
@@ -55,7 +57,7 @@ export const GET: APIRoute = () => {
   // substring matches and stops at eight, so the order it iterates in decides
   // which eight a two-letter query shows.
   const sources = SOURCES.map((s) => {
-    const row: (string | number)[] = [s.name, sourcePath(s), langRef(s.lang), s.nsfw ? 1 : 0];
+    const row: (string | number)[] = [s.name, sourcePath(s), langRef(s.lang), RATING_CODES[s.rating]];
     if (s.extName !== s.name) row.push(s.extName);
     return row;
   });

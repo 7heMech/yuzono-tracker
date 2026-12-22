@@ -15,21 +15,28 @@
    * before this hydrates. Deliberately not the catalogue: the rows themselves
    * are read out of the DOM.
    */
-  let { total, visible }: { total: number; visible: number } = $props();
+  import {
+    DEFAULT_RATINGS,
+    RATING_LABELS,
+    RATINGS,
+    parseRating,
+    toggleRating,
+    type Rating,
+  } from '../lib/rating';
+
+  let {
+    total,
+    visible,
+    counts,
+  }: { total: number; visible: number; counts: Record<Rating, number> } = $props();
 
   let q = $state('');
-  let showNsfw = $state(false);
+  let ratings = $state<Rating[]>([...DEFAULT_RATINGS]);
 
-  /**
-   * `null` until the filter has run once, so the count in the server-rendered
-   * HTML is `visible` — the number that actually matches the markup, 18+ rows
-   * hidden — and hydration does not make it flicker from a placeholder.
-   */
   let counted = $state<number | null>(null);
   const shown = $derived(counted ?? visible);
 
-  /** One row of the server-rendered grid, with its match key precomputed. */
-  type Entry = { el: HTMLElement; key: string; nsfw: boolean };
+  type Entry = { el: HTMLElement; key: string; rating: Rating };
 
   // `$state.raw`, not `$state`: these hold live DOM nodes and Svelte's deep
   // proxy would wrap every element. Raw state still tracks reassignment, which
@@ -61,7 +68,7 @@
       return {
         el: li,
         key: `${norm(name)}\0${norm(li.dataset.ext ?? name)}`,
-        nsfw: li.dataset.nsfw !== undefined,
+        rating: parseRating(li.dataset.rating),
       };
     });
     grid = el;
@@ -78,7 +85,7 @@
     const needle = norm(q);
     let count = 0;
     for (const entry of entries) {
-      const hide = (entry.nsfw && !showNsfw) || (needle !== '' && !entry.key.includes(needle));
+      const hide = !ratings.includes(entry.rating) || (needle !== '' && !entry.key.includes(needle));
       entry.el.hidden = hide;
       if (!hide) count += 1;
     }
@@ -99,12 +106,25 @@
     aria-controls="source-grid"
     autocomplete="off"
   />
-  <button
-    class="chip"
-    type="button"
-    aria-pressed={showNsfw}
-    onclick={() => (showNsfw = !showNsfw)}
-  >18+</button>
+  <div class="segmented ratings" role="group" aria-label="Content rating">
+    {#each RATINGS as key}
+      {@const active = ratings.includes(key)}
+      {@const sole = active && ratings.length === 1}
+      {@const label = RATING_LABELS[key]}
+      <button
+        class="chip"
+        type="button"
+        aria-pressed={active}
+        aria-disabled={sole ? 'true' : undefined}
+        aria-label={sole
+          ? `${label} is the only selected rating`
+          : active
+            ? `Hide the ${counts[key]} sources marked ${label}`
+            : `Show the ${counts[key]} sources marked ${label}`}
+        onclick={() => (ratings = toggleRating(ratings, key))}
+      >{label} ({counts[key]})</button>
+    {/each}
+  </div>
 </div>
 
 <p class="count" aria-live="polite">
@@ -113,9 +133,14 @@
 
 {#if shown === 0}
   <div class="empty">
-    <p class="empty-title">No source matches "{q}"</p>
-    <p>It may not be in this repo yet. You can request it.</p>
-    <a class="btn btn-primary" href="/request">Make a request</a>
+    {#if q.trim()}
+      <p class="empty-title">No source matches "{q}"</p>
+      <p>It may not be in this repo yet. You can request it.</p>
+      <a class="btn btn-primary" href="/request">Make a request</a>
+    {:else}
+      <p class="empty-title">No sources match these ratings</p>
+      <p>Turn on another rating above to see more sources.</p>
+    {/if}
   </div>
 {/if}
 
@@ -124,9 +149,24 @@
     display: flex;
     gap: var(--space-2);
     align-items: center;
+    flex-wrap: wrap;
     padding-block: var(--space-4) var(--space-2);
   }
-  .controls .input { max-inline-size: 24rem; }
+  .controls .input { flex: 1 1 16rem; max-inline-size: 24rem; }
+  .segmented {
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+  .segmented .chip { border-color: transparent; white-space: nowrap; }
+  @media (max-width: 640px) {
+    .controls .input { max-inline-size: none; flex-basis: 100%; }
+    .ratings { inline-size: 100%; overflow-x: auto; scrollbar-width: none; }
+    .ratings::-webkit-scrollbar { display: none; }
+    .ratings .chip { flex: 1 0 auto; justify-content: center; text-align: center; }
+  }
   .count {
     font-size: var(--text-sm);
     color: var(--text-tertiary);

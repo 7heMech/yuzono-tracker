@@ -6,9 +6,14 @@ import { announceFixed } from './webhook';
 import { notifyWatchers } from './notify';
 import { logAction } from './staff';
 import { readConfig, type Config } from './settings';
+import { isLegacyNsfw, type Rating } from './rating';
 import { ALL_SOURCES } from './sources';
+import { sameHost } from './host';
 import {
   classifyIssue,
+  closedStatusFor,
+  isIgnoredIssue,
+  problemOf,
   promoteTitle,
   type PromotableReport,
   reportIdFromBody,
@@ -73,12 +78,12 @@ export interface SyncResult {
   linked: number;
   review: number;
   announced: number;
-  /** Rows whose 18+ flag was corrected this pass. See reconcileNsfw. */
   reflagged: number;
   /** Requests that gained the address their issue always carried. */
   addressed: number;
   /** Requests whose name stopped repeating the ask. See reconcileRequestNames. */
   renamed: number;
+  repaired: number;
   /** Reconcile steps that threw this pass. Empty on a clean run. */
   failures: string[];
 }
@@ -110,6 +115,7 @@ export async function syncIssues(
     reflagged: 0,
     addressed: 0,
     renamed: 0,
+    repaired: 0,
     failures: [],
   };
 
@@ -131,17 +137,6 @@ export async function syncIssues(
     .from(reports)
     .where(and(isNotNull(reports.promotedAt), isNull(reports.githubIssue)));
 
-  /* Requests that never got the address their issue asked for.
-     
-     The original backlog import read titles and labels only, so all 198
-     imported requests name a site without saying which site — and the name
-     alone does not identify one. The address is in the issue body, which a
-     reconcile carries for every issue, so the repair belongs here rather than
-     in a one-off script: it is the same shape as reconcileNsfw, and it fixes
-     the rows adopted from /review too, where snapshotOf has no body to read.
-
-     Read once per pass, like awaitingIssue above — a reconcile carries ~470
-     issues, and a query inside the loop would be paid for all of them. */
   const missingAddress = new Map<number, number>();
   for (const row of await db()
     .select({ id: reports.id, issue: reports.githubIssue })
@@ -158,6 +153,16 @@ export async function syncIssues(
       .select()
       .from(githubIssues)
       .where(eq(githubIssues.number, issue.number));
+
+    if (isIgnoredIssue(issue)) {
+      if (prior && prior.reportId === null && prior.dismissedAt === null) {
+        await db()
+          .update(githubIssues)
+          .set({ dismissedAt: sql`(unixepoch())` })
+          .where(eq(githubIssues.number, issue.number));
+      }
+      continue;
+    }
 
     let reportId = prior?.reportId ?? null;
 
@@ -250,16 +255,22 @@ export async function syncIssues(
   }
 
   try {
-    result.reflagged = await reconcileNsfw(SYNC_ACTOR);
+    result.reflagged = await reconcileRating(SYNC_ACTOR);
   } catch (err) {
-    console.error('[sync] reconcileNsfw failed:', err);
-    result.failures.push('nsfw');
+    console.error('[sync] reconcileRating failed:', err);
+    result.failures.push('rating');
   }
   try {
     result.renamed = await reconcileRequestNames(SYNC_ACTOR);
   } catch (err) {
     console.error('[sync] reconcileRequestNames failed:', err);
     result.failures.push('request-names');
+  }
+  try {
+    result.repaired = await reconcileImportedReports(SYNC_ACTOR, snapshots);
+  } catch (err) {
+    console.error('[sync] reconcileImportedReports failed:', err);
+    result.failures.push('imported-reports');
   }
   try {
     result.announced = await drainAnnouncements(opts.origin, cfg);
@@ -339,99 +350,173 @@ export async function reconcileRequestNames(actor: Actor): Promise<number> {
   return renamed;
 }
 
-/* --- the 18+ flag --------------------------------------------------------- */
+export async function reconcileImportedReports(
+  actor: Actor,
+  snapshots: IssueSnapshot[],
+): Promise<number> {
+  if (snapshots.length === 0) return 0;
 
-/**
- * Re-derives `reports.nsfw` for every row that has an authority to derive it
- * from, and returns how many rows moved.
- *
- * Why this exists at all. `applyStatus` is the only thing a pass used to write
- * to a linked report, so every catalogue-derived column was frozen at the
- * moment the report was created and nothing could ever correct it. Two
- * consequences, both of which were live: the 468 rows from the original import
- * carried a flag taken from a GitHub label rather than the catalogue, so 46 of
- * the 174 catalogue-backed rows disagreed with the catalogue and 45 adult
- * sources sat on the default board; and adding an `18+` label upstream, or
- * upstream flipping a source's flag in the extension index, changed nothing
- * here no matter how many passes ran.
- *
- * Deliberately set-based rather than per-issue. The loop above is paid roughly
- * 470 times a pass, and doing this there would mean a read per issue to learn
- * a `source_id` this can get in bulk. These are three statements in one batch,
- * whose cost does not grow with the number of issues, and because they are
- * driven by the catalogue rather than by the issues in the payload, they also
- * repair rows whose issue was not in this pass at all.
- *
- * The rule differs by whether there is a catalogue entry, because the authority
- * differs — see nsfwFor in lib/github.ts:
- *
- *   - A row with a `source_id` in the catalogue: the catalogue decides, both
- *     ways. There is nothing to preserve, because no human input goes into that
- *     value; the moderator control on /report is gated to catalogue-less rows
- *     for exactly this reason.
- *   - A row with no catalogue entry — a source request, or an adopted issue
- *     whose source could not be matched: the GitHub label may only ever turn
- *     the flag *on*. Asymmetric on purpose. The alternative is a label removal
- *     silently undoing a moderator who marked something 18+ by hand, and
- *     between over- and under-marking an adult source, over-marking is the
- *     mistake to prefer. A moderator can still turn it off, and that decision
- *     survives every later pass.
- */
-export async function reconcileNsfw(actor: Actor): Promise<number> {
-  // ALL_SOURCES, not SOURCES: a delisted id sits in neither list otherwise,
-  // and its reports' nsfw flag freezes permanently — with no moderator control
-  // on /report for catalogue-backed rows to fix it by hand. A tombstone keeps
-  // the last known flag governing.
-  const adult = ALL_SOURCES.filter((s) => s.nsfw).map((s) => s.id);
-  const tame = ALL_SOURCES.filter((s) => !s.nsfw).map((s) => s.id);
+  const d = db();
+  const rows = await d
+    .select({
+      id: reports.id,
+      kind: reports.kind,
+      sourceId: reports.sourceId,
+      proposedName: reports.proposedName,
+      title: reports.title,
+      stage: reports.stage,
+      cause: reports.cause,
+      problem: reports.problem,
+      status: reports.status,
+      githubIssue: reports.githubIssue,
+    })
+    .from(reports)
+    .where(and(inArray(reports.reporterId, ['0', SYNC_ACTOR.id]), isNotNull(reports.githubIssue)));
+
+  const byIssue = new Map<number, (typeof rows)[number]>();
+  for (const row of rows) {
+    if (row.githubIssue !== null) byIssue.set(row.githubIssue, row);
+  }
+
+  let repaired = 0;
+  for (const issue of snapshots) {
+    const row = byIssue.get(issue.number);
+    if (!row) continue;
+
+    if (isIgnoredIssue(issue)) {
+      if (row.status === 'open' || row.status === 'confirmed' || row.status === 'in_progress') {
+        const [closed] = await d
+          .update(reports)
+          .set({
+            status: 'wont_fix',
+            statusNote: 'Automated bot issue, not an extension report',
+            statusChangedAt: sql`(unixepoch())`,
+            updatedAt: sql`(unixepoch())`,
+          })
+          .where(eq(reports.id, row.id))
+          .returning({ id: reports.id });
+        if (closed) repaired++;
+      }
+      continue;
+    }
+
+    const c = classifyIssue(issue);
+    let touched = false;
+
+    if (
+      row.sourceId === null &&
+      (row.kind === 'bug' || row.kind === 'domain' || row.kind === 'dead' || row.kind === 'feature') &&
+      c.how === 'exact' &&
+      c.sourceId !== null
+    ) {
+      try {
+        const [moved] = await d
+          .update(reports)
+          .set({
+            sourceId: c.sourceId,
+            proposedName: null,
+            lang: c.lang,
+            rating: c.rating,
+            nsfw: isLegacyNsfw(c.rating),
+            updatedAt: sql`(unixepoch())`,
+          })
+          .where(eq(reports.id, row.id))
+          .returning({ id: reports.id });
+        if (moved) touched = true;
+      } catch {
+      }
+    }
+
+    if (row.kind === 'bug' && row.problem === 'other' && c.problem && c.problem !== 'other') {
+      try {
+        const [moved] = await d
+          .update(reports)
+          .set({
+            stage: c.stage,
+            cause: c.cause,
+            problem: c.problem,
+            updatedAt: sql`(unixepoch())`,
+          })
+          .where(eq(reports.id, row.id))
+          .returning({ id: reports.id });
+        if (moved) touched = true;
+      } catch {
+      }
+    }
+
+    if (row.kind !== 'request' && row.title.toLowerCase() === issue.title.toLowerCase()) {
+      const cleaned = problemOf(issue.title);
+      if (cleaned !== row.title) {
+        try {
+          const [moved] = await d
+            .update(reports)
+            .set({
+              title: cleaned,
+              updatedAt: sql`(unixepoch())`,
+            })
+            .where(eq(reports.id, row.id))
+            .returning({ id: reports.id });
+          if (moved) touched = true;
+        } catch {
+        }
+      }
+    }
+
+    if (touched) repaired++;
+  }
+
+  if (repaired > 0) await logAction(actor, 'sync.repaired', null, `${repaired} repaired`);
+  return repaired;
+}
+
+export async function reconcileRating(actor: Actor): Promise<number> {
+  const safeIds = ALL_SOURCES.filter((s) => s.rating === 'safe').map((s) => s.id);
+  const mixedIds = ALL_SOURCES.filter((s) => s.rating === 'mixed').map((s) => s.id);
+  const nsfwIds = ALL_SOURCES.filter((s) => s.rating === 'nsfw').map((s) => s.id);
   const d = db();
 
-  /* The id lists travel as one json_each parameter each, via inIds. D1 caps
-     bound parameters at 100 per statement, and drizzle's `inArray` spends one
-     per element — an `IN` list over the full catalogue has to go through
-     json_each or it is a guaranteed 500. (This shipped once as a hand-rolled
-     chunk-size-80 loop, sized against SQLite's default 32766-parameter limit,
-     which is not the limit that applies on D1.) One batch is also one implicit
-     transaction: a mid-sweep failure can no longer leave half the board
-     reflagged, and three statements cost one round trip instead of six. */
-  const flip = (ids: string[], to: boolean) =>
-    d
+  const setRating = (ids: string[], to: Rating) => {
+    const legacy = isLegacyNsfw(to);
+    return d
       .update(reports)
-      .set({ nsfw: to, updatedAt: sql`(unixepoch())` })
-      .where(and(inIds(reports.sourceId, ids), eq(reports.nsfw, !to)))
+      .set({ rating: to, nsfw: legacy, updatedAt: sql`(unixepoch())` })
+      .where(
+        and(
+          inIds(reports.sourceId, ids),
+          sql`(${reports.rating} <> ${to} OR ${reports.nsfw} <> ${legacy ? 1 : 0})`,
+        ),
+      )
       .returning({ id: reports.id });
+  };
 
-  const [on, off, labelled] = await d.batch([
-    flip(adult, true),
-    flip(tame, false),
+  const [safeRows, mixedRows, nsfwRows, labelled] = await d.batch([
+    setRating(safeIds, 'safe'),
+    setRating(mixedIds, 'mixed'),
+    setRating(nsfwIds, 'nsfw'),
     d
       .update(reports)
-      .set({ nsfw: true, updatedAt: sql`(unixepoch())` })
+      .set({ rating: 'nsfw', nsfw: true, updatedAt: sql`(unixepoch())` })
       .where(
         and(
           isNull(reports.sourceId),
-          eq(reports.nsfw, false),
-          sql`EXISTS (
+          eq(reports.rating, 'safe'),
+          sql`(${reports.nsfw} = 1 OR EXISTS (
             SELECT 1 FROM github_issues gi
             WHERE gi.report_id = ${reports.id} AND gi.labels LIKE '%"18+"%'
-          )`,
+          ))`,
         ),
       )
       .returning({ id: reports.id }),
   ]);
 
-  const moved = on.length + off.length + labelled.length;
+  const moved = safeRows.length + mixedRows.length + nsfwRows.length + labelled.length;
 
-  /* Audited, because a report quietly moving on or off the default board is
-     exactly the kind of change someone later asks about — and a count is
-     enough, since the ids are recoverable from the catalogue. Silent when
-     nothing moved, which is every pass after the first. */
   if (moved > 0) {
     await logAction(
       actor,
-      'sync.nsfw',
+      'sync.rating',
       null,
-      `${on.length} marked 18+, ${off.length} cleared, ${labelled.length} from labels`,
+      `${safeRows.length} safe, ${mixedRows.length} mixed, ${nsfwRows.length} nsfw, ${labelled.length} from labels`,
     );
   }
   return moved;
@@ -473,21 +558,62 @@ async function resolveReport(
 
   if (opts.linkOnly) return { reportId: null, outcome: 'review' };
 
-  // 4. Guess from the title and labels.
   const c = classifyIssue(issue);
+  if (c.kind === 'request') {
+    if (!c.confident || !c.proposedUrl) return { reportId: null, outcome: 'review' };
+    const openRequests = await d
+      .select({ id: reports.id, proposedUrl: reports.proposedUrl })
+      .from(reports)
+      .where(
+        and(
+          eq(reports.kind, 'request'),
+          isNotNull(reports.proposedUrl),
+          sql`${reports.status} IN ('open', 'confirmed', 'in_progress')`,
+        ),
+      );
+    const match = openRequests.find(
+      (r) => r.proposedUrl !== null && sameHost(r.proposedUrl, c.proposedUrl!),
+    );
+    if (match) {
+      const linked = await claimIssueFor(match.id, issue.number);
+      return linked ? { reportId: match.id, outcome: 'linked' } : { reportId: null, outcome: 'review' };
+    }
+    return adopt(issue, c);
+  }
+
+  if (c.kind === 'feature') {
+    if (!c.confident || !c.sourceId) return { reportId: null, outcome: 'review' };
+    const openFeatures = await d
+      .select({ id: reports.id, title: reports.title })
+      .from(reports)
+      .where(
+        and(
+          eq(reports.kind, 'feature'),
+          eq(reports.sourceId, c.sourceId),
+          sql`${reports.status} IN ('open', 'confirmed', 'in_progress')`,
+        ),
+      );
+    const match = openFeatures.find((r) => r.title.toLowerCase() === c.title.toLowerCase());
+    if (match) {
+      const linked = await claimIssueFor(match.id, issue.number);
+      return linked ? { reportId: match.id, outcome: 'linked' } : { reportId: null, outcome: 'review' };
+    }
+    return adopt(issue, c);
+  }
+
+  if (c.kind === 'meta' || c.kind === 'removal') {
+    return { reportId: null, outcome: 'review' };
+  }
+
   if (!c.confident || !c.sourceId) return { reportId: null, outcome: 'review' };
 
-  // Any open report against the same source sends this to a moderator, even
-  // when the problem keys differ. Checking source *and* problem would look
-  // tighter and be worse: a tracker report filed as `no-video` and an issue
-  // whose labels resolve to `other` are the same breakage but do not collide,
-  // so the pair would quietly become two reports splitting one vote count.
   const open = await d
     .select({ id: reports.id, problem: reports.problem })
     .from(reports)
     .where(
       and(
         eq(reports.sourceId, c.sourceId),
+        sql`${reports.kind} IN ('bug', 'domain', 'dead')`,
         sql`${reports.status} IN ('open', 'confirmed', 'in_progress')`,
       ),
     );
@@ -536,12 +662,13 @@ async function adopt(
            picks those up on the next reconcile. */
         proposedUrl: c.proposedUrl,
         lang: c.lang,
-        nsfw: c.nsfw,
+        rating: c.rating,
+        nsfw: isLegacyNsfw(c.rating),
         stage: c.stage,
         cause: c.cause,
         problem: c.problem,
         title: c.title,
-        status: issue.state === 'closed' ? 'fixed' : 'open',
+        status: issue.state === 'closed' ? closedStatusFor(issue.stateReason) : 'open',
         reporterId: SYNC_ACTOR.id,
         githubIssue: issue.number,
         // The 👍 count plus the person who filed it, which is what the original
@@ -749,7 +876,9 @@ export async function adoptIssue(number: number, actor: Actor) {
   if (!row) return { ok: false as const, error: 'That issue is no longer in the queue.' };
   const snapshot = snapshotOf(row);
   const c = classifyIssue(snapshot);
-  if (!c.sourceId) {
+  const needsSource =
+    c.kind !== 'request' && c.kind !== 'meta' && c.kind !== 'removal';
+  if (needsSource && !c.sourceId) {
     return {
       ok: false as const,
       error: 'No catalogue source could be identified, so there is nothing to file this against. Link it to an existing report instead.',
@@ -759,7 +888,7 @@ export async function adoptIssue(number: number, actor: Actor) {
   if (res.reportId === null) {
     return {
       ok: false as const,
-      error: 'A report for that source and problem already exists. Link this issue to it instead.',
+      error: 'A matching open report already exists. Link this issue to it instead.',
     };
   }
   await db()

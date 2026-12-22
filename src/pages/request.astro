@@ -8,6 +8,7 @@ import { OPEN_STATUSES, reports } from '../lib/db/schema';
 import { canWriteNow, currentUser } from '../lib/auth';
 import { ensureVote } from '../lib/vote';
 import { getLiveSource, getSource, languageFacets, PICKER_LANGS, PICKER_ROWS } from '../lib/sources';
+import { isLegacyNsfw, parseRating, RATING_LABELS, RATINGS, type Rating } from '../lib/rating';
 import { normaliseUrl } from '../lib/problems';
 import { duplicateOf } from '../lib/requests';
 import { FILING_COOLDOWN_MESSAGE, isReportId, overFilingLimit } from '../lib/writes';
@@ -18,7 +19,7 @@ export const prerender = false;
 const user = await currentUser(Astro);
 const langs = languageFacets();
 
-type Draft = { name: string; url: string; lang: string; nsfw: boolean };
+type Draft = { name: string; url: string; lang: string; rating?: Rating; nsfw?: boolean };
 /** The change path's draft, kept under its own key so the two never collide. */
 type ChangeDraft = { sourceId: string; title: string; detail: string };
 
@@ -28,7 +29,7 @@ let resumed = false;
 let name = '';
 let url = '';
 let lang = '';
-let nsfw = false;
+let rating: Rating = 'safe';
 
 /* The change path's fields. */
 let sourceId = '';
@@ -59,7 +60,13 @@ if (Astro.request.method === 'POST') {
   // uncapped value was a half-megabyte KV write before anything had looked at
   // it. The whitelist further down is what makes it a language.
   lang = String(form.get('lang') ?? '').trim().slice(0, 16);
-  nsfw = form.get('nsfw') === '1';
+  const rawRating = form.get('rating');
+  rating =
+    rawRating !== null
+      ? parseRating(String(rawRating))
+      : form.get('nsfw') === '1'
+        ? 'nsfw'
+        : 'safe';
 
   /* --- joining an existing request --------------------------------------
      The form's type-ahead offers the open requests that look like the one being
@@ -162,7 +169,8 @@ if (Astro.request.method === 'POST') {
             // filters on them, and the catalogue is what answers for a source
             // that exists. A person is never asked either question here.
             lang: source.lang,
-            nsfw: source.nsfw,
+            rating: source.rating,
+            nsfw: isLegacyNsfw(source.rating),
             title: askTitle,
             body: detail || null,
             reporterId: user.id,
@@ -221,7 +229,7 @@ if (Astro.request.method === 'POST') {
   } else {
     /* --- a source that is not in the catalogue yet ---------------------- */
     if (!user) {
-      Astro.session?.set('pending_request', { name, url, lang, nsfw } satisfies Draft);
+      Astro.session?.set('pending_request', { name, url, lang, rating } satisfies Draft);
       return Astro.redirect('/auth/discord?next=/request', 302);
     }
     // Re-derived on every write instead of trusted from the session: see
@@ -277,7 +285,8 @@ if (Astro.request.method === 'POST') {
             proposedName: name,
             proposedUrl: link,
             lang,
-            nsfw,
+            rating,
+            nsfw: isLegacyNsfw(rating),
             title: `Add ${name}`,
             reporterId: user.id,
             // No `votes: 1` seed. The counter and the vote row are one fact, and
@@ -324,7 +333,10 @@ if (Astro.request.method === 'GET') {
     if (draft) {
       Astro.session?.delete('pending_request');
       resumed = true;
-      ({ name, url, lang, nsfw } = draft);
+      name = draft.name;
+      url = draft.url;
+      lang = draft.lang;
+      rating = draft.rating ? parseRating(draft.rating) : draft.nsfw ? 'nsfw' : 'safe';
     } else {
       name = Astro.url.searchParams.get('name')?.trim().slice(0, 80) ?? '';
     }
@@ -462,10 +474,28 @@ const picked = sourceId ? getLiveSource(sourceId) : undefined;
             </p>
           </div>
 
-          <label class="check">
-            <input type="checkbox" name="nsfw" value="1" checked={nsfw} />
-            <span>It's an 18+ site</span>
-          </label>
+          <fieldset class="field rating-field">
+            <legend class="label">Content rating</legend>
+            <div class="rating-choices">
+              {
+                RATINGS.map((key) => (
+                  <label class="rating-choice">
+                    <input type="radio" name="rating" value={key} checked={rating === key} />
+                    <span class="rating-copy">
+                      <span class="rating-title">{RATING_LABELS[key]}</span>
+                      <span class="rating-hint">
+                        {key === 'safe'
+                          ? 'No adult content.'
+                          : key === 'mixed'
+                            ? 'Mostly general, with some adult content.'
+                            : 'Adult content only.'}
+                      </span>
+                    </span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
 
           <div>
             <button class="btn btn-primary btn-lg" type="submit">Send request</button>
@@ -538,19 +568,42 @@ const picked = sourceId ? getLiveSource(sourceId) : undefined;
     font-size: var(--text-sm);
     color: var(--text-primary);
   }
-  .check {
-    display: flex;
-    align-items: center;
+  .rating-field { border: none; padding: 0; margin: 0; }
+  .rating-choices {
+    display: grid;
     gap: var(--space-2);
+    margin-block-start: var(--space-1);
+  }
+  .rating-choice {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
     font-size: var(--text-sm);
     color: var(--text-secondary);
     cursor: pointer;
   }
-  .check input {
-    inline-size: 18px;
-    block-size: 18px;
-    accent-color: var(--signal);
+  .rating-choice:has(input:checked) {
+    border-color: var(--signal-dim);
+    background: var(--signal-fill);
   }
+  .rating-choice:has(input:focus-visible) {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+  .rating-choice input {
+    inline-size: 16px;
+    block-size: 16px;
+    margin-block-start: 2px;
+    accent-color: var(--signal);
+    flex: none;
+  }
+  .rating-copy { display: grid; gap: 1px; }
+  .rating-title { font-weight: var(--weight-medium); color: var(--text-primary); }
+  .rating-hint { font-size: var(--text-xs); color: var(--text-tertiary); }
   .foot-note {
     margin-block-start: var(--space-8);
     padding-block-start: var(--space-4);

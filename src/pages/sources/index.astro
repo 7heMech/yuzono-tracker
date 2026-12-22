@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import SourceSearch from '../../components/SourceSearch.svelte';
 import { SOURCES, langLabel, sourcePath } from '../../lib/sources';
+import { DEFAULT_RATINGS, type Rating } from '../../lib/rating';
 
 /**
  * Prerendered, because the catalogue only changes when the extension index
@@ -44,19 +45,19 @@ const rows = SOURCES.map((s) => ({
   name: s.name,
   lang: s.lang,
   label: langLabel(s.lang),
-  nsfw: s.nsfw,
+  rating: s.rating,
   extName: s.extName,
 }));
 
 const languages = new Set(SOURCES.map((s) => s.lang)).size;
 
-/**
- * How many rows are visible with the 18+ toggle off — the state the markup is
- * rendered in. The island needs it so that "202 of 310 sources" is already
- * correct in the static HTML and does not visibly correct itself a moment
- * later. Two integers, not the catalogue.
- */
-const visible = rows.filter((r) => !r.nsfw).length;
+const counts: Record<Rating, number> = {
+  safe: rows.filter((r) => r.rating === 'safe').length,
+  mixed: rows.filter((r) => r.rating === 'mixed').length,
+  nsfw: rows.filter((r) => r.rating === 'nsfw').length,
+};
+
+const visible = rows.filter((r) => DEFAULT_RATINGS.includes(r.rating)).length;
 ---
 
 <Base title="Sources">
@@ -68,42 +69,22 @@ const visible = rows.filter((r) => !r.nsfw).length;
     </p>
   </header>
 
-  <SourceSearch total={SOURCES.length} visible={visible} client:load />
+  <SourceSearch total={SOURCES.length} visible={visible} counts={counts} client:load />
 
-  {/*
-    A JSX comment, not an HTML one: this is the page whose transfer size the
-    change is about, and an HTML comment would ship every word of it.
-
-    `id` is the contract with SourceSearch — it finds this list with
-    getElementById and the input points at it with aria-controls. Renaming it
-    breaks the filter silently, so rename it in both files or not at all.
-
-    Each row carries only what filtering needs that is not already legible in
-    the markup: `data-nsfw` as a flag, and `data-ext` on the 47 sources whose
-    extension is named differently from the source. The name itself is read back
-    out of `.cell-name`, because putting it in an attribute as well would be the
-    duplication this change exists to remove.
-
-    18+ rows ship `hidden`, matching the toggle's default. Rendering them
-    visible and letting the island hide them on hydration would flash 108 names
-    and then jump the layout; `hidden` also keeps them out of the accessibility
-    tree and out of the tab order until the toggle is pressed. The cost is that
-    a visitor with JavaScript off cannot reveal them — they still get the 202
-    that are visible by default, where before they got none of the 310.
-  */}
   <ul class="grid" id="source-grid">
     {
       rows.map((s) => (
         <li
-          hidden={s.nsfw}
-          data-nsfw={s.nsfw ? '' : undefined}
+          hidden={s.rating === 'nsfw'}
+          data-rating={s.rating}
           data-ext={s.extName === s.name ? undefined : s.extName}
         >
           <a class="cell" href={s.path}>
             <span class="cell-name">{s.name}</span>
             <span class="cell-meta">
               <span class="lang" title={s.label}>{s.lang}</span>
-              {s.nsfw && <span class="flag">18+</span>}
+              {s.rating === 'mixed' && <span class="flag mixed">Mixed</span>}
+              {s.rating === 'nsfw' && <span class="flag nsfw">NSFW</span>}
             </span>
           </a>
         </li>
@@ -159,6 +140,7 @@ const visible = rows.filter((r) => !r.nsfw).length;
   .flag {
     font-family: var(--font-data);
     font-size: var(--text-xs);
-    color: var(--dead);
   }
+  .flag.mixed { color: var(--mixed); }
+  .flag.nsfw { color: var(--dead); }
 </style>

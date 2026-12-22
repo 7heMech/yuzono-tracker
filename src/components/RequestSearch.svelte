@@ -145,7 +145,8 @@
               </span>
               <span class="hit-meta">
                 <span class="votes">{people(r.votes)}</span>
-                {#if r.nsfw}<span class="hit-nsfw">18+</span>{/if}
+                {#if r.rating === 'mixed'}<span class="hit-mixed">Mixed</span>{/if}
+                {#if r.rating === 'nsfw'}<span class="hit-nsfw">NSFW</span>{/if}
               </span>
             </button>
           </li>
@@ -222,6 +223,7 @@
     font-size: var(--text-sm);
   }
   .votes { color: var(--text-tertiary); white-space: nowrap; }
+  .hit-mixed { font-family: var(--font-data); font-size: var(--text-xs); color: var(--mixed); }
   .hit-nsfw { font-family: var(--font-data); font-size: var(--text-xs); color: var(--dead); }
   .none {
     display: grid;

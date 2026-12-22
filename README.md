@@ -133,18 +133,15 @@ migrations to local D1 before the server starts.
 
 ### Pin the Bun version
 
-Workers Builds ships Bun 1.2.15 by default and does not read the
-`packageManager` field in `package.json`. For Bun the only override is a build
-variable. Set it once, in the Worker's Settings → Build → Build Variables and
-Secrets:
+`package.json` pins Bun to `1.5.0` through `packageManager` and `engines.bun`.
+GitHub Actions workflows read `package.json` via `bun-version-file`, and
+Cloudflare Workers Builds reads `packageManager` directly. If you set
+`BUN_VERSION` in the Worker's Settings → Build → Build Variables and Secrets,
+update it to `1.5.0` or remove it so `packageManager` takes effect:
 
 ```
-BUN_VERSION = 1.4.0
+BUN_VERSION = 1.5.0
 ```
-
-`packageManager` and `engines.bun` are declared in `package.json` all the
-same. They pin every other CI and keep local installs honest, and they are the
-place to look when the build variable needs bumping.
 
 ### Two things Cloudflare cannot do for you
 
@@ -263,40 +260,10 @@ anything less certain goes to `/review`, which moderators can reach as well as
 admins. The matching heuristics are shared with `scripts/import-issues.ts`, so
 the live sync and the seed agree about what an issue means.
 
-### Who owns the 18+ flag
+### Who owns content ratings
 
-The catalogue, for any report against a source that exists in it. `nsfwFor` in
-`src/lib/github.ts` is the one place that decides, and every writer goes through
-it: filing on `/new`, adopting an issue, and the reconcile. A GitHub `18+` label
-is consulted **only** when there is no catalogue entry to ask — a request for a
-site that is not in the repo yet, or an adopted issue whose source could not be
-matched. On those rows the label may only ever switch the flag on, so a label
-removal upstream cannot quietly undo a moderator who marked something by hand.
+The catalogue owns the rating (`safe`, `mixed`, or `nsfw`) for any report against a source that exists in it. `scripts/sync-sources.ts` reads `contentWarning` from the v2 extension index at `index.json`, and `ratingFor` in `src/lib/github.ts` is the one place that maps a source and its labels to a rating. Every writer goes through that rule: filing on `/new`, filing a feature on `/request`, adopting an issue, and running `reconcileRating` in `src/lib/github-sync.ts`.
 
-This was wrong for a long time. The original import read the label
-unconditionally, so 46 of the 174 catalogue-backed rows disagreed with the
-catalogue and 45 reports about adult sources sat on the default board. Nothing
-in the running system could correct them, because a sync pass only ever wrote
-`status` to a linked report. `reconcileNsfw` in `src/lib/github-sync.ts` now
-re-derives the flag set-wise on every pass, which also means a source whose flag
-changes upstream propagates on the next sync rather than never.
+For a row without a catalogue entry, such as a source request or an unmatched issue, `reconcileRating` checks the GitHub `18+` label only when the stored rating is still `safe`. On those rows the label promotes `safe` to `nsfw`, so removing the label upstream cannot undo a moderator's manual decision and `reconcileRating` keeps a moderator's `mixed` rating intact.
 
-The rows that predate all this are repaired by migration
-`0008_realign_nsfw_with_catalogue`, so the normal route applies it:
-
-```sh
-bun run db:remote
-```
-
-That migration carries a snapshot of the catalogue's 108 adult source ids, which
-is what a migration is for — it records a one-time correction, and `reconcileNsfw`
-rather than the migration is what keeps things correct afterwards. Same shape as
-the `CASE` in `0005`, which froze a copy of `problemKeyFor`. Rows with no
-`source_id` are untouched by it.
-
-Worth knowing what the flag means, because it is coarser than it reads. Upstream
-sets it on 108 of 310 sources, including Miruro.tv, KissKH, Anikage and
-Animenosub, which are not adult sites but do carry some adult content. The
-extension repos are preparing a three-state SAFE / MIXED / NSFW classification
-in which those land in MIXED, but neither the library nor the apps support it
-yet, so a boolean is all there is to read. `nsfwFor` is the seam for it.
+The boards default to showing Safe and Mixed reports and hiding NSFW reports. Filters use `?rating=` with `safe`, `mixed`, `nsfw`, comma-separated pairs, or `all`, and existing `?nsfw=1` links still map to `all`. Migration `0011_tranquil_the_hunter` adds the `rating` column and the `reports_board_rating` index while keeping the legacy `nsfw` column populated for zero-downtime deploys.

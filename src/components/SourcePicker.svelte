@@ -17,11 +17,13 @@
    * The hidden input is here rather than in the caller because it *is* this
    * control's output: whatever the page does with it, the field is `source`.
    */
+  import type { Rating } from '../lib/rating';
+
   export type SourceRow = {
     id: string;
     name: string;
     lang: string;
-    nsfw: boolean;
+    rating: Rating;
     extName: string;
     extVersion: string;
   };
@@ -131,7 +133,11 @@
                 onclick={() => pick(s)}
               >
                 <span>{s.name}</span>
-                <span class="lang">{langLabels[s.lang] ?? s.lang}</span>
+                <span class="opt-meta">
+                  <span class="lang">{langLabels[s.lang] ?? s.lang}</span>
+                  {#if s.rating === 'mixed'}<span class="opt-mixed">Mixed</span>{/if}
+                  {#if s.rating === 'nsfw'}<span class="opt-nsfw">NSFW</span>{/if}
+                </span>
               </button>
             </li>
           {/each}
@@ -171,6 +177,9 @@
     text-align: start;
   }
   .hit:hover, .hit.active { background: var(--surface-active); }
+  .opt-meta { display: flex; align-items: center; gap: var(--space-2); flex: none; }
+  .opt-mixed { font-family: var(--font-data); font-size: var(--text-xs); color: var(--mixed); }
+  .opt-nsfw { font-family: var(--font-data); font-size: var(--text-xs); color: var(--dead); }
   .none { padding: var(--space-3); font-size: var(--text-sm); color: var(--text-tertiary); }
   .none a { color: var(--signal-ink); text-decoration: underline; }
 

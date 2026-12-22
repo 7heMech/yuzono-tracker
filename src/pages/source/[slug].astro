@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import SourceStatus from '../../components/SourceStatus.astro';
 import { ALL_SOURCES, langDir, langLabel } from '../../lib/sources';
+import { RATING_LABELS } from '../../lib/rating';
 import { absoluteDate } from '../../lib/format';
 
 // One page per catalogue entry, live and removed. These are the search-landing
@@ -76,17 +77,28 @@ const host = (() => {
         <dd class="num">v{source.extVersion}</dd>
       </div>
       <div>
+        <dt class="label">Rating</dt>
+        <dd>{RATING_LABELS[source.rating]}</dd>
+      </div>
+      <div>
         <dt class="label">Source id</dt>
         <dd class="num id">{source.id}</dd>
       </div>
     </dl>
   </header>
 
-  {source.nsfw && (
-    <p class="nsfw">
+  {source.rating === 'mixed' && (
+    <p class="rating-notice mixed">
       {source.removed
-        ? 'This source was marked 18+ while it was in the catalogue.'
-        : 'This source is marked 18+.'}
+        ? 'This source was rated Mixed while it was in the catalogue. It carried some adult content.'
+        : 'This source is rated Mixed. It carries some adult content.'}
+    </p>
+  )}
+  {source.rating === 'nsfw' && (
+    <p class="rating-notice nsfw">
+      {source.removed
+        ? 'This source was rated NSFW while it was in the catalogue.'
+        : 'This source is rated NSFW.'}
     </p>
   )}
 
@@ -136,15 +148,17 @@ const host = (() => {
   .facts dd { margin-block-start: 2px; font-size: var(--text-sm); }
   .facts .id { color: var(--text-tertiary); }
 
-  .nsfw {
+  .rating-notice {
     margin-block-end: var(--space-4);
     padding: var(--space-2) var(--space-3);
     border: 1px solid var(--border-default);
-    border-inline-start: 2px solid var(--dead);
+    border-inline-start-width: 2px;
     border-radius: var(--radius-md);
     font-size: var(--text-sm);
     color: var(--text-secondary);
   }
+  .rating-notice.mixed { border-inline-start-color: var(--mixed); }
+  .rating-notice.nsfw { border-inline-start-color: var(--dead); }
 
   .loading { display: grid; gap: var(--space-2); }
   .loading .line { block-size: 14px; inline-size: var(--w); }

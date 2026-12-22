@@ -1,17 +1,23 @@
 ---
 import { languageFacets, SOURCES } from '../lib/sources';
 import { BOARD_VIEW_COPY, CAUSE_LABELS, type BoardFamily } from '../lib/format';
+import {
+  isDefaultRatings,
+  RATING_LABELS,
+  RATINGS,
+  serializeRatingFilter,
+  toggleRating,
+  type Rating,
+} from '../lib/rating';
 import type { BoardState } from '../lib/queries';
 
 interface Props {
   family: BoardFamily;
   lang?: string;
   cause?: string;
-  nsfw: boolean;
+  ratings: readonly Rating[];
   sort: string;
-  /** Which third of the backlog is on screen. */
   state?: BoardState;
-  /** How many are open, fixed or closed-without-a-fix, in this family. */
   openCount: number;
   fixedCount: number;
   otherCount: number;
@@ -21,7 +27,7 @@ const {
   family,
   lang = '',
   cause = '',
-  nsfw,
+  ratings,
   sort,
   state = 'open',
   openCount,
@@ -31,10 +37,33 @@ const {
 const langs = languageFacets();
 const views = BOARD_VIEW_COPY[family];
 
-// Counted, not typed. This was hardcoded as "108 of 310 sources are marked
-// 18+", which was true and would have gone quietly wrong the next time
-// `bun run sync:sources` pulled a new catalogue.
-const adult = SOURCES.filter((s) => s.nsfw).length;
+const ratingCounts: Record<Rating, number> = {
+  safe: SOURCES.filter((s) => s.rating === 'safe').length,
+  mixed: SOURCES.filter((s) => s.rating === 'mixed').length,
+  nsfw: SOURCES.filter((s) => s.rating === 'nsfw').length,
+};
+
+const ratingOptions = RATINGS.map((key) => {
+  const active = ratings.includes(key);
+  const sole = active && ratings.length === 1;
+  const label = RATING_LABELS[key];
+  const count = ratingCounts[key];
+  return {
+    key,
+    label,
+    count,
+    active,
+    sole,
+    value: serializeRatingFilter(toggleRating(ratings, key)),
+    ariaLabel: sole
+      ? `${label} is the only selected rating`
+      : active
+        ? `Hide the ${count} sources marked ${label}`
+        : `Show the ${count} sources marked ${label}`,
+  };
+});
+
+const ratingParam = isDefaultRatings(ratings) ? '' : serializeRatingFilter(ratings);
 
 // 41 languages is past Hick's-law territory for chips, so language is a select
 // while the handful of causes stay as one-tap chips.
@@ -77,9 +106,6 @@ const states = (['open', 'fixed', 'other'] as const).map((key) => ({
 
 <form class="filters" method="get" role="search">
   <div class="line primary">
-    {/* First control on the bar, because it decides what every other one
-        filters. Counts on the chips for the same reason the 18+ chip carries
-        one: "Fixed" alone does not say that 468 of these exist. */}
     <div class="segmented states" role="group" aria-label="Open, fixed or other">
       {
         states.map((v) => (
@@ -124,23 +150,22 @@ const states = (['open', 'fixed', 'other'] as const).map((key) => ({
 
     <span class="spacer"></span>
 
-    {/* The count is on the chip rather than in a `title`, which a phone never
-        shows — and it is the count that makes the control make sense, since
-        "18+" alone does not say that a third of the catalogue is hidden behind
-        it. Same shape as the language options, which also carry their counts. */}
-    <button
-      class="chip nsfw"
-      type="submit"
-      name="nsfw"
-      value={nsfw ? '' : '1'}
-      aria-pressed={nsfw}
-      aria-label={
-        nsfw
-          ? `Hide the ${adult} sources marked 18+`
-          : `Include the ${adult} sources marked 18+, of ${SOURCES.length}`
-      }>
-      18+ ({adult})
-    </button>
+    <div class="segmented ratings" role="group" aria-label="Content rating">
+      {
+        ratingOptions.map((opt) => (
+          <button
+            class="chip"
+            type={opt.sole ? 'button' : 'submit'}
+            name={opt.sole ? undefined : 'rating'}
+            value={opt.sole ? undefined : opt.value}
+            aria-pressed={opt.active}
+            aria-disabled={opt.sole ? 'true' : undefined}
+            aria-label={opt.ariaLabel}>
+            {opt.label} ({opt.count})
+          </button>
+        ))
+      }
+    </div>
   </div>
 
   {
@@ -168,7 +193,7 @@ const states = (['open', 'fixed', 'other'] as const).map((key) => ({
       press, or changing the language on the fixed board would drop you back to
       the open one. */}
   <input type="hidden" name="state" value={state} />
-  {nsfw && <input type="hidden" name="nsfw" value="1" />}
+  {ratingParam && <input type="hidden" name="rating" value={ratingParam} />}
   {lang && <input type="hidden" name="lang" value={lang} />}
   {cause && <input type="hidden" name="cause" value={cause} />}
 </form>
@@ -186,23 +211,17 @@ const states = (['open', 'fixed', 'other'] as const).map((key) => ({
     gap: var(--space-2);
     flex-wrap: wrap;
   }
-  /* Desktop keeps all four on one line. A phone gets three rows and no more,
-     because the comment on the cause row below is the constraint for this whole
-     bar: filters must not push the list the page exists for below the fold.
-     So Open/Fixed pairs with 18+ on the first row, the language select takes a
-     full row of its own (a select is easier to hit wide anyway), and the sort
-     keeps the third. Explicit orders, since source order cannot express that. */
-  .primary .states { order: 0; flex-basis: auto; }
-  .primary .spacer { order: 1; }
-  .primary .nsfw { order: 2; }
-  .primary #lang { order: 3; flex-basis: 100%; }
-  .primary .sorts { order: 4; flex-basis: 100%; }
+  .primary .states { order: 0; flex-basis: 100%; }
+  .primary .spacer { display: none; }
+  .primary #lang { order: 1; flex-basis: 100%; }
+  .primary .sorts { order: 2; flex-basis: 100%; }
+  .primary .ratings { order: 3; flex-basis: 100%; }
   @media (min-width: 641px) {
-    .primary .states { order: 0; }
+    .primary .states { order: 0; flex-basis: auto; }
     .primary #lang { order: 1; flex-basis: auto; margin-inline-start: var(--space-2); }
     .primary .sorts { order: 2; flex-basis: auto; margin-inline-start: var(--space-2); }
-    .primary .spacer { order: 3; }
-    .primary .nsfw { order: 4; }
+    .primary .spacer { display: block; order: 3; }
+    .primary .ratings { order: 4; flex-basis: auto; }
   }
   .select.compact {
     inline-size: auto;
@@ -229,8 +248,7 @@ const states = (['open', 'fixed', 'other'] as const).map((key) => ({
   .segmented .chip {
     border-color: transparent;
   }
-  /* "18+ (108)" is one label, not two lines. */
-  .nsfw { white-space: nowrap; }
+  .ratings { min-inline-size: 0; }
   .causes .label {
     margin-inline-end: var(--space-1);
     flex: none;
@@ -248,23 +266,14 @@ const states = (['open', 'fixed', 'other'] as const).map((key) => ({
     .causes::-webkit-scrollbar { display: none; }
     /* No scroll-snap: it snapped past the "Cause" label on load, hiding it. */
     .causes .chip { flex: none; }
-    .sorts { inline-size: 100%; }
-    .segmented .chip { flex: 1; text-align: center; }
-    /* Three chips carrying counts, beside the 18+ chip rather than across
-       their own row: full width would make each third wide enough to look like
-       a button and cost the row the 18+ chip is on. The three no longer fit
-       390px alongside it, so the group scrolls sideways instead of wrapping —
-       same treatment as .causes above, bleed and hidden scrollbar included. */
-    .states {
-      flex: 0 1 auto;
-      min-inline-size: 0;
+    .sorts, .ratings { inline-size: 100%; }
+    .segmented .chip { flex: 1; justify-content: center; text-align: center; }
+    .states, .ratings {
       flex-wrap: nowrap;
       overflow-x: auto;
       scrollbar-width: none;
-      margin-inline-start: calc(-1 * var(--space-4));
-      padding-inline-start: var(--space-4);
     }
-    .states::-webkit-scrollbar { display: none; }
-    .states .chip { flex: none; }
+    .states::-webkit-scrollbar, .ratings::-webkit-scrollbar { display: none; }
+    .states .chip, .ratings .chip { flex: 1 0 auto; }
   }
 </style>
