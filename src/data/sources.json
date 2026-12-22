@@ -29,8 +29,8 @@
     "baseUrl": "https://4khdhub.one",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.fourkhdhub",
     "extName": "4KHDHub",
-    "extVersion": "16.2",
-    "extVersionCode": 2,
+    "extVersion": "16.3",
+    "extVersionCode": 3,
     "rating": "safe"
   },
   {
@@ -219,8 +219,8 @@
     "baseUrl": "https://anime-sama.to",
     "extPkg": "eu.kanade.tachiyomi.animeextension.fr.animesama",
     "extName": "Anime-Sama",
-    "extVersion": "16.38",
-    "extVersionCode": 38,
+    "extVersion": "16.39",
+    "extVersionCode": 39,
     "rating": "safe"
   },
   {
@@ -253,8 +253,8 @@
     "baseUrl": "https://animee4up.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ar.anime4up",
     "extName": "Anime4up",
-    "extVersion": "16.86",
-    "extVersionCode": 86,
+    "extVersion": "16.87",
+    "extVersionCode": 87,
     "rating": "safe"
   },
   {
@@ -264,8 +264,8 @@
     "baseUrl": "https://animeav1.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.animeav1",
     "extName": "AnimeAv1",
-    "extVersion": "16.13",
-    "extVersionCode": 13,
+    "extVersion": "16.14",
+    "extVersionCode": 14,
     "rating": "safe"
   },
   {
@@ -275,8 +275,8 @@
     "baseUrl": "https://animebalkan.org",
     "extPkg": "eu.kanade.tachiyomi.animeextension.sr.animebalkan",
     "extName": "AnimeBalkan",
-    "extVersion": "16.22",
-    "extVersionCode": 22,
+    "extVersion": "16.24",
+    "extVersionCode": 24,
     "rating": "safe"
   },
   {
@@ -391,8 +391,8 @@
     "baseUrl": "https://animeindo.skin",
     "extPkg": "eu.kanade.tachiyomi.animeextension.id.animeindo",
     "extName": "AnimeIndo",
-    "extVersion": "16.37",
-    "extVersionCode": 37,
+    "extVersion": "16.38",
+    "extVersionCode": 38,
     "rating": "safe"
   },
   {
@@ -413,8 +413,8 @@
     "baseUrl": "https://www.anime-jl.net",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.animejl",
     "extName": "Animejl",
-    "extVersion": "16.30",
-    "extVersionCode": 30,
+    "extVersion": "16.31",
+    "extVersionCode": 31,
     "rating": "nsfw"
   },
   {
@@ -435,8 +435,8 @@
     "baseUrl": "https://animekhor.org",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.animekhor",
     "extName": "AnimeKhor",
-    "extVersion": "16.38",
-    "extVersionCode": 38,
+    "extVersion": "16.39",
+    "extVersionCode": 39,
     "rating": "safe"
   },
   {
@@ -468,8 +468,8 @@
     "baseUrl": "https://animeler.pw",
     "extPkg": "eu.kanade.tachiyomi.animeextension.tr.animeler",
     "extName": "Animeler",
-    "extVersion": "16.41",
-    "extVersionCode": 41,
+    "extVersion": "16.42",
+    "extVersionCode": 42,
     "rating": "safe"
   },
   {
@@ -591,8 +591,8 @@
     "baseUrl": "https://jet.animerco.org",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ar.animerco",
     "extName": "Animerco",
-    "extVersion": "16.67",
-    "extVersionCode": 67,
+    "extVersion": "16.68",
+    "extVersionCode": 68,
     "rating": "safe"
   },
   {
@@ -958,8 +958,8 @@
     "baseUrl": "https://www.animeworld.ac",
     "extPkg": "eu.kanade.tachiyomi.animeextension.it.animeworld",
     "extName": "ANIMEWORLD.tv",
-    "extVersion": "16.65",
-    "extVersionCode": 65,
+    "extVersion": "16.66",
+    "extVersionCode": 66,
     "rating": "safe"
   },
   {
@@ -969,8 +969,8 @@
     "baseUrl": "https://animexin.dev",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.animexin",
     "extName": "AnimeXin",
-    "extVersion": "16.36",
-    "extVersionCode": 36,
+    "extVersion": "16.37",
+    "extVersionCode": 37,
     "rating": "safe"
   },
   {
@@ -1006,6 +1006,17 @@
     "extName": "Animostream",
     "extVersion": "16.3",
     "extVersionCode": 3,
+    "rating": "safe"
+  },
+  {
+    "id": "3112498618371890109",
+    "name": "ANIMOTVSLASH",
+    "lang": "en",
+    "baseUrl": "https://animotvslash.org",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.en.animotvslash",
+    "extName": "ANIMOTVSLASH",
+    "extVersion": "16.11",
+    "extVersionCode": 11,
     "rating": "safe"
   },
   {
@@ -1645,8 +1656,8 @@
     "baseUrl": "https://a101.aniweek.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ko.aniweek",
     "extName": "Aniweek",
-    "extVersion": "16.22",
-    "extVersionCode": 22,
+    "extVersion": "16.23",
+    "extVersionCode": 23,
     "rating": "safe"
   },
   {
@@ -1667,8 +1678,8 @@
     "baseUrl": "https://anizm.net",
     "extPkg": "eu.kanade.tachiyomi.animeextension.tr.anizm",
     "extName": "Anizm",
-    "extVersion": "16.52",
-    "extVersionCode": 52,
+    "extVersion": "16.53",
+    "extVersionCode": 53,
     "rating": "safe"
   },
   {
@@ -1711,8 +1722,8 @@
     "baseUrl": "https://asiaflix.net",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.asiaflix",
     "extName": "AsiaFlix",
-    "extVersion": "16.39",
-    "extVersionCode": 39,
+    "extVersion": "16.40",
+    "extVersionCode": 40,
     "rating": "safe"
   },
   {
@@ -1722,8 +1733,8 @@
     "baseUrl": "https://asialiveaction.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.asialiveaction",
     "extName": "AsiaLiveAction",
-    "extVersion": "16.58",
-    "extVersionCode": 58,
+    "extVersion": "16.59",
+    "extVersionCode": 59,
     "rating": "safe"
   },
   {
@@ -1733,8 +1744,8 @@
     "baseUrl": "https://asyaanimeleri.top",
     "extPkg": "eu.kanade.tachiyomi.animeextension.tr.asyaanimeleri",
     "extName": "AsyaAnimeleri",
-    "extVersion": "16.32",
-    "extVersionCode": 32,
+    "extVersion": "16.33",
+    "extVersionCode": 33,
     "rating": "safe"
   },
   {
@@ -1821,8 +1832,8 @@
     "baseUrl": "https://chikianimation.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.chikianimation",
     "extName": "Chikianimation",
-    "extVersion": "16.2",
-    "extVersionCode": 2,
+    "extVersion": "16.3",
+    "extVersionCode": 3,
     "rating": "safe"
   },
   {
@@ -1832,8 +1843,8 @@
     "baseUrl": "https://chineseanime.in",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.chineseanime",
     "extName": "ChineseAnime",
-    "extVersion": "16.42",
-    "extVersionCode": 42,
+    "extVersion": "16.43",
+    "extVersionCode": 43,
     "rating": "safe"
   },
   {
@@ -1866,8 +1877,8 @@
     "baseUrl": "https://www.cinecalidad.am",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.cinecalidad",
     "extName": "CineCalidad",
-    "extVersion": "16.47",
-    "extVersionCode": 47,
+    "extVersion": "16.48",
+    "extVersionCode": 48,
     "rating": "safe"
   },
   {
@@ -1877,8 +1888,8 @@
     "baseUrl": "https://cinejoy.pk",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.cinejoy",
     "extName": "Cinejoy",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "rating": "mixed"
   },
   {
@@ -1967,8 +1978,8 @@
     "baseUrl": "https://www.desidubanime.me",
     "extPkg": "eu.kanade.tachiyomi.animeextension.hi.desidubanime",
     "extName": "DesiDubAnime",
-    "extVersion": "16.1",
-    "extVersionCode": 1,
+    "extVersion": "16.2",
+    "extVersionCode": 2,
     "rating": "safe"
   },
   {
@@ -1990,8 +2001,8 @@
     "baseUrl": "https://detodopeliculas.nu",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.detodopeliculas",
     "extName": "DeTodoPeliculas",
-    "extVersion": "16.30",
-    "extVersionCode": 30,
+    "extVersion": "16.31",
+    "extVersionCode": 31,
     "rating": "safe"
   },
   {
@@ -2012,8 +2023,8 @@
     "baseUrl": "https://docchi.pl",
     "extPkg": "eu.kanade.tachiyomi.animeextension.pl.docchi",
     "extName": "Docchi",
-    "extVersion": "16.26",
-    "extVersionCode": 26,
+    "extVersion": "16.27",
+    "extVersionCode": 27,
     "rating": "mixed"
   },
   {
@@ -2034,8 +2045,8 @@
     "baseUrl": "https://donghuastream.org",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.donghuastream",
     "extName": "DonghuaStream",
-    "extVersion": "16.35",
-    "extVersionCode": 35,
+    "extVersion": "16.36",
+    "extVersionCode": 36,
     "rating": "safe"
   },
   {
@@ -2045,8 +2056,8 @@
     "baseUrl": "https://doramasflix.in",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.doramasflix",
     "extName": "Doramasflix",
-    "extVersion": "16.62",
-    "extVersionCode": 62,
+    "extVersion": "16.63",
+    "extVersionCode": 63,
     "rating": "safe"
   },
   {
@@ -2090,8 +2101,8 @@
     "baseUrl": "https://tv10.egydead.live",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ar.egydead",
     "extName": "Egy Dead",
-    "extVersion": "16.38",
-    "extVersionCode": 38,
+    "extVersion": "16.39",
+    "extVersionCode": 39,
     "rating": "safe"
   },
   {
@@ -2113,8 +2124,8 @@
     "baseUrl": "https://l.ennovelas-tv.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.ennovelas",
     "extName": "EnNovelas",
-    "extVersion": "16.31",
-    "extVersionCode": 31,
+    "extVersion": "16.32",
+    "extVersionCode": 32,
     "rating": "safe"
   },
   {
@@ -2159,8 +2170,8 @@
     "baseUrl": "https://fboxtv.bz",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.fboxtv",
     "extName": "FboxTV",
-    "extVersion": "16.1",
-    "extVersionCode": 1,
+    "extVersion": "16.2",
+    "extVersionCode": 2,
     "rating": "safe"
   },
   {
@@ -2203,8 +2214,8 @@
     "baseUrl": "https://flixlatam.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.flixlatam",
     "extName": "FlixLatam",
-    "extVersion": "16.37",
-    "extVersionCode": 37,
+    "extVersion": "16.38",
+    "extVersionCode": 38,
     "rating": "safe"
   },
   {
@@ -2236,8 +2247,8 @@
     "baseUrl": "https://franime.fr",
     "extPkg": "eu.kanade.tachiyomi.animeextension.fr.franime",
     "extName": "FRAnime",
-    "extVersion": "16.35",
-    "extVersionCode": 35,
+    "extVersion": "16.36",
+    "extVersionCode": 36,
     "rating": "mixed"
   },
   {
@@ -2247,8 +2258,8 @@
     "baseUrl": "https://french-anime.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.fr.frenchanime",
     "extName": "French Anime",
-    "extVersion": "16.39",
-    "extVersionCode": 39,
+    "extVersion": "16.40",
+    "extVersionCode": 40,
     "rating": "safe"
   },
   {
@@ -2258,8 +2269,8 @@
     "baseUrl": "https://fullraces.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.fullraces",
     "extName": "Fullraces",
-    "extVersion": "16.1",
-    "extVersionCode": 1,
+    "extVersion": "16.2",
+    "extVersionCode": 2,
     "rating": "safe"
   },
   {
@@ -2280,8 +2291,8 @@
     "baseUrl": "https://gnula.life",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.gnula",
     "extName": "Gnula",
-    "extVersion": "16.59",
-    "extVersionCode": 59,
+    "extVersion": "16.60",
+    "extVersionCode": 60,
     "rating": "safe"
   },
   {
@@ -2291,8 +2302,8 @@
     "baseUrl": "https://drive.google.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.googledrive",
     "extName": "Google Drive",
-    "extVersion": "16.19",
-    "extVersionCode": 19,
+    "extVersion": "16.20",
+    "extVersionCode": 20,
     "rating": "safe"
   },
   {
@@ -2402,8 +2413,8 @@
     "baseUrl": "https://on1.hds.quest",
     "extPkg": "eu.kanade.tachiyomi.animeextension.fr.hds",
     "extName": "HDS",
-    "extVersion": "16.26",
-    "extVersionCode": 26,
+    "extVersion": "16.27",
+    "extVersionCode": 27,
     "rating": "safe"
   },
   {
@@ -2424,8 +2435,8 @@
     "baseUrl": "https://hentaihaven.xxx",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.hentaihaven",
     "extName": "HentaiHaven",
-    "extVersion": "16.11",
-    "extVersionCode": 11,
+    "extVersion": "16.12",
+    "extVersionCode": 12,
     "rating": "nsfw"
   },
   {
@@ -2446,8 +2457,8 @@
     "baseUrl": "https://hentaila.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.hentaila",
     "extName": "Hentaila",
-    "extVersion": "16.55",
-    "extVersionCode": 55,
+    "extVersion": "16.56",
+    "extVersionCode": 56,
     "rating": "nsfw"
   },
   {
@@ -2479,8 +2490,8 @@
     "baseUrl": "https://hentaitk.net",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.hentaitk",
     "extName": "HentaiTk",
-    "extVersion": "16.35",
-    "extVersionCode": 35,
+    "extVersion": "16.36",
+    "extVersionCode": 36,
     "rating": "nsfw"
   },
   {
@@ -2580,8 +2591,8 @@
     "baseUrl": "https://jav.guru",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.javguru",
     "extName": "Jav Guru",
-    "extVersion": "16.54",
-    "extVersionCode": 54,
+    "extVersion": "16.55",
+    "extVersionCode": 55,
     "rating": "nsfw"
   },
   {
@@ -2591,8 +2602,8 @@
     "baseUrl": "https://javgg.net",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.javgg",
     "extName": "JavGG",
-    "extVersion": "16.29",
-    "extVersionCode": 29,
+    "extVersion": "16.30",
+    "extVersionCode": 30,
     "rating": "nsfw"
   },
   {
@@ -2602,8 +2613,8 @@
     "baseUrl": "",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.jellyfin",
     "extName": "Jellyfin",
-    "extVersion": "16.34",
-    "extVersionCode": 34,
+    "extVersion": "16.35",
+    "extVersionCode": 35,
     "rating": "safe"
   },
   {
@@ -2625,8 +2636,8 @@
     "baseUrl": "",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.jellyfin",
     "extName": "Jellyfin",
-    "extVersion": "16.34",
-    "extVersionCode": 34,
+    "extVersion": "16.35",
+    "extVersionCode": 35,
     "rating": "safe"
   },
   {
@@ -2648,8 +2659,8 @@
     "baseUrl": "",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.jellyfin",
     "extName": "Jellyfin",
-    "extVersion": "16.34",
-    "extVersionCode": 34,
+    "extVersion": "16.35",
+    "extVersionCode": 35,
     "rating": "safe"
   },
   {
@@ -2682,8 +2693,8 @@
     "baseUrl": "https://jkanime.net",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.jkanime",
     "extName": "Jkanime",
-    "extVersion": "16.60",
-    "extVersionCode": 60,
+    "extVersion": "16.61",
+    "extVersionCode": 61,
     "rating": "safe"
   },
   {
@@ -2749,8 +2760,8 @@
     "baseUrl": "https://kayoanime.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.kayoanime",
     "extName": "Kayoanime",
-    "extVersion": "16.16",
-    "extVersionCode": 16,
+    "extVersion": "16.17",
+    "extVersionCode": 17,
     "rating": "safe"
   },
   {
@@ -2837,8 +2848,8 @@
     "baseUrl": "https://www.lacartoons.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.lacartoons",
     "extName": "LACartoons",
-    "extVersion": "16.34",
-    "extVersionCode": 34,
+    "extVersion": "16.35",
+    "extVersionCode": 35,
     "rating": "safe"
   },
   {
@@ -2848,8 +2859,8 @@
     "baseUrl": "https://lamovie.org",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.lamovie",
     "extName": "LaMovie",
-    "extVersion": "16.36",
-    "extVersionCode": 36,
+    "extVersion": "16.37",
+    "extVersionCode": 37,
     "rating": "safe"
   },
   {
@@ -2881,8 +2892,8 @@
     "baseUrl": "https://lmanime.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.lmanime",
     "extName": "LMAnime",
-    "extVersion": "16.35",
-    "extVersionCode": 35,
+    "extVersion": "16.36",
+    "extVersionCode": 36,
     "rating": "safe"
   },
   {
@@ -2892,8 +2903,8 @@
     "baseUrl": "https://www.locopelis.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.locopelis",
     "extName": "LocoPelis",
-    "extVersion": "16.47",
-    "extVersionCode": 47,
+    "extVersion": "16.48",
+    "extVersionCode": 48,
     "rating": "nsfw"
   },
   {
@@ -2903,8 +2914,8 @@
     "baseUrl": "https://luciferdonghua.in",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.luciferdonghua",
     "extName": "LuciferDonghua",
-    "extVersion": "16.31",
-    "extVersionCode": 31,
+    "extVersion": "16.32",
+    "extVersionCode": 32,
     "rating": "safe"
   },
   {
@@ -2958,8 +2969,8 @@
     "baseUrl": "https://ww2.mhdflix.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.mhdflix",
     "extName": "MhdFlix",
-    "extVersion": "16.33",
-    "extVersionCode": 33,
+    "extVersion": "16.34",
+    "extVersionCode": 34,
     "rating": "mixed"
   },
   {
@@ -2969,8 +2980,8 @@
     "baseUrl": "https://minioppai.org",
     "extPkg": "eu.kanade.tachiyomi.animeextension.id.minioppai",
     "extName": "MiniOppai",
-    "extVersion": "16.22",
-    "extVersionCode": 22,
+    "extVersion": "16.23",
+    "extVersionCode": 23,
     "rating": "nsfw"
   },
   {
@@ -3091,8 +3102,8 @@
     "baseUrl": "https://www.mundodonghua.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.mundodonghua",
     "extName": "MundoDonghua",
-    "extVersion": "16.55",
-    "extVersionCode": 55,
+    "extVersion": "16.56",
+    "extVersionCode": 56,
     "rating": "safe"
   },
   {
@@ -3125,8 +3136,8 @@
     "baseUrl": "https://myasiantv.com.lv",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.myasiantv",
     "extName": "Myasiantv",
-    "extVersion": "16.2",
-    "extVersionCode": 2,
+    "extVersion": "16.3",
+    "extVersionCode": 3,
     "rating": "safe"
   },
   {
@@ -3612,8 +3623,8 @@
     "baseUrl": "https://aku.oploverz.diy",
     "extPkg": "eu.kanade.tachiyomi.animeextension.id.oploverz",
     "extName": "Oploverz",
-    "extVersion": "16.32",
-    "extVersionCode": 32,
+    "extVersion": "16.33",
+    "extVersionCode": 33,
     "rating": "safe"
   },
   {
@@ -3634,8 +3645,8 @@
     "baseUrl": "https://otakudesu.blog",
     "extPkg": "eu.kanade.tachiyomi.animeextension.id.otakudesu",
     "extName": "OtakuDesu",
-    "extVersion": "16.48",
-    "extVersionCode": 48,
+    "extVersion": "16.49",
+    "extVersionCode": 49,
     "rating": "safe"
   },
   {
@@ -3656,8 +3667,8 @@
     "baseUrl": "https://pandrama.eu",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.pandrama",
     "extName": "Pandrama",
-    "extVersion": "16.15",
-    "extVersionCode": 15,
+    "extVersion": "16.16",
+    "extVersionCode": 16,
     "rating": "safe"
   },
   {
@@ -3667,8 +3678,8 @@
     "baseUrl": "https://www2.pelisforte.se",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.pelisforte",
     "extName": "PelisForte",
-    "extVersion": "16.61",
-    "extVersionCode": 61,
+    "extVersion": "16.62",
+    "extVersionCode": 62,
     "rating": "safe"
   },
   {
@@ -3678,8 +3689,8 @@
     "baseUrl": "https://pelisplushd.bz",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.pelisplushd",
     "extName": "PelisPlusHD",
-    "extVersion": "16.101",
-    "extVersionCode": 101,
+    "extVersion": "16.102",
+    "extVersionCode": 102,
     "rating": "safe"
   },
   {
@@ -3689,8 +3700,8 @@
     "baseUrl": "https://pelisplushd.la",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.pelisplusph",
     "extName": "PelisPlusPh",
-    "extVersion": "16.102",
-    "extVersionCode": 102,
+    "extVersion": "16.103",
+    "extVersionCode": 103,
     "rating": "safe"
   },
   {
@@ -3712,8 +3723,8 @@
     "baseUrl": "https://pifansubs.club",
     "extPkg": "eu.kanade.tachiyomi.animeextension.pt.pifansubs",
     "extName": "Pi Fansubs",
-    "extVersion": "16.39",
-    "extVersionCode": 39,
+    "extVersion": "16.40",
+    "extVersionCode": 40,
     "rating": "nsfw"
   },
   {
@@ -3823,8 +3834,8 @@
     "baseUrl": "https://samatoden.blogspot.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.samatodenvideos",
     "extName": "Samato's Den: Videos",
-    "extVersion": "16.4",
-    "extVersionCode": 4,
+    "extVersion": "16.5",
+    "extVersionCode": 5,
     "rating": "nsfw"
   },
   {
@@ -3867,8 +3878,8 @@
     "baseUrl": "https://serieskao.top",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.serieskao",
     "extName": "SeriesKao",
-    "extVersion": "16.33",
-    "extVersionCode": 33,
+    "extVersion": "16.34",
+    "extVersionCode": 34,
     "rating": "safe"
   },
   {
@@ -3912,8 +3923,8 @@
     "baseUrl": "https://sololatino.net",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.sololatino",
     "extName": "SoloLatino",
-    "extVersion": "16.36",
-    "extVersionCode": 36,
+    "extVersion": "16.37",
+    "extVersionCode": 37,
     "rating": "safe"
   },
   {
@@ -4257,8 +4268,8 @@
     "baseUrl": "https://verani.me",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.veranime",
     "extName": "VerAni.me",
-    "extVersion": "16.13",
-    "extVersionCode": 13,
+    "extVersion": "16.14",
+    "extVersionCode": 14,
     "rating": "safe"
   },
   {
@@ -4268,8 +4279,8 @@
     "baseUrl": "https://wwv.veranimes.net",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.veranimes",
     "extName": "VerAnimes",
-    "extVersion": "16.31",
-    "extVersionCode": 31,
+    "extVersion": "16.32",
+    "extVersionCode": 32,
     "rating": "safe"
   },
   {
@@ -4279,8 +4290,8 @@
     "baseUrl": "https://www1.verpelis.top",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.verpelistop",
     "extName": "VerPelisTop",
-    "extVersion": "16.21",
-    "extVersionCode": 21,
+    "extVersion": "16.22",
+    "extVersionCode": 22,
     "rating": "safe"
   },
   {
@@ -4313,8 +4324,8 @@
     "baseUrl": "https://voiranime.cx",
     "extPkg": "eu.kanade.tachiyomi.animeextension.fr.voiranime",
     "extName": "Voiranime",
-    "extVersion": "16.10",
-    "extVersionCode": 10,
+    "extVersion": "16.11",
+    "extVersionCode": 11,
     "rating": "mixed"
   },
   {
@@ -4469,8 +4480,8 @@
     "baseUrl": "https://flemmix.run",
     "extPkg": "eu.kanade.tachiyomi.animeextension.fr.wiflix",
     "extName": "Wiflix",
-    "extVersion": "16.36",
-    "extVersionCode": 36,
+    "extVersion": "16.37",
+    "extVersionCode": 37,
     "rating": "safe"
   },
   {
@@ -4480,8 +4491,8 @@
     "baseUrl": "https://www.witanime.net",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ar.witanime",
     "extName": "WIT ANIME",
-    "extVersion": "16.70",
-    "extVersionCode": 70,
+    "extVersion": "16.71",
+    "extVersionCode": 71,
     "rating": "safe"
   },
   {
@@ -4546,8 +4557,8 @@
     "baseUrl": "https://ru.yummyani.me",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ru.yummyanime",
     "extName": "YummyAnime",
-    "extVersion": "16.6",
-    "extVersionCode": 6,
+    "extVersion": "16.7",
+    "extVersionCode": 7,
     "rating": "safe"
   },
   {
@@ -4580,8 +4591,8 @@
     "baseUrl": "https://www.zona-leros.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.zonaleros",
     "extName": "Zonaleros",
-    "extVersion": "16.27",
-    "extVersionCode": 27,
+    "extVersion": "16.28",
+    "extVersionCode": 28,
     "rating": "safe"
   },
   {
