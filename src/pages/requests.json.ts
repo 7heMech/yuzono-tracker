@@ -3,6 +3,7 @@ import { and, desc, eq, inArray } from 'drizzle-orm';
 import { db } from '../lib/db/client';
 import { OPEN_STATUSES, reports } from '../lib/db/schema';
 import { hostOf } from '../lib/host';
+import { RATING_CODES } from '../lib/rating';
 import { getSource } from '../lib/sources';
 
 /**
@@ -21,15 +22,10 @@ import { getSource } from '../lib/sources';
  *
  * Two arrays, not one list of mixed shapes:
  *
- *   r — source requests. [id, name, host, votes] with a trailing 1 on the 18+
- *       ones. This is what the request form's twin detection reads, and it has
- *       to keep reading exactly what it read before.
- *   f — feature requests against a source that already exists.
- *       [id, sourceId, name, ask, votes] on the same trailing-1 rule, where
- *       `name` is the catalogue's name for the source and `ask` is the stored
- *       title. The id is carried because the request form filters these by the
- *       source somebody has just picked, and a name is not a key: the catalogue
- *       has sources whose names differ only by language.
+ *   r — source requests. [id, name, host, votes, ratingCode?], omitting safe.
+ *       ratingCode uses 1 for nsfw and 2 for mixed.
+ *   f — feature requests. [id, sourceId, name, ask, votes, ratingCode?],
+ *       omitting safe.
  *
  * Positional, as in /sources.json: names, hosts and short asks would otherwise
  * be outweighed by their own repeated key names.
@@ -56,7 +52,7 @@ export const GET: APIRoute = async () => {
     url: reports.proposedUrl,
     title: reports.title,
     votes: reports.votes,
-    nsfw: reports.nsfw,
+    rating: reports.rating,
   } as const;
   const [requestRows, featureRows] = await Promise.all([
     db()
@@ -77,33 +73,30 @@ export const GET: APIRoute = async () => {
      and from proposed_name for the rest — the same fallback the board row uses,
      so the two surfaces name a source the same way. */
   const f = featureRows.map((row) => {
-    const name = getSource(row.sourceId)?.name ?? row.name ?? 'Unknown source';
+    const source = getSource(row.sourceId);
+    const name = source?.name ?? row.name ?? 'Unknown source';
+    const rating = source?.rating ?? row.rating;
     const out: (string | number)[] = [
       row.id,
-      // '' on the three rows that name a source the import could not match.
       row.sourceId ?? '',
       name,
       row.title,
       row.votes,
     ];
-    if (row.nsfw) out.push(1);
+    if (rating !== 'safe') out.push(RATING_CODES[rating]);
     return out;
   });
 
   const r = requestRows
-    // A request with no name cannot be recognised in a list, and only the 468
-    // imported rows can be in that state.
     .filter((row) => !!row.name)
     .map((row) => {
       const out: (string | number)[] = [
         row.id,
         row.name as string,
-        // The host, not the stored URL: it is what the matching compares and
-        // what the panel shows, and it is shorter.
         (row.url && hostOf(row.url)) || '',
         row.votes,
       ];
-      if (row.nsfw) out.push(1);
+      if (row.rating !== 'safe') out.push(RATING_CODES[row.rating]);
       return out;
     });
 

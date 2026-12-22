@@ -4,7 +4,7 @@ import {
   closedStatusFor,
   isMismatch,
   matchSourceHow,
-  nsfwFor,
+  ratingFor,
   promoteTitle,
   promoteUrl,
   reportIdFromBody,
@@ -211,39 +211,29 @@ describe('classifyIssue', () => {
     expect(c.proposedName).toBe('Nonexistent Site');
   });
 
-  test('the 18+ flag comes from the catalogue, not the label', () => {
-    // The catalogue owns it for a known source, exactly as filing does, so a
-    // stray label cannot flip a source's rating for everyone.
+  test('the content rating comes from the catalogue, not the label', () => {
     const c = classifyIssue(issue({ title: 'AniDB [EN]: video will not play', labels: [] }));
-    expect(c.nsfw).toBe(true);
+    expect(c.rating).toBe('mixed');
   });
 
   test('a matched source overrides the label in both directions', () => {
-    // The half that was actually broken in production. scripts/import-issues.ts
-    // read the label unconditionally, so hanime.tv — whose issue carried no
-    // `18+` label — was stored as safe and its report sat on the default board.
-    // 46 of 174 catalogue-backed rows disagreed with the catalogue this way.
     const adultNoLabel = classifyIssue(issue({ title: 'hanime.tv [EN]: site is down', labels: [] }));
     expect(adultNoLabel.sourceId).not.toBeNull();
-    expect(adultNoLabel.nsfw).toBe(true);
+    expect(adultNoLabel.rating).toBe('nsfw');
 
-    // And the converse: a label on a source the catalogue calls safe does not
-    // hide it. The label is not a second opinion, it is ignored outright.
     const tameWithLabel = classifyIssue(
       issue({ title: 'French Anime [FR]: video will not play', labels: ['18+'] }),
     );
     expect(tameWithLabel.sourceId).not.toBeNull();
-    expect(tameWithLabel.nsfw).toBe(false);
+    expect(tameWithLabel.rating).toBe('safe');
   });
 
-  test('with no catalogue entry the label is all there is', () => {
-    // A request for a site that does not exist yet, or an issue whose source
-    // could not be matched. Here the label is the only signal, so it is trusted.
+  test('with no catalogue entry the label maps to nsfw', () => {
     const c = classifyIssue(
       issue({ title: 'Nonexistent Site [EN]: broken', labels: ['18+'] }),
     );
     expect(c.sourceId).toBeNull();
-    expect(c.nsfw).toBe(true);
+    expect(c.rating).toBe('nsfw');
   });
 
   test('labels drive the kind', () => {
@@ -311,7 +301,7 @@ describe('promotion', () => {
       cause: null,
       proposedUrl: 'https://aniwaves.ru',
       body: null,
-      nsfw: false,
+      rating: 'safe',
     };
     const u = new URL(promoteUrl(req, 'yuzono/anime-extensions', 'https://t.example'));
     expect(u.searchParams.get('name')).toBe('AniWaves');
@@ -322,7 +312,7 @@ describe('promotion', () => {
     expect(u.searchParams.get('body')).toBe('Tracked at https://t.example/report/478');
   });
 
-  test('a source request includes the NSFW hint and body in other-details', () => {
+  test('a source request includes the rating hint and body in other-details', () => {
     const req: PromotableReport = {
       id: 10,
       kind: 'request' as const,
@@ -334,13 +324,23 @@ describe('promotion', () => {
       cause: null,
       proposedUrl: 'https://example.com',
       body: 'Please add this site',
-      nsfw: true,
+      rating: 'nsfw',
     };
     const u = new URL(promoteUrl(req, 'a/b', 'https://t'));
     const other = u.searchParams.get('other-details')!;
     expect(other).toContain('Please add this site');
     expect(other).toContain('18+/NSFW = yes');
     expect(other).toContain('Tracked at https://t/report/10');
+
+    const mixedReq: PromotableReport = { ...req, rating: 'mixed' };
+    const mixedOther = new URL(promoteUrl(mixedReq, 'a/b', 'https://t')).searchParams.get('other-details')!;
+    expect(mixedOther).toContain('18+/NSFW = mixed');
+    expect(mixedOther).toContain('Tracked at https://t/report/10');
+
+    const safeReq: PromotableReport = { ...req, rating: 'safe' };
+    const safeOther = new URL(promoteUrl(safeReq, 'a/b', 'https://t')).searchParams.get('other-details')!;
+    expect(safeOther).not.toContain('18+/NSFW');
+    expect(safeOther).toContain('Tracked at https://t/report/10');
   });
 
   test('a bug report prefills source, language and app fields', () => {
@@ -415,7 +415,7 @@ describe('promotion', () => {
       cause: null,
       proposedUrl: 'https://long.example',
       body: 'x'.repeat(5000),
-      nsfw: true,
+      rating: 'nsfw',
     };
     const other = new URL(promoteUrl(req, 'a/b', 'https://t')).searchParams.get('other-details')!;
     expect(other).toContain('Tracked at https://t/report/99');
@@ -436,7 +436,7 @@ describe('promotion', () => {
       cause: null,
       proposedUrl: 'https://cjk.example',
       body: '汉'.repeat(1000),
-      nsfw: true,
+      rating: 'nsfw',
     };
     const other = new URL(promoteUrl(req, 'a/b', 'https://t')).searchParams.get('other-details')!;
     expect(other).toContain('Tracked at https://t/report/101');
@@ -455,7 +455,7 @@ describe('promotion', () => {
       cause: null,
       proposedUrl: 'https://example.com/' + 'p/'.repeat(200),
       body: 'y'.repeat(5000),
-      nsfw: false,
+      rating: 'safe',
     };
     const url = promoteUrl(req, 'a/b', 'https://t');
     expect(url.length).toBeLessThanOrEqual(8000);
@@ -476,7 +476,7 @@ describe('promotion', () => {
       cause: null,
       proposedUrl: 'https://example.com/' + 'p/'.repeat(500),
       body: 'x'.repeat(500),
-      nsfw: false,
+      rating: 'safe',
     };
     const url = promoteUrl(req, 'a/b', 'https://t');
     expect(url.length).toBeLessThanOrEqual(8000);
@@ -506,39 +506,29 @@ describe('promotion', () => {
   });
 });
 
-describe('nsfwFor', () => {
-  /**
-   * The rule three callers answer to: `classifyIssue` above, the one-off
-   * importer in scripts/import-issues.ts, and `reconcileNsfw` in
-   * lib/github-sync.ts. They disagreed for months — the importer trusted the
-   * label even when it had matched a source — which is the whole reason this is
-   * a named, exported function rather than an expression in one of them.
-   */
-  test('a catalogue entry decides, whatever the labels say', () => {
-    expect(nsfwFor({ nsfw: true }, [])).toBe(true);
-    expect(nsfwFor({ nsfw: true }, ['18+'])).toBe(true);
-    expect(nsfwFor({ nsfw: false }, ['18+'])).toBe(false);
-    expect(nsfwFor({ nsfw: false }, [])).toBe(false);
+describe('ratingFor', () => {
+  test('a catalogue entry decides across all three ratings, whatever the labels say', () => {
+    expect(ratingFor({ rating: 'nsfw' }, [])).toBe('nsfw');
+    expect(ratingFor({ rating: 'nsfw' }, ['18+'])).toBe('nsfw');
+    expect(ratingFor({ rating: 'mixed' }, [])).toBe('mixed');
+    expect(ratingFor({ rating: 'mixed' }, ['18+'])).toBe('mixed');
+    expect(ratingFor({ rating: 'safe' }, ['18+'])).toBe('safe');
+    expect(ratingFor({ rating: 'safe' }, [])).toBe('safe');
   });
 
-  test('with no entry, the label speaks', () => {
-    // Both spellings of absent: a request has no source at all, and an
-    // unmatched issue resolves the lookup to undefined.
+  test('with no entry, the label maps to nsfw and otherwise safe', () => {
     for (const missing of [undefined, null]) {
-      expect(nsfwFor(missing, ['18+'])).toBe(true);
-      expect(nsfwFor(missing, [])).toBe(false);
-      expect(nsfwFor(missing, ['Source request', '18+'])).toBe(true);
+      expect(ratingFor(missing, ['18+'])).toBe('nsfw');
+      expect(ratingFor(missing, [])).toBe('safe');
+      expect(ratingFor(missing, ['Source request', '18+'])).toBe('nsfw');
     }
   });
 
   test('only the exact label counts', () => {
-    // Guards the `labels LIKE '%"18+"%'` test reconcileNsfw runs against the
-    // stored JSON array: a label that merely contains the digits must not read
-    // as the flag.
-    expect(nsfwFor(null, ['18'])).toBe(false);
-    expect(nsfwFor(null, ['NSFW'])).toBe(false);
-    expect(nsfwFor(null, ['not-18+'])).toBe(false);
-    expect(nsfwFor(null, ['18+ '])).toBe(false);
+    expect(ratingFor(null, ['18'])).toBe('safe');
+    expect(ratingFor(null, ['NSFW'])).toBe('safe');
+    expect(ratingFor(null, ['not-18+'])).toBe('safe');
+    expect(ratingFor(null, ['18+ '])).toBe('safe');
   });
 });
 
@@ -748,10 +738,10 @@ describe('tombstoned sources', () => {
   );
 
   test.skipIf(!noobsubsGone)(
-    'the nsfw flag comes from the last known catalogue value',
+    'the rating comes from the last known catalogue value',
     () => {
       const dead = REMOVED_SOURCES.find((s) => s.id === NOOBSUBS)!;
-      expect(nsfwFor(dead, [])).toBe(dead.nsfw);
+      expect(ratingFor(dead, [])).toBe(dead.rating);
     },
   );
 });

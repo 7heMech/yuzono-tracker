@@ -8,55 +8,71 @@
  * the app itself shows users, which makes it the only value a reporter can
  * realistically be expected to match.
  *
- * Sources the index has dropped are kept as tombstones rather than deleted.
- * Reports hold a bare source_id, so deleting a row strips every report about
- * that source of its name, 404s its prerendered page, and freezes its nsfw
- * flag outside reconcileNsfw's reach. mergeCatalogue stamps the day on the row
- * instead; a source the index lists again comes back live with fresh fields.
- *
  *   bun run sync:sources
  */
 
 import type { SourceRow } from '../src/lib/sources';
+import { ratingFromContentWarning, type Rating } from '../src/lib/rating';
 
 const INDEX_URL =
-  'https://raw.githubusercontent.com/yuzono/anime-repo/repo/index.min.json';
+  'https://raw.githubusercontent.com/yuzono/anime-repo/repo/index.json';
 const OUT = new URL('../src/data/sources.json', import.meta.url);
 
-type IndexEntry = {
-  name: string;
-  pkg: string;
-  apk: string;
-  lang: string;
-  code: number;
-  version: string;
-  nsfw: number;
-  sources: { name: string; lang: string; id: string; baseUrl: string }[];
+export type IndexV2 = {
+  extensionList?: {
+    extensions?: IndexV2Entry[];
+  };
 };
 
-export function flatten(index: IndexEntry[]): { rows: SourceRow[]; duplicates: number } {
+export type IndexV2Entry = {
+  name: string;
+  packageName: string;
+  versionCode?: string | number;
+  versionName: string;
+  contentWarning?: string;
+  sources?: { id: string | number; name: string; language?: string; homeUrl?: string }[];
+};
+
+type LegacySourceRow = Omit<SourceRow, 'rating'> & { rating?: Rating; nsfw?: boolean };
+
+export function parseIndex(raw: unknown): IndexV2Entry[] {
+  if (!raw || typeof raw !== 'object') {
+    throw new Error('index response is not an object');
+  }
+  const extensions = (raw as IndexV2).extensionList?.extensions;
+  if (!Array.isArray(extensions) || extensions.length === 0) {
+    throw new Error('index response missing non-empty extensionList.extensions');
+  }
+  return extensions;
+}
+
+export function flatten(extensions: IndexV2Entry[]): { rows: SourceRow[]; duplicates: number } {
   const rows = new Map<string, SourceRow>();
   let duplicates = 0;
 
-  for (const ext of index) {
-    // Strip the app prefix the index uses for display ("Aniyomi: AnimeOnsen").
+  for (const ext of extensions) {
     const extName = ext.name.replace(/^\s*(Aniyomi|Anikku|Tachiyomi)\s*:\s*/i, '');
+    const pkgLang = ext.packageName.split('.')[4] || 'all';
+    const parsedCode = Number(ext.versionCode ?? 0);
+    const extVersionCode = Number.isFinite(parsedCode) ? parsedCode : 0;
+    const rating = ratingFromContentWarning(ext.contentWarning);
 
     for (const src of ext.sources ?? []) {
-      if (rows.has(src.id)) {
+      const id = String(src.id);
+      if (rows.has(id)) {
         duplicates++;
         continue;
       }
-      rows.set(src.id, {
-        id: src.id,
+      rows.set(id, {
+        id,
         name: src.name,
-        lang: src.lang || ext.lang,
-        baseUrl: src.baseUrl,
-        extPkg: ext.pkg,
+        lang: src.language || pkgLang,
+        baseUrl: src.homeUrl ?? '',
+        extPkg: ext.packageName,
         extName,
-        extVersion: ext.version,
-        extVersionCode: ext.code,
-        nsfw: ext.nsfw === 1,
+        extVersion: ext.versionName,
+        extVersionCode,
+        rating,
       });
     }
   }
@@ -64,15 +80,8 @@ export function flatten(index: IndexEntry[]): { rows: SourceRow[]; duplicates: n
   return { rows: [...rows.values()], duplicates };
 }
 
-/**
- * Upstream wins every field, so a returning id is reborn with the fresh name
- * and version and loses `removed`. An id upstream has dropped carries over as
- * a tombstone stamped with the day it was noticed gone — and the `??` keeps an
- * existing stamp, which is what stops this re-stamping on every five-minute
- * run and leaves the commit diff empty once nothing moved.
- */
 export function mergeCatalogue(
-  previous: SourceRow[],
+  previous: LegacySourceRow[],
   upstream: SourceRow[],
   today: string,
 ): SourceRow[] {
@@ -80,7 +89,20 @@ export function mergeCatalogue(
   const merged = new Map<string, SourceRow>();
   for (const row of upstream) merged.set(row.id, { ...row });
   for (const row of previous) {
-    if (!live.has(row.id)) merged.set(row.id, { ...row, removed: row.removed ?? today });
+    if (!live.has(row.id)) {
+      merged.set(row.id, {
+        id: row.id,
+        name: row.name,
+        lang: row.lang,
+        baseUrl: row.baseUrl,
+        extPkg: row.extPkg,
+        extName: row.extName,
+        extVersion: row.extVersion,
+        extVersionCode: row.extVersionCode,
+        rating: row.rating ?? (row.nsfw ? 'nsfw' : 'safe'),
+        removed: row.removed ?? today,
+      });
+    }
   }
   return [...merged.values()].sort(
     (a, b) => a.name.localeCompare(b.name) || a.lang.localeCompare(b.lang),
@@ -91,16 +113,14 @@ if (import.meta.main) {
   const res = await fetch(INDEX_URL, { headers: { 'user-agent': 'yuzono-tracker/sync' } });
   if (!res.ok) throw new Error(`index fetch failed: ${res.status} ${res.statusText}`);
 
-  const index = (await res.json()) as IndexEntry[];
-  const { rows, duplicates } = flatten(index);
+  const extensions = parseIndex(await res.json());
+  const { rows, duplicates } = flatten(extensions);
+  if (rows.length === 0) throw new Error('index produced zero sources');
 
-  let previous: SourceRow[] = [];
+  let previous: LegacySourceRow[] = [];
   try {
-    previous = (await Bun.file(OUT).json()) as SourceRow[];
+    previous = (await Bun.file(OUT).json()) as LegacySourceRow[];
   } catch (err) {
-    /* Only a missing file means "first run". A catalogue that exists but
-       cannot be read or parsed must stop the sync: falling back to [] here
-       would write an upstream-only file and silently drop every tombstone. */
     if ((err as { code?: string })?.code !== 'ENOENT') throw err;
   }
 
@@ -121,10 +141,12 @@ if (import.meta.main) {
   const liveIds = new Set(rows.map((r) => r.id));
   const gone = previous.filter((r) => !r.removed && !liveIds.has(r.id));
 
-  console.log(`extensions   ${index.length}`);
+  console.log(`extensions   ${extensions.length}`);
   console.log(`sources      ${sorted.length}${duplicates ? ` (${duplicates} duplicate ids skipped)` : ''}`);
   console.log(`removed      ${gone.length}${gone.length ? ` (${gone.map((s) => s.name).join(', ')})` : ''}`);
-  console.log(`nsfw         ${sorted.filter((s) => s.nsfw).length}`);
+  console.log(`safe         ${sorted.filter((s) => s.rating === 'safe').length}`);
+  console.log(`mixed        ${sorted.filter((s) => s.rating === 'mixed').length}`);
+  console.log(`nsfw         ${sorted.filter((s) => s.rating === 'nsfw').length}`);
   console.log(`languages    ${Object.keys(byLang).length}  ${topLangs}`);
   console.log(`wrote        src/data/sources.json`);
 }

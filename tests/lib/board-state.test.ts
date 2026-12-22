@@ -3,6 +3,7 @@ import { drizzle } from 'drizzle-orm/bun-sqlite';
 import * as schema from '../../src/lib/db/schema';
 import { STATUSES } from '../../src/lib/db/schema';
 import { BOARD_VIEW_COPY } from '../../src/lib/format';
+import { ALL_RATINGS } from '../../src/lib/rating';
 import { schemaDb } from '../helpers/schema-db';
 
 /**
@@ -61,7 +62,7 @@ describe('the three board states', () => {
   });
 
   test('the three chip counts sum to the seeded total', async () => {
-    const counts = await boardCounts(false);
+    const counts = await boardCounts();
     expect(counts.broken).toBe(3);
     expect(counts.brokenFixed).toBe(1);
     expect(counts.brokenOther).toBe(2);
@@ -88,12 +89,63 @@ describe('the three board states', () => {
       for (const [state, copy] of Object.entries(BOARD_VIEW_COPY[family])) {
         expect(copy.heading.length, `${family}/${state} heading`).toBeGreaterThan(0);
         if (state === 'other') {
-          // The vague chip earns its name here or nowhere: the heading has to
-          // say which statuses the view actually holds.
           expect(copy.heading).toMatch(/Won't (fix|add)/);
           expect(copy.heading).toMatch(/[Dd]uplicates/);
         }
       }
     }
+  });
+});
+
+describe('content rating filters', () => {
+  test('default shows safe and mixed while hiding nsfw, and explicit filters match counts', async () => {
+    await d.insert(schema.reports).values([
+      {
+        kind: 'bug',
+        lang: 'en',
+        title: 'Mixed open',
+        reporterId: 'test',
+        sourceId: 'rating-mixed',
+        status: 'open',
+        nsfw: true,
+        rating: 'mixed',
+        createdAt: daysAgo(1),
+        updatedAt: daysAgo(1),
+      },
+      {
+        kind: 'bug',
+        lang: 'en',
+        title: 'NSFW open',
+        reporterId: 'test',
+        sourceId: 'rating-nsfw',
+        status: 'open',
+        nsfw: true,
+        rating: 'nsfw',
+        createdAt: daysAgo(1),
+        updatedAt: daysAgo(1),
+      },
+    ]);
+
+    const def = await board({ family: 'broken', state: 'open' });
+    expect(def.rows.map((r) => r.rating)).toContain('safe');
+    expect(def.rows.map((r) => r.rating)).toContain('mixed');
+    expect(def.rows.map((r) => r.rating)).not.toContain('nsfw');
+    expect((await boardCounts()).broken).toBe(def.total);
+
+    const safeOnly = await board({ family: 'broken', state: 'open', ratings: ['safe'] });
+    expect(safeOnly.rows.every((r) => r.rating === 'safe')).toBe(true);
+    expect((await boardCounts(['safe'])).broken).toBe(safeOnly.total);
+
+    const mixedOnly = await board({ family: 'broken', state: 'open', ratings: ['mixed'] });
+    expect(mixedOnly.rows.map((r) => r.title)).toEqual(['Mixed open']);
+    expect((await boardCounts(['mixed'])).broken).toBe(1);
+
+    const nsfwOnly = await board({ family: 'broken', state: 'open', ratings: ['nsfw'] });
+    expect(nsfwOnly.rows.map((r) => r.title)).toEqual(['NSFW open']);
+    expect((await boardCounts(['nsfw'])).broken).toBe(1);
+
+    const all = await board({ family: 'broken', state: 'open', ratings: ALL_RATINGS });
+    expect(all.total).toBe(safeOnly.total + mixedOnly.total + nsfwOnly.total);
+    expect((await boardCounts(ALL_RATINGS)).broken).toBe(all.total);
   });
 });

@@ -5,6 +5,7 @@ import RequestSearch from '../components/RequestSearch.svelte';
 import ReportRow from '../components/ReportRow.astro';
 import { currentUser } from '../lib/auth';
 import { BOARD_VIEW_COPY } from '../lib/format';
+import { isDefaultRatings, parseRatingFilter } from '../lib/rating';
 import {
   board,
   boardCounts,
@@ -20,7 +21,7 @@ export const prerender = false;
 
 const q = Astro.url.searchParams;
 const lang = q.get('lang') ?? '';
-const nsfw = q.get('nsfw') === '1';
+const ratings = parseRatingFilter(q);
 const state = parseBoardState(q.get('state'));
 /* One descriptor per view carries every word on the page — see index.astro. */
 const view = BOARD_VIEW_COPY.wanted[state];
@@ -43,8 +44,8 @@ if (cacheable && !q.has(FRESH_PARAM)) {
 }
 
 const [{ rows, total, offset }, counts] = await Promise.all([
-  board({ family: 'wanted', state, lang, nsfw, sort, offset: from - 1 }),
-  boardCounts(nsfw),
+  board({ family: 'wanted', state, lang, ratings, sort, offset: from - 1 }),
+  boardCounts(ratings),
 ]);
 
 /** A pager link that keeps every active filter and drops the cache marker. */
@@ -111,7 +112,7 @@ Astro.response.headers.set(
     fixedCount={counts.wantedFixed}
     otherCount={counts.wantedOther}
     lang={lang}
-    nsfw={nsfw}
+    ratings={ratings}
     sort={sort}
   />
 
@@ -119,7 +120,7 @@ Astro.response.headers.set(
     rows.length === 0 ? (
       <div class="empty">
         <p class="empty-title">{view.emptyTitle}</p>
-        <p>{lang ? view.emptyFiltered : view.emptyAlone}</p>
+        <p>{lang || !isDefaultRatings(ratings) ? view.emptyFiltered : view.emptyAlone}</p>
         <a class:list={['btn', { 'btn-primary': view.cta.primary }]} href={view.cta.href}>
           {view.cta.label}
         </a>

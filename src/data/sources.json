@@ -8,7 +8,7 @@
     "extName": "123Anime",
     "extVersion": "14.5",
     "extVersionCode": 5,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -20,7 +20,7 @@
     "extName": "1MinDrama",
     "extVersion": "16.1",
     "extVersionCode": 1,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "3182148692117841976",
@@ -31,7 +31,7 @@
     "extName": "4KHDHub",
     "extVersion": "16.2",
     "extVersionCode": 2,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "4451630128151415904",
@@ -42,7 +42,7 @@
     "extName": "AgniSYS",
     "extVersion": "16.2",
     "extVersionCode": 2,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "2688910832866325183",
@@ -53,7 +53,7 @@
     "extName": "Amader FTP",
     "extVersion": "16.2",
     "extVersionCode": 2,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "1376941743793088814",
@@ -64,7 +64,7 @@
     "extName": "AniChan",
     "extVersion": "16.1",
     "extVersionCode": 1,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "1023516189537091690",
@@ -75,7 +75,7 @@
     "extName": "Anichi",
     "extVersion": "16.16",
     "extVersionCode": 16,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "3556703948634317295",
@@ -86,7 +86,7 @@
     "extName": "AniDB",
     "extVersion": "16.15",
     "extVersionCode": 15,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "3771329310132042509",
@@ -97,7 +97,7 @@
     "extName": "AniHQ",
     "extVersion": "16.7",
     "extVersionCode": 7,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "975930199828232260",
@@ -108,7 +108,7 @@
     "extName": "Anikage",
     "extVersion": "16.11",
     "extVersionCode": 11,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "4697393375201558791",
@@ -119,7 +119,7 @@
     "extName": "Anikoto",
     "extVersion": "16.16",
     "extVersionCode": 16,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "5301034000422404358",
@@ -130,7 +130,7 @@
     "extName": "AniKuro",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true,
+    "rating": "mixed",
     "removed": "2026-12-03"
   },
   {
@@ -142,7 +142,7 @@
     "extName": "Anikyuu",
     "extVersion": "14.10",
     "extVersionCode": 10,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-09-29"
   },
   {
@@ -154,7 +154,7 @@
     "extName": "AniList",
     "extVersion": "16.17",
     "extVersionCode": 17,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "2914332399101546717",
@@ -165,7 +165,7 @@
     "extName": "Anime Fire",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "3974766726104260721",
@@ -176,7 +176,7 @@
     "extName": "AnimePlay",
     "extVersion": "14.9",
     "extVersionCode": 9,
-    "nsfw": true,
+    "rating": "nsfw",
     "removed": "2026-11-12"
   },
   {
@@ -188,7 +188,7 @@
     "extName": "Anime Srbija",
     "extVersion": "16.27",
     "extVersionCode": 27,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "891780646468545269",
@@ -199,7 +199,7 @@
     "extName": "Anime-Base",
     "extVersion": "16.52",
     "extVersionCode": 52,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "655155856096",
@@ -210,7 +210,7 @@
     "extName": "Anime-Loads",
     "extVersion": "16.31",
     "extVersionCode": 31,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "6170936930338275444",
@@ -221,7 +221,7 @@
     "extName": "Anime-Sama",
     "extVersion": "16.38",
     "extVersionCode": 38,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "314593699490737069",
@@ -232,7 +232,7 @@
     "extName": "Anime-Stream",
     "extVersion": "16.4",
     "extVersionCode": 4,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8121834351495460193",
@@ -243,7 +243,7 @@
     "extName": "Anime1.me",
     "extVersion": "14.5",
     "extVersionCode": 5,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -255,7 +255,7 @@
     "extName": "Anime4up",
     "extVersion": "16.86",
     "extVersionCode": 86,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "1563723619853520901",
@@ -266,7 +266,7 @@
     "extName": "AnimeAv1",
     "extVersion": "16.13",
     "extVersionCode": 13,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "1322485891319274755",
@@ -277,7 +277,7 @@
     "extName": "AnimeBalkan",
     "extVersion": "16.22",
     "extVersionCode": 22,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8233706727551070437",
@@ -288,7 +288,7 @@
     "extName": "AnimeBum",
     "extVersion": "14.24",
     "extVersionCode": 24,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -300,7 +300,7 @@
     "extName": "AnimeCore",
     "extVersion": "14.6",
     "extVersionCode": 6,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-10-05"
   },
   {
@@ -312,7 +312,7 @@
     "extName": "AnimeFenix",
     "extVersion": "14.77",
     "extVersionCode": 77,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-09-29"
   },
   {
@@ -324,7 +324,7 @@
     "extName": "AnimeFLV",
     "extVersion": "14.78",
     "extVersionCode": 78,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-10-29"
   },
   {
@@ -336,7 +336,7 @@
     "extName": "AnimeGG",
     "extVersion": "16.3",
     "extVersionCode": 3,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "383355856183152252",
@@ -347,7 +347,7 @@
     "extName": "AnimeGO.studio",
     "extVersion": "16.4",
     "extVersionCode": 4,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8357740258782507555",
@@ -358,7 +358,7 @@
     "extName": "AnimeHeaven",
     "extVersion": "16.2",
     "extVersionCode": 2,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "7117595939095792520",
@@ -369,7 +369,7 @@
     "extName": "Animeiat",
     "extVersion": "14.2",
     "extVersionCode": 2,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -381,7 +381,7 @@
     "extName": "AnimeID",
     "extVersion": "14.28",
     "extVersionCode": 28,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-10-28"
   },
   {
@@ -393,7 +393,7 @@
     "extName": "AnimeIndo",
     "extVersion": "16.37",
     "extVersionCode": 37,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "5503541725559168140",
@@ -404,7 +404,7 @@
     "extName": "AnimeIto",
     "extVersion": "16.21",
     "extVersionCode": 21,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "2934893552535692335",
@@ -415,7 +415,7 @@
     "extName": "Animejl",
     "extVersion": "16.30",
     "extVersionCode": 30,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "1571236147208399860",
@@ -426,7 +426,7 @@
     "extName": "AnimeKai (Unoriginal)",
     "extVersion": "16.16",
     "extVersionCode": 16,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "2156984402743841841",
@@ -437,7 +437,7 @@
     "extName": "AnimeKhor",
     "extVersion": "16.38",
     "extVersionCode": 38,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "5412136569974245348",
@@ -448,7 +448,7 @@
     "extName": "AnimeLatinoHD",
     "extVersion": "16.61",
     "extVersionCode": 61,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "735529755877348598",
@@ -459,7 +459,7 @@
     "extName": "AnimeLek",
     "extVersion": "16.44",
     "extVersionCode": 44,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "6594370763071208431",
@@ -470,7 +470,7 @@
     "extName": "Animeler",
     "extVersion": "16.41",
     "extVersionCode": 41,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "1484002441113474607",
@@ -481,7 +481,7 @@
     "extName": "Animelib",
     "extVersion": "16.22",
     "extVersionCode": 22,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "3892773447316414021",
@@ -492,7 +492,7 @@
     "extName": "AnimeMovil",
     "extVersion": "14.52",
     "extVersionCode": 52,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -504,7 +504,7 @@
     "extName": "Animenix",
     "extVersion": "16.32",
     "extVersionCode": 32,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "6722573244246256733",
@@ -515,7 +515,7 @@
     "extName": "Animenosub",
     "extVersion": "16.37",
     "extVersionCode": 37,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "2765997893095141044",
@@ -526,7 +526,7 @@
     "extName": "AnimeOnline.Ninja",
     "extVersion": "14.69",
     "extVersionCode": 69,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -538,7 +538,7 @@
     "extName": "AnimeOnsen",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "9163675745699695675",
@@ -549,7 +549,7 @@
     "extName": "AnimePahe",
     "extVersion": "16.61",
     "extVersionCode": 61,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "3319373396687010408",
@@ -560,7 +560,7 @@
     "extName": "AnimeParadise",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "6456382572881676651",
@@ -571,7 +571,7 @@
     "extName": "AnimePlayer",
     "extVersion": "16.14",
     "extVersionCode": 14,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "3666901064696818585",
@@ -582,7 +582,7 @@
     "extName": "AnimeQ",
     "extVersion": "16.13",
     "extVersionCode": 13,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "4435835034990361158",
@@ -593,7 +593,7 @@
     "extName": "Animerco",
     "extVersion": "16.67",
     "extVersionCode": 67,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "3000709501394043899",
@@ -604,7 +604,7 @@
     "extName": "AnimesBr (Dead)",
     "extVersion": "14.11",
     "extVersionCode": 11,
-    "nsfw": true,
+    "rating": "nsfw",
     "removed": "2026-10-09"
   },
   {
@@ -616,7 +616,7 @@
     "extName": "Animes CX",
     "extVersion": "14.4",
     "extVersionCode": 4,
-    "nsfw": true,
+    "rating": "nsfw",
     "removed": "2026-09-29"
   },
   {
@@ -628,7 +628,7 @@
     "extName": "Animes Digital",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "6170414613821552199",
@@ -639,7 +639,7 @@
     "extName": "AnimesDrive",
     "extVersion": "16.15",
     "extVersionCode": 15,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "6519826467833124450",
@@ -650,7 +650,7 @@
     "extName": "Animes Games",
     "extVersion": "14.8",
     "extVersionCode": 8,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-09-29"
   },
   {
@@ -662,7 +662,7 @@
     "extName": "Animes Online CC",
     "extVersion": "16.11",
     "extVersionCode": 11,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "6962698096138673113",
@@ -673,7 +673,7 @@
     "extName": "AnimesOnlineCloud",
     "extVersion": "16.14",
     "extVersionCode": 14,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "533096643049014020",
@@ -684,7 +684,7 @@
     "extName": "AnimesOnlineVip",
     "extVersion": "14.4",
     "extVersionCode": 4,
-    "nsfw": true,
+    "rating": "nsfw",
     "removed": "2026-09-29"
   },
   {
@@ -696,7 +696,7 @@
     "extName": "AnimesROLL",
     "extVersion": "14.9",
     "extVersionCode": 9,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-09-29"
   },
   {
@@ -708,7 +708,7 @@
     "extName": "Animesalt (Unoriginal)",
     "extVersion": "16.3",
     "extVersionCode": 3,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "4590612665012114431",
@@ -719,7 +719,7 @@
     "extName": "AnimeSalt",
     "extVersion": "16.3",
     "extVersionCode": 3,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "1863212142777957799",
@@ -730,7 +730,7 @@
     "extName": "Anime Saturn",
     "extVersion": "16.19",
     "extVersionCode": 19,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "6048846597387652068",
@@ -741,7 +741,7 @@
     "extName": "AnimesFHD",
     "extVersion": "16.2",
     "extVersionCode": 2,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8456322126210259639",
@@ -752,7 +752,7 @@
     "extName": "AnimeSogo",
     "extVersion": "16.15",
     "extVersionCode": 15,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "4822448058854680831",
@@ -763,7 +763,7 @@
     "extName": "AnimeSuge",
     "extVersion": "16.15",
     "extVersionCode": 15,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "7460925030423755739",
@@ -774,7 +774,7 @@
     "extName": "AnimeTake",
     "extVersion": "16.25",
     "extVersionCode": 25,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "2386616842414617638",
@@ -785,7 +785,7 @@
     "extName": "AnimeToast",
     "extVersion": "16.42",
     "extVersionCode": 42,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "3337936007905599978",
@@ -796,7 +796,7 @@
     "extName": "AnimeToki",
     "extVersion": "16.4",
     "extVersionCode": 4,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "7762808921754601430",
@@ -807,7 +807,7 @@
     "extName": "AnimeUnity",
     "extVersion": "16.11",
     "extVersionCode": 11,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "6632887527758140506",
@@ -818,7 +818,7 @@
     "extName": "Animevost",
     "extVersion": "16.13",
     "extVersionCode": 13,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "6851436110983735038",
@@ -829,7 +829,7 @@
     "extName": "Animevost",
     "extVersion": "16.13",
     "extVersionCode": 13,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "5563793683192822639",
@@ -840,7 +840,7 @@
     "extName": "AnimeVostFr",
     "extVersion": "14.3",
     "extVersionCode": 3,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -852,7 +852,7 @@
     "extName": "AnimeWorld India",
     "extVersion": "14.25",
     "extVersionCode": 25,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -864,7 +864,7 @@
     "extName": "AnimeWorld India",
     "extVersion": "14.25",
     "extVersionCode": 25,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -876,7 +876,7 @@
     "extName": "AnimeWorld India",
     "extVersion": "14.25",
     "extVersionCode": 25,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -888,7 +888,7 @@
     "extName": "AnimeWorld India",
     "extVersion": "14.25",
     "extVersionCode": 25,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -900,7 +900,7 @@
     "extName": "AnimeWorld India",
     "extVersion": "14.25",
     "extVersionCode": 25,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -912,7 +912,7 @@
     "extName": "AnimeWorld India",
     "extVersion": "14.25",
     "extVersionCode": 25,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -924,7 +924,7 @@
     "extName": "AnimeWorld India",
     "extVersion": "14.25",
     "extVersionCode": 25,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -936,7 +936,7 @@
     "extName": "AnimeWorld India",
     "extVersion": "14.25",
     "extVersionCode": 25,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -948,7 +948,7 @@
     "extName": "AnimeWorld India",
     "extVersion": "14.25",
     "extVersionCode": 25,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -960,7 +960,7 @@
     "extName": "ANIMEWORLD.tv",
     "extVersion": "16.65",
     "extVersionCode": 65,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "4620219025406449669",
@@ -971,7 +971,7 @@
     "extName": "AnimeXin",
     "extVersion": "16.36",
     "extVersionCode": 36,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "3945696494710013768",
@@ -982,7 +982,7 @@
     "extName": "Animeyt",
     "extVersion": "14.20",
     "extVersionCode": 20,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-10-09"
   },
   {
@@ -994,7 +994,7 @@
     "extName": "AnimeYT.es",
     "extVersion": "14.34",
     "extVersionCode": 34,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -1006,7 +1006,7 @@
     "extName": "Animostream",
     "extVersion": "16.3",
     "extVersionCode": 3,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "1578760449259207021",
@@ -1017,7 +1017,7 @@
     "extName": "AniNeko",
     "extVersion": "16.6",
     "extVersionCode": 6,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-10-09"
   },
   {
@@ -1029,7 +1029,7 @@
     "extName": "AniPlay",
     "extVersion": "16.25",
     "extVersionCode": 25,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "7143116453239428158",
@@ -1040,7 +1040,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "2089903502468081979",
@@ -1051,7 +1051,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "4486285147860227929",
@@ -1062,7 +1062,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "1106868769609282246",
@@ -1073,7 +1073,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "2519225277415868591",
@@ -1084,7 +1084,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "3422968877688873960",
@@ -1095,7 +1095,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "1359386709347134379",
@@ -1106,7 +1106,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "3146848755986215514",
@@ -1117,7 +1117,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "8045120446710958724",
@@ -1128,7 +1128,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "5166289260360203113",
@@ -1139,7 +1139,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "2100492688029833926",
@@ -1150,7 +1150,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "1691310148869378607",
@@ -1161,7 +1161,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "6833924788250313451",
@@ -1172,7 +1172,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "3404118931365067168",
@@ -1183,7 +1183,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "1478040935124377660",
@@ -1194,7 +1194,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "8277099977423242438",
@@ -1205,7 +1205,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "1094009895730496530",
@@ -1216,7 +1216,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "4174971494213890141",
@@ -1227,7 +1227,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "2177431855843475878",
@@ -1238,7 +1238,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "5462371099688326593",
@@ -1249,7 +1249,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "3753360161422736001",
@@ -1260,7 +1260,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "8538023739296753779",
@@ -1271,7 +1271,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "7867799958607939735",
@@ -1282,7 +1282,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "7267735863335373469",
@@ -1293,7 +1293,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "3498394012599693202",
@@ -1304,7 +1304,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "7951063715348058032",
@@ -1315,7 +1315,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "8021968394011133611",
@@ -1326,7 +1326,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "7326540585913596644",
@@ -1337,7 +1337,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "3680549839114602208",
@@ -1348,7 +1348,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "7755187671465492247",
@@ -1359,7 +1359,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "55182239859521682",
@@ -1370,7 +1370,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "4730106174656034788",
@@ -1381,7 +1381,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "321476193183410986",
@@ -1392,7 +1392,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "8203168681703391967",
@@ -1403,7 +1403,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "3481348149700792115",
@@ -1414,7 +1414,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "7867324825992023106",
@@ -1425,7 +1425,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "3164561857449290351",
@@ -1436,7 +1436,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "4565307729721448084",
@@ -1447,7 +1447,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "893900929707656310",
@@ -1458,7 +1458,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "6708845382769057497",
@@ -1469,7 +1469,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "2459573731017299565",
@@ -1480,7 +1480,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "2214017158551761473",
@@ -1491,7 +1491,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "7113379112565914279",
@@ -1502,7 +1502,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "3074074851079913298",
@@ -1513,7 +1513,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "1094450508474751554",
@@ -1524,7 +1524,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "5803821250991335522",
@@ -1535,7 +1535,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "1403769669985081696",
@@ -1546,7 +1546,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "4080812972954503175",
@@ -1557,7 +1557,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "7755555978096041325",
@@ -1568,7 +1568,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "6424188495684807788",
@@ -1579,7 +1579,7 @@
     "extName": "AniPM",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "1898818943039425198",
@@ -1590,7 +1590,7 @@
     "extName": "AniSama",
     "extVersion": "14.28",
     "extVersionCode": 28,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-10-28"
   },
   {
@@ -1602,7 +1602,7 @@
     "extName": "AniSnatch",
     "extVersion": "16.1",
     "extVersionCode": 1,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "9152952750171112510",
@@ -1613,7 +1613,7 @@
     "extName": "Anitube",
     "extVersion": "16.34",
     "extVersionCode": 34,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "4383278740715532790",
@@ -1624,7 +1624,7 @@
     "extName": "AniWave (Unoriginal)",
     "extVersion": "16.18",
     "extVersionCode": 18,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "5863960468592971590",
@@ -1635,7 +1635,7 @@
     "extName": "AniWaves.ru",
     "extVersion": "16.7",
     "extVersionCode": 7,
-    "nsfw": true,
+    "rating": "mixed",
     "removed": "2026-12-10"
   },
   {
@@ -1647,7 +1647,7 @@
     "extName": "Aniweek",
     "extVersion": "16.22",
     "extVersionCode": 22,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8286900189409315836",
@@ -1658,7 +1658,7 @@
     "extName": "AniWorld",
     "extVersion": "16.44",
     "extVersionCode": 44,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "3103642053214293691",
@@ -1669,7 +1669,7 @@
     "extName": "Anizm",
     "extVersion": "16.52",
     "extVersionCode": 52,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "954848840440936266",
@@ -1680,7 +1680,7 @@
     "extName": "AniZone",
     "extVersion": "16.17",
     "extVersionCode": 17,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "7694781769943581537",
@@ -1691,7 +1691,7 @@
     "extName": "ArabAnime",
     "extVersion": "16.4",
     "extVersionCode": 4,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "2083042094654392493",
@@ -1702,7 +1702,7 @@
     "extName": "asia2tv",
     "extVersion": "16.42",
     "extVersionCode": 42,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "5831315710159126556",
@@ -1713,7 +1713,7 @@
     "extName": "AsiaFlix",
     "extVersion": "16.39",
     "extVersionCode": 39,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "5750872840863097496",
@@ -1724,7 +1724,7 @@
     "extName": "AsiaLiveAction",
     "extVersion": "16.58",
     "extVersionCode": 58,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "2012826325126448867",
@@ -1735,7 +1735,7 @@
     "extName": "AsyaAnimeleri",
     "extVersion": "16.32",
     "extVersionCode": 32,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "1014227790860730234",
@@ -1746,7 +1746,7 @@
     "extName": "AV1Encodes",
     "extVersion": "16.7",
     "extVersionCode": 7,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "7735188894368809510",
@@ -1757,7 +1757,7 @@
     "extName": "az-animex",
     "extVersion": "16.6",
     "extVersionCode": 6,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "27781270364033644",
@@ -1768,7 +1768,7 @@
     "extName": "BeatZ Anime",
     "extVersion": "16.6",
     "extVersionCode": 6,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "2407610655424858426",
@@ -1779,7 +1779,7 @@
     "extName": "BetterAnimeIo",
     "extVersion": "16.7",
     "extVersionCode": 7,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "7309731732699516411",
@@ -1790,7 +1790,7 @@
     "extName": "Bijoy",
     "extVersion": "16.2",
     "extVersionCode": 2,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "2588009398454069423",
@@ -1801,7 +1801,7 @@
     "extName": "Bingr",
     "extVersion": "16.1",
     "extVersionCode": 1,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "1437838328434413410",
@@ -1812,7 +1812,7 @@
     "extName": "BLZone",
     "extVersion": "16.17",
     "extVersionCode": 17,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "4754747369317005541",
@@ -1823,7 +1823,7 @@
     "extName": "Chikianimation",
     "extVersion": "16.2",
     "extVersionCode": 2,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8639880285552928628",
@@ -1834,7 +1834,7 @@
     "extName": "ChineseAnime",
     "extVersion": "16.42",
     "extVersionCode": 42,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "431438597808105152",
@@ -1845,7 +1845,7 @@
     "extName": "Cine24h",
     "extVersion": "16.31",
     "extVersionCode": 31,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "3770577718621723403",
@@ -1856,7 +1856,7 @@
     "extName": "Cineby",
     "extVersion": "14.10",
     "extVersionCode": 10,
-    "nsfw": true,
+    "rating": "nsfw",
     "removed": "2026-09-16"
   },
   {
@@ -1868,7 +1868,7 @@
     "extName": "CineCalidad",
     "extVersion": "16.47",
     "extVersionCode": 47,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "3466517675390920839",
@@ -1879,7 +1879,7 @@
     "extName": "Cinejoy",
     "extVersion": "16.4",
     "extVersionCode": 4,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "2484898168102798072",
@@ -1890,7 +1890,7 @@
     "extName": "CinemaCity",
     "extVersion": "16.1",
     "extVersionCode": 1,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "2117238897122405265",
@@ -1901,7 +1901,7 @@
     "extName": "Cineplus123",
     "extVersion": "16.28",
     "extVersionCode": 28,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8064568253800947423",
@@ -1912,7 +1912,7 @@
     "extName": "Cuevana3Ch",
     "extVersion": "14.69",
     "extVersionCode": 69,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -1924,7 +1924,7 @@
     "extName": "Cuevana",
     "extVersion": "16.74",
     "extVersionCode": 74,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "59748104323952005",
@@ -1935,7 +1935,7 @@
     "extName": "DarkMahou",
     "extVersion": "14.22",
     "extVersionCode": 22,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-10-23"
   },
   {
@@ -1947,7 +1947,7 @@
     "extName": "DattebayoBR",
     "extVersion": "16.3",
     "extVersionCode": 3,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "824133852049869443",
@@ -1958,7 +1958,7 @@
     "extName": "Debrid Index",
     "extVersion": "16.3",
     "extVersionCode": 3,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8635951306616853538",
@@ -1969,7 +1969,7 @@
     "extName": "DesiDubAnime",
     "extVersion": "16.1",
     "extVersionCode": 1,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "5996410160070658951",
@@ -1980,7 +1980,7 @@
     "extName": "desu-online",
     "extVersion": "14.23",
     "extVersionCode": 23,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -1992,7 +1992,7 @@
     "extName": "DeTodoPeliculas",
     "extVersion": "16.30",
     "extVersionCode": 30,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "7603322996207490882",
@@ -2003,7 +2003,7 @@
     "extName": "NetMirror",
     "extVersion": "16.3",
     "extVersionCode": 3,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "594564153449456404",
@@ -2014,7 +2014,7 @@
     "extName": "Docchi",
     "extVersion": "16.26",
     "extVersionCode": 26,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "1190488322033769414",
@@ -2025,7 +2025,7 @@
     "extName": "Donghua no Sekai",
     "extVersion": "16.6",
     "extVersionCode": 6,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "5750955808412743706",
@@ -2036,7 +2036,7 @@
     "extName": "DonghuaStream",
     "extVersion": "16.35",
     "extVersionCode": 35,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "1955566742338181506",
@@ -2047,7 +2047,7 @@
     "extName": "Doramasflix",
     "extVersion": "16.62",
     "extVersionCode": 62,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "885919523581666049",
@@ -2058,7 +2058,7 @@
     "extName": "Doramasyt",
     "extVersion": "16.47",
     "extVersionCode": 47,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "913841527115486600",
@@ -2069,7 +2069,7 @@
     "extName": "Doramogo",
     "extVersion": "14.22",
     "extVersionCode": 22,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -2081,7 +2081,7 @@
     "extName": "Dramanice",
     "extVersion": "16.3",
     "extVersionCode": 3,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8402300441936118056",
@@ -2092,7 +2092,7 @@
     "extName": "Egy Dead",
     "extVersion": "16.38",
     "extVersionCode": 38,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "1449801594109278557",
@@ -2103,7 +2103,7 @@
     "extName": "EmpireStreaming",
     "extVersion": "14.31",
     "extVersionCode": 31,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -2115,7 +2115,7 @@
     "extName": "EnNovelas",
     "extVersion": "16.31",
     "extVersionCode": 31,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "9219401167730918156",
@@ -2126,7 +2126,7 @@
     "extName": "EstrenosDoramas",
     "extVersion": "14.22",
     "extVersionCode": 22,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -2138,7 +2138,7 @@
     "extName": "FanPelis",
     "extVersion": "14.27",
     "extVersionCode": 27,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -2150,7 +2150,7 @@
     "extName": "Fanush",
     "extVersion": "16.2",
     "extVersionCode": 2,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8607517164327248383",
@@ -2161,7 +2161,7 @@
     "extName": "FboxTV",
     "extVersion": "16.1",
     "extVersionCode": 1,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "2519606900652086617",
@@ -2172,7 +2172,7 @@
     "extName": "FilmiFen",
     "extVersion": "16.7",
     "extVersionCode": 7,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "3592180368623395225",
@@ -2183,7 +2183,7 @@
     "extName": "FilmPalast",
     "extVersion": "16.32",
     "extVersionCode": 32,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "5264620024545157065",
@@ -2194,7 +2194,7 @@
     "extName": "FlixHub",
     "extVersion": "16.1",
     "extVersionCode": 1,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "2400169316701597839",
@@ -2205,7 +2205,7 @@
     "extName": "FlixLatam",
     "extVersion": "16.37",
     "extVersionCode": 37,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "1425651484399947758",
@@ -2216,7 +2216,7 @@
     "extName": "FM FTP",
     "extVersion": "16.1",
     "extVersionCode": 1,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "2076164030475023198",
@@ -2227,7 +2227,7 @@
     "extName": "Fojik",
     "extVersion": "16.2",
     "extVersionCode": 2,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "3074980924810171824",
@@ -2238,7 +2238,7 @@
     "extName": "FRAnime",
     "extVersion": "16.35",
     "extVersionCode": 35,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "8142032927870763721",
@@ -2249,7 +2249,7 @@
     "extName": "French Anime",
     "extVersion": "16.39",
     "extVersionCode": 39,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "4588571202311546505",
@@ -2260,7 +2260,7 @@
     "extName": "Fullraces",
     "extVersion": "16.1",
     "extVersionCode": 1,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "7920607630206318931",
@@ -2271,7 +2271,7 @@
     "extName": "Fun Anime TV",
     "extVersion": "16.4",
     "extVersionCode": 4,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "6896649241746590059",
@@ -2282,7 +2282,7 @@
     "extName": "Gnula",
     "extVersion": "16.59",
     "extVersionCode": 59,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "4222017068256633289",
@@ -2293,7 +2293,7 @@
     "extName": "Google Drive",
     "extVersion": "16.19",
     "extVersionCode": 19,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "7558489246571085102",
@@ -2304,7 +2304,7 @@
     "extName": "GoogleDriveIndex",
     "extVersion": "16.10",
     "extVersionCode": 10,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "5194074774836006982",
@@ -2315,7 +2315,7 @@
     "extName": "Gotaku",
     "extVersion": "16.13",
     "extVersionCode": 13,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "191823841242368911",
@@ -2326,7 +2326,7 @@
     "extName": "Goyabu",
     "extVersion": "16.10",
     "extVersionCode": 10,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "1202443264869837465",
@@ -2337,7 +2337,7 @@
     "extName": "Hackstore",
     "extVersion": "16.50",
     "extVersionCode": 50,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "3727306173180829340",
@@ -2348,7 +2348,7 @@
     "extName": "haho.moe",
     "extVersion": "16.13",
     "extVersionCode": 13,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "2649711761599612719",
@@ -2359,7 +2359,7 @@
     "extName": "hanime.tv",
     "extVersion": "16.28",
     "extVersionCode": 28,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "2853734405579058222",
@@ -2370,7 +2370,7 @@
     "extName": "Hanime1.me",
     "extVersion": "16.9",
     "extVersionCode": 9,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "7053678650145882822",
@@ -2381,7 +2381,7 @@
     "extName": "HDFilmCehennemi",
     "extVersion": "14.36",
     "extVersionCode": 36,
-    "nsfw": true,
+    "rating": "nsfw",
     "removed": "2026-11-12"
   },
   {
@@ -2393,7 +2393,7 @@
     "extName": "HDRezka",
     "extVersion": "16.3",
     "extVersionCode": 3,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "3206613581297348563",
@@ -2404,7 +2404,7 @@
     "extName": "HDS",
     "extVersion": "16.26",
     "extVersionCode": 26,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "5093529078954574163",
@@ -2415,7 +2415,7 @@
     "extName": "Hentai Torrent (Torrent)",
     "extVersion": "16.8",
     "extVersionCode": 8,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "1700779054663752842",
@@ -2426,7 +2426,7 @@
     "extName": "HentaiHaven",
     "extVersion": "16.11",
     "extVersionCode": 11,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "4616479108300191837",
@@ -2437,7 +2437,7 @@
     "extName": "Hentaijk",
     "extVersion": "16.27",
     "extVersionCode": 27,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "6447194598203666818",
@@ -2448,7 +2448,7 @@
     "extName": "Hentaila",
     "extVersion": "16.55",
     "extVersionCode": 55,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "8058423919997530503",
@@ -2459,7 +2459,7 @@
     "extName": "HentaiMama",
     "extVersion": "16.11",
     "extVersionCode": 11,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "5832452298268268088",
@@ -2470,7 +2470,7 @@
     "extName": "Hentai Saturn",
     "extVersion": "16.9",
     "extVersionCode": 9,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "7726637677864789742",
@@ -2481,7 +2481,7 @@
     "extName": "HentaiTk",
     "extVersion": "16.35",
     "extVersionCode": 35,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "9058842310298227429",
@@ -2492,7 +2492,7 @@
     "extName": "HentaiZM",
     "extVersion": "14.9",
     "extVersionCode": 9,
-    "nsfw": true,
+    "rating": "nsfw",
     "removed": "2026-10-01"
   },
   {
@@ -2504,7 +2504,7 @@
     "extName": "HexaWatch",
     "extVersion": "16.11",
     "extVersionCode": 11,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "4683784015054845419",
@@ -2515,7 +2515,7 @@
     "extName": "HomeCine",
     "extVersion": "14.23",
     "extVersionCode": 23,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -2527,7 +2527,7 @@
     "extName": "NetMirror",
     "extVersion": "16.3",
     "extVersionCode": 3,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8733115911403916257",
@@ -2538,7 +2538,7 @@
     "extName": "Hstream",
     "extVersion": "16.15",
     "extVersionCode": 15,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "889668913079212135",
@@ -2549,7 +2549,7 @@
     "extName": "Jable",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "7335707215680841826",
@@ -2560,7 +2560,7 @@
     "extName": "Jable",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "4927468808524123411",
@@ -2571,7 +2571,7 @@
     "extName": "Jable",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "8546813608934181796",
@@ -2582,7 +2582,7 @@
     "extName": "Jav Guru",
     "extVersion": "16.54",
     "extVersionCode": 54,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "3378993382379910095",
@@ -2593,7 +2593,7 @@
     "extName": "JavGG",
     "extVersion": "16.29",
     "extVersionCode": 29,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "9033626646636195598",
@@ -2604,7 +2604,7 @@
     "extName": "Jellyfin",
     "extVersion": "16.34",
     "extVersionCode": 34,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "1100359934660540567",
@@ -2615,7 +2615,7 @@
     "extName": "Jellyfin",
     "extVersion": "14.30",
     "extVersionCode": 30,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-09-11"
   },
   {
@@ -2627,7 +2627,7 @@
     "extName": "Jellyfin",
     "extVersion": "16.34",
     "extVersionCode": 34,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "5716273013801838310",
@@ -2638,7 +2638,7 @@
     "extName": "Jellyfin",
     "extVersion": "14.30",
     "extVersionCode": 30,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-09-11"
   },
   {
@@ -2650,7 +2650,7 @@
     "extName": "Jellyfin",
     "extVersion": "16.34",
     "extVersionCode": 34,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "7066619062139039107",
@@ -2661,7 +2661,7 @@
     "extName": "Jellyfin",
     "extVersion": "14.30",
     "extVersionCode": 30,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-09-11"
   },
   {
@@ -2673,7 +2673,7 @@
     "extName": "JetAnime",
     "extVersion": "16.27",
     "extVersionCode": 27,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "6007374093317538838",
@@ -2684,7 +2684,7 @@
     "extName": "Jkanime",
     "extVersion": "16.60",
     "extVersionCode": 60,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "5893372327521334179",
@@ -2695,7 +2695,7 @@
     "extName": "Jkhentai",
     "extVersion": "14.12",
     "extVersionCode": 12,
-    "nsfw": true,
+    "rating": "nsfw",
     "removed": "2026-12-10"
   },
   {
@@ -2707,7 +2707,7 @@
     "extName": "JPFilms",
     "extVersion": "16.7",
     "extVersionCode": 7,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "4521804903917365109",
@@ -2718,7 +2718,7 @@
     "extName": "Jutsu TV",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8038306726265589667",
@@ -2729,7 +2729,7 @@
     "extName": "Kartoons",
     "extVersion": "16.4",
     "extVersionCode": 4,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "2564532783405004779",
@@ -2740,7 +2740,7 @@
     "extName": "Katanime",
     "extVersion": "16.31",
     "extVersionCode": 31,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "203922289858257167",
@@ -2751,7 +2751,7 @@
     "extName": "Kayoanime",
     "extVersion": "16.16",
     "extVersionCode": 16,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "2081771513481539599",
@@ -2762,7 +2762,7 @@
     "extName": "KickAssAnime",
     "extVersion": "16.67",
     "extVersionCode": 67,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "6358473316829302267",
@@ -2773,7 +2773,7 @@
     "extName": "KimoiTV",
     "extVersion": "16.3",
     "extVersionCode": 3,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "996816978236636598",
@@ -2784,7 +2784,7 @@
     "extName": "Kinoking",
     "extVersion": "16.41",
     "extVersionCode": 41,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "2434089544252410046",
@@ -2795,7 +2795,7 @@
     "extName": "KissKH",
     "extVersion": "16.14",
     "extVersionCode": 14,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "5602415922350710914",
@@ -2806,7 +2806,7 @@
     "extName": "Kool",
     "extVersion": "16.32",
     "extVersionCode": 32,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "4677878836897500878",
@@ -2817,7 +2817,7 @@
     "extName": "Kuramanime",
     "extVersion": "16.29",
     "extVersionCode": 29,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "2083695115646974607",
@@ -2828,7 +2828,7 @@
     "extName": "Kuronime",
     "extVersion": "16.17",
     "extVersionCode": 17,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "4124511684994754369",
@@ -2839,7 +2839,7 @@
     "extName": "LACartoons",
     "extVersion": "16.34",
     "extVersionCode": 34,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "5419283741928374105",
@@ -2850,7 +2850,7 @@
     "extName": "LaMovie",
     "extVersion": "16.36",
     "extVersionCode": 36,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "7257892387451890645",
@@ -2861,7 +2861,7 @@
     "extName": "Latanime",
     "extVersion": "16.52",
     "extVersionCode": 52,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "508651506167756898",
@@ -2872,7 +2872,7 @@
     "extName": "LegionAnime",
     "extVersion": "16.57",
     "extVersionCode": 57,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "7296222662412524790",
@@ -2883,7 +2883,7 @@
     "extName": "LMAnime",
     "extVersion": "16.35",
     "extVersionCode": 35,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "7685749277599065785",
@@ -2894,7 +2894,7 @@
     "extName": "LocoPelis",
     "extVersion": "16.47",
     "extVersionCode": 47,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "1480485712825107891",
@@ -2905,7 +2905,7 @@
     "extName": "LuciferDonghua",
     "extVersion": "16.31",
     "extVersionCode": 31,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "4419717598017841435",
@@ -2916,7 +2916,7 @@
     "extName": "Mapple",
     "extVersion": "16.10",
     "extVersionCode": 10,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "2298919224493029286",
@@ -2927,7 +2927,7 @@
     "extName": "NetMirror",
     "extVersion": "16.3",
     "extVersionCode": 3,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "302544302370133084",
@@ -2938,7 +2938,7 @@
     "extName": "MetroSeries",
     "extVersion": "16.40",
     "extVersionCode": 40,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8394381853778573358",
@@ -2949,7 +2949,7 @@
     "extName": "Meus Animes",
     "extVersion": "16.4",
     "extVersionCode": 4,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "4812325950703384298",
@@ -2960,7 +2960,7 @@
     "extName": "MhdFlix",
     "extVersion": "16.33",
     "extVersionCode": 33,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "3422641844834047610",
@@ -2971,7 +2971,7 @@
     "extName": "MiniOppai",
     "extVersion": "16.22",
     "extVersionCode": 22,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "4467610354363305307",
@@ -2982,7 +2982,7 @@
     "extName": "Miruro.tv",
     "extVersion": "14.11",
     "extVersionCode": 11,
-    "nsfw": true,
+    "rating": "mixed",
     "removed": "2026-09-29"
   },
   {
@@ -2994,7 +2994,7 @@
     "extName": "MissAV",
     "extVersion": "16.35",
     "extVersionCode": 35,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "4709139914729853090",
@@ -3005,7 +3005,7 @@
     "extName": "MKissa",
     "extVersion": "16.81",
     "extVersionCode": 81,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "6760309784631443658",
@@ -3016,7 +3016,7 @@
     "extName": "Moflix-Stream",
     "extVersion": "16.36",
     "extVersionCode": 36,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "6957694006954649296",
@@ -3027,7 +3027,7 @@
     "extName": "MonosChinos",
     "extVersion": "16.64",
     "extVersionCode": 64,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "4846722280190238047",
@@ -3038,7 +3038,7 @@
     "extName": "Movie4k",
     "extVersion": "16.23",
     "extVersionCode": 23,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "2828515480418041073",
@@ -3049,7 +3049,7 @@
     "extName": "MoviesMod",
     "extVersion": "16.7",
     "extVersionCode": 7,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "3068283580392184041",
@@ -3060,7 +3060,7 @@
     "extName": "Moviewala",
     "extVersion": "16.1",
     "extVersionCode": 1,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "8881276529694565186",
@@ -3071,7 +3071,7 @@
     "extName": "Movy",
     "extVersion": "16.6",
     "extVersionCode": 6,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "1062606379654091909",
@@ -3082,7 +3082,7 @@
     "extName": "Muito Hentai",
     "extVersion": "16.4",
     "extVersionCode": 4,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "4356029013369426954",
@@ -3093,7 +3093,7 @@
     "extName": "MundoDonghua",
     "extVersion": "16.55",
     "extVersionCode": 55,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "6399273548157311628",
@@ -3104,7 +3104,7 @@
     "extName": "My Running Man",
     "extVersion": "16.17",
     "extVersionCode": 17,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "4364465995809265087",
@@ -3115,7 +3115,7 @@
     "extName": "Myanime",
     "extVersion": "14.17",
     "extVersionCode": 17,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-10-05"
   },
   {
@@ -3127,7 +3127,7 @@
     "extName": "Myasiantv",
     "extVersion": "16.2",
     "extVersionCode": 2,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "7657190496536415953",
@@ -3138,7 +3138,7 @@
     "extName": "MyKdrama",
     "extVersion": "14.22",
     "extVersionCode": 22,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -3150,7 +3150,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "2574695051338042046",
@@ -3161,7 +3161,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "7131955720858058783",
@@ -3172,7 +3172,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "5371514224509665564",
@@ -3183,7 +3183,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "2084769296792806394",
@@ -3194,7 +3194,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "8822988174773173078",
@@ -3205,7 +3205,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "6318378620301107421",
@@ -3216,7 +3216,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "3547244847403070407",
@@ -3227,7 +3227,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "849421505944509897",
@@ -3238,7 +3238,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "3226915867864141356",
@@ -3249,7 +3249,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "437664019446265570",
@@ -3260,7 +3260,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "5231220639630323919",
@@ -3271,7 +3271,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "8926928666838596626",
@@ -3282,7 +3282,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "8708782130191102760",
@@ -3293,7 +3293,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "8842237058298566885",
@@ -3304,7 +3304,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "3371822795753272045",
@@ -3315,7 +3315,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "7616097631685192755",
@@ -3326,7 +3326,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "8341594492961776810",
@@ -3337,7 +3337,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "1723826339924620549",
@@ -3348,7 +3348,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "4376917703158179535",
@@ -3359,7 +3359,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "8445980320294828568",
@@ -3370,7 +3370,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "2019706989618234044",
@@ -3381,7 +3381,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "7097816699537539700",
@@ -3392,7 +3392,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "1896532101387970682",
@@ -3403,7 +3403,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "4213491422253699699",
@@ -3414,7 +3414,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "4833177807047559630",
@@ -3425,7 +3425,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "1912103614802930406",
@@ -3436,7 +3436,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "164535712016830416",
@@ -3447,7 +3447,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "4129272632455883902",
@@ -3458,7 +3458,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "8339625080404115366",
@@ -3469,7 +3469,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "8791956266162443131",
@@ -3480,7 +3480,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "5845608986362292519",
@@ -3491,7 +3491,7 @@
     "extName": "MyReadingManga",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "6698339357657312694",
@@ -3502,7 +3502,7 @@
     "extName": "NeoNime",
     "extVersion": "14.28",
     "extVersionCode": 28,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -3514,7 +3514,7 @@
     "extName": "NetMirror",
     "extVersion": "16.3",
     "extVersionCode": 3,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8915758360368909138",
@@ -3525,7 +3525,7 @@
     "extName": "NetMovie",
     "extVersion": "16.2",
     "extVersionCode": 2,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "1105406593306973475",
@@ -3536,7 +3536,7 @@
     "extName": "Newgrounds",
     "extVersion": "16.4",
     "extVersionCode": 4,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "3947801646056600641",
@@ -3547,7 +3547,7 @@
     "extName": "NimeGami",
     "extVersion": "16.9",
     "extVersionCode": 9,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "5343978110335507456",
@@ -3558,7 +3558,7 @@
     "extName": "NoobSubs",
     "extVersion": "14.1",
     "extVersionCode": 1,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-08-24"
   },
   {
@@ -3570,7 +3570,7 @@
     "extName": "Nyaa (Torrent)",
     "extVersion": "16.9",
     "extVersionCode": 9,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "9136480360798112194",
@@ -3581,7 +3581,7 @@
     "extName": "Nyaa (Torrent)",
     "extVersion": "16.9",
     "extVersionCode": 9,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "1174869729090616971",
@@ -3592,7 +3592,7 @@
     "extName": "OgladajAnime",
     "extVersion": "16.8",
     "extVersionCode": 8,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "2275740574829569178",
@@ -3603,7 +3603,7 @@
     "extName": "Okanime",
     "extVersion": "16.32",
     "extVersionCode": 32,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "2573103800968432770",
@@ -3614,7 +3614,7 @@
     "extName": "Oploverz",
     "extVersion": "16.32",
     "extVersionCode": 32,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "1938195875614354298",
@@ -3625,7 +3625,7 @@
     "extName": "Oppai Stream",
     "extVersion": "16.8",
     "extVersionCode": 8,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "3428487071093013526",
@@ -3636,7 +3636,7 @@
     "extName": "OtakuDesu",
     "extVersion": "16.48",
     "extVersionCode": 48,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "1844040902149745273",
@@ -3647,7 +3647,7 @@
     "extName": "OtakuFR",
     "extVersion": "16.48",
     "extVersionCode": 48,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8290662435507939982",
@@ -3658,7 +3658,7 @@
     "extName": "Pandrama",
     "extVersion": "16.15",
     "extVersionCode": 15,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "4419048029031752703",
@@ -3669,7 +3669,7 @@
     "extName": "PelisForte",
     "extVersion": "16.61",
     "extVersionCode": 61,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "1400819034564144238",
@@ -3680,7 +3680,7 @@
     "extName": "PelisPlusHD",
     "extVersion": "16.101",
     "extVersionCode": 101,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "4917265654298497443",
@@ -3691,7 +3691,7 @@
     "extName": "PelisPlusPh",
     "extVersion": "16.102",
     "extVersionCode": 102,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "1705636111422561130",
@@ -3702,7 +3702,7 @@
     "extName": "PelisPlusTo",
     "extVersion": "14.97",
     "extVersionCode": 97,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -3714,7 +3714,7 @@
     "extName": "Pi Fansubs",
     "extVersion": "16.39",
     "extVersionCode": 39,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "8569022244537791293",
@@ -3725,7 +3725,7 @@
     "extName": "PinoyMoviePedia",
     "extVersion": "16.15",
     "extVersionCode": 15,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "8798245974048091402",
@@ -3736,7 +3736,7 @@
     "extName": "NetMirror",
     "extVersion": "16.3",
     "extVersionCode": 3,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "3208952811632821250",
@@ -3747,7 +3747,7 @@
     "extName": "Pornhub",
     "extVersion": "16.1",
     "extVersionCode": 1,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "3005230886814906489",
@@ -3758,7 +3758,7 @@
     "extName": "NetMirror",
     "extVersion": "16.3",
     "extVersionCode": 3,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "2514899426758091629",
@@ -3769,7 +3769,7 @@
     "extName": "PTorrent (Torrent)",
     "extVersion": "16.8",
     "extVersionCode": 8,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "2969482460524685571",
@@ -3780,7 +3780,7 @@
     "extName": "Q1N",
     "extVersion": "14.39",
     "extVersionCode": 39,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-11-01"
   },
   {
@@ -3792,7 +3792,7 @@
     "extName": "Re:ANIME",
     "extVersion": "16.22",
     "extVersionCode": 22,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "2547646051989995049",
@@ -3803,7 +3803,7 @@
     "extName": "RoarZone",
     "extVersion": "16.2",
     "extVersionCode": 2,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "9212790518101043860",
@@ -3814,7 +3814,7 @@
     "extName": "Rule34Video",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "9061916959875958361",
@@ -3825,7 +3825,7 @@
     "extName": "Samato's Den: Videos",
     "extVersion": "16.4",
     "extVersionCode": 4,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "7446063017613536202",
@@ -3836,7 +3836,7 @@
     "extName": "Samehadaku",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "347387517233905584",
@@ -3847,7 +3847,7 @@
     "extName": "Senshi",
     "extVersion": "16.7",
     "extVersionCode": 7,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "5798377917298605009",
@@ -3858,7 +3858,7 @@
     "extName": "Serienstream",
     "extVersion": "16.39",
     "extVersionCode": 39,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "1179552672777572300",
@@ -3869,7 +3869,7 @@
     "extName": "SeriesKao",
     "extVersion": "16.33",
     "extVersionCode": 33,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "7409266434239021230",
@@ -3880,7 +3880,7 @@
     "extName": "ShabakatyCinemana",
     "extVersion": "14.3",
     "extVersionCode": 3,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-08-25"
   },
   {
@@ -3892,7 +3892,7 @@
     "extName": "ShuttleTV",
     "extVersion": "16.3",
     "extVersionCode": 3,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "7160915998368939090",
@@ -3903,7 +3903,7 @@
     "extName": "SmartAnimes",
     "extVersion": "16.13",
     "extVersionCode": 13,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "2714169179278506077",
@@ -3914,7 +3914,7 @@
     "extName": "SoloLatino",
     "extVersion": "16.36",
     "extVersionCode": 36,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "2941670699342839936",
@@ -3925,7 +3925,7 @@
     "extName": "NetMirror",
     "extVersion": "16.3",
     "extVersionCode": 3,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "665657603807796138",
@@ -3936,7 +3936,7 @@
     "extName": "StreamingCommunity",
     "extVersion": "16.26",
     "extVersionCode": 26,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "502708102217708509",
@@ -3947,7 +3947,7 @@
     "extName": "StreamingCommunity",
     "extVersion": "16.26",
     "extVersionCode": 26,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "349088835984594821",
@@ -3958,7 +3958,7 @@
     "extName": "StreamingCommunity",
     "extVersion": "16.26",
     "extVersionCode": 26,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "7246470104959245892",
@@ -3969,7 +3969,7 @@
     "extName": "StreamingCommunity",
     "extVersion": "16.26",
     "extVersionCode": 26,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8425771932667600381",
@@ -3980,7 +3980,7 @@
     "extName": "Stremio",
     "extVersion": "16.15",
     "extVersionCode": 15,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "7183625824963730809",
@@ -3991,7 +3991,7 @@
     "extName": "SubDubAnime",
     "extVersion": "16.2",
     "extVersionCode": 2,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8766955949256845198",
@@ -4002,7 +4002,7 @@
     "extName": "Subsplease",
     "extVersion": "16.9",
     "extVersionCode": 9,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "4654371105831183338",
@@ -4013,7 +4013,7 @@
     "extName": "SuperStream",
     "extVersion": "14.11",
     "extVersionCode": 11,
-    "nsfw": true,
+    "rating": "nsfw",
     "removed": "2026-08-25"
   },
   {
@@ -4025,7 +4025,7 @@
     "extName": "SupJav",
     "extVersion": "16.36",
     "extVersionCode": 36,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "3152122063691493374",
@@ -4036,7 +4036,7 @@
     "extName": "SupJav",
     "extVersion": "16.36",
     "extVersionCode": 36,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "2689098384082963484",
@@ -4047,7 +4047,7 @@
     "extName": "SupJav",
     "extVersion": "16.36",
     "extVersionCode": 36,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "3082275639294081311",
@@ -4058,7 +4058,7 @@
     "extName": "SushiAnimes",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "3109175441268108091",
@@ -4069,7 +4069,7 @@
     "extName": "TioanimeH",
     "extVersion": "16.43",
     "extVersionCode": 43,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "6830054141432094072",
@@ -4080,7 +4080,7 @@
     "extName": "Tiodonghua.com",
     "extVersion": "14.28",
     "extVersionCode": 28,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -4092,7 +4092,7 @@
     "extName": "TioanimeH",
     "extVersion": "16.43",
     "extVersionCode": 43,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "7101949926066254165",
@@ -4103,7 +4103,7 @@
     "extName": "Tooniboy",
     "extVersion": "16.3",
     "extVersionCode": 3,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8903679906651673401",
@@ -4114,7 +4114,7 @@
     "extName": "Toonitalia",
     "extVersion": "16.42",
     "extVersionCode": 42,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8698648801670924388",
@@ -4125,7 +4125,7 @@
     "extName": "Torbox",
     "extVersion": "16.3",
     "extVersionCode": 3,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "3688044905832724625",
@@ -4136,7 +4136,7 @@
     "extName": "Torrentio (Torrent / Debrid)",
     "extVersion": "16.14",
     "extVersionCode": 14,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "7490206640756700883",
@@ -4147,7 +4147,7 @@
     "extName": "Torrentio Anime (Torrent / Debrid)",
     "extVersion": "16.26",
     "extVersionCode": 26,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "2607995207802293539",
@@ -4158,7 +4158,7 @@
     "extName": "TR Anime Izle",
     "extVersion": "14.41",
     "extVersionCode": 41,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -4170,7 +4170,7 @@
     "extName": "TRAnimeCI",
     "extVersion": "16.13",
     "extVersionCode": 13,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "1539162878022626585",
@@ -4181,7 +4181,7 @@
     "extName": "Türk Anime TV",
     "extVersion": "14.52",
     "extVersionCode": 52,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-09-24"
   },
   {
@@ -4193,7 +4193,7 @@
     "extName": "UAKino",
     "extVersion": "16.8",
     "extVersionCode": 8,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "4077428168272340843",
@@ -4204,7 +4204,7 @@
     "extName": "UFDub",
     "extVersion": "16.3",
     "extVersionCode": 3,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "582068848290425167",
@@ -4215,7 +4215,7 @@
     "extName": "UHD Movies",
     "extVersion": "16.22",
     "extVersionCode": 22,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "1915898919039572670",
@@ -4226,7 +4226,7 @@
     "extName": "UniqueStream",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8978214901884626979",
@@ -4237,7 +4237,7 @@
     "extName": "Vegamovies",
     "extVersion": "16.1",
     "extVersionCode": 1,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "1192827176989085393",
@@ -4248,7 +4248,7 @@
     "extName": "VeoHentai",
     "extVersion": "16.3",
     "extVersionCode": 3,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "2476297921251317481",
@@ -4259,7 +4259,7 @@
     "extName": "VerAni.me",
     "extVersion": "16.13",
     "extVersionCode": 13,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "6262145028910416459",
@@ -4270,7 +4270,7 @@
     "extName": "VerAnimes",
     "extVersion": "16.31",
     "extVersionCode": 31,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8167780943978050375",
@@ -4281,7 +4281,7 @@
     "extName": "VerPelisTop",
     "extVersion": "16.21",
     "extVersionCode": 21,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8058040181507333420",
@@ -4292,7 +4292,7 @@
     "extName": "VerSeriesOnline",
     "extVersion": "14.23",
     "extVersionCode": 23,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -4304,7 +4304,7 @@
     "extName": "Vidbox",
     "extVersion": "16.1",
     "extVersionCode": 1,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "5371141424049189102",
@@ -4315,7 +4315,7 @@
     "extName": "Voiranime",
     "extVersion": "16.10",
     "extVersionCode": 10,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "6593176551595101740",
@@ -4326,7 +4326,7 @@
     "extName": "VoirCartoon",
     "extVersion": "14.22",
     "extVersionCode": 22,
-    "nsfw": true,
+    "rating": "mixed",
     "removed": "2026-12-10"
   },
   {
@@ -4338,7 +4338,7 @@
     "extName": "Vostfree",
     "extVersion": "16.48",
     "extVersionCode": 48,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8309061778249307518",
@@ -4349,7 +4349,7 @@
     "extName": "VVVVID",
     "extVersion": "16.3",
     "extVersionCode": 3,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8446602506973348345",
@@ -4360,7 +4360,7 @@
     "extName": "WatchAnimeWorld",
     "extVersion": "16.12",
     "extVersionCode": 12,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "5721624271368055797",
@@ -4371,7 +4371,7 @@
     "extName": "WatchAnimeZ",
     "extVersion": "16.1",
     "extVersionCode": 1,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "56571030545639789",
@@ -4382,7 +4382,7 @@
     "extName": "Watchroo",
     "extVersion": "16.1",
     "extVersionCode": 1,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "3333993424729096948",
@@ -4393,7 +4393,7 @@
     "extName": "Wbijam",
     "extVersion": "14.14",
     "extVersionCode": 14,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-08-29"
   },
   {
@@ -4405,7 +4405,7 @@
     "extName": "WcoAnimeDub",
     "extVersion": "16.13",
     "extVersionCode": 13,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "665629163594938512",
@@ -4416,7 +4416,7 @@
     "extName": "WcoAnimeSub",
     "extVersion": "16.13",
     "extVersionCode": 13,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "5805164799487731673",
@@ -4427,7 +4427,7 @@
     "extName": "WcoForever",
     "extVersion": "16.13",
     "extVersionCode": 13,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "1677488626877212634",
@@ -4438,7 +4438,7 @@
     "extName": "Wcofun",
     "extVersion": "16.27",
     "extVersionCode": 27,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "4144024127778211557",
@@ -4449,7 +4449,7 @@
     "extName": "WCOStream",
     "extVersion": "16.18",
     "extVersionCode": 18,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "648702763126013078",
@@ -4460,7 +4460,7 @@
     "extName": "WcoTv",
     "extVersion": "16.13",
     "extVersionCode": 13,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "7149332646839704216",
@@ -4471,7 +4471,7 @@
     "extName": "Wiflix",
     "extVersion": "16.36",
     "extVersionCode": 36,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8940958730943730988",
@@ -4482,7 +4482,7 @@
     "extName": "WIT ANIME",
     "extVersion": "16.70",
     "extVersionCode": 70,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "3262358113047577744",
@@ -4493,7 +4493,7 @@
     "extName": "XAnime",
     "extVersion": "16.8",
     "extVersionCode": 8,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "1853973586604481267",
@@ -4504,7 +4504,7 @@
     "extName": "Xnxx",
     "extVersion": "16.6",
     "extVersionCode": 6,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "8016727706963226859",
@@ -4515,7 +4515,7 @@
     "extName": "Xvideos",
     "extVersion": "16.6",
     "extVersionCode": 6,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "2211136411127706662",
@@ -4526,7 +4526,7 @@
     "extName": "YFantasy",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "2486904751081872151",
@@ -4537,7 +4537,7 @@
     "extName": "YoMovies",
     "extVersion": "16.40",
     "extVersionCode": 40,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "6100431890263423378",
@@ -4548,7 +4548,7 @@
     "extName": "YummyAnime",
     "extVersion": "16.6",
     "extVersionCode": 6,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "2089287837152010776",
@@ -4559,7 +4559,7 @@
     "extName": "zeroanime",
     "extVersion": "14.17",
     "extVersionCode": 17,
-    "nsfw": false,
+    "rating": "safe",
     "removed": "2026-12-10"
   },
   {
@@ -4571,7 +4571,7 @@
     "extName": "ZinkMovies",
     "extVersion": "16.1",
     "extVersionCode": 1,
-    "nsfw": true
+    "rating": "mixed"
   },
   {
     "id": "7487458127391606163",
@@ -4582,7 +4582,7 @@
     "extName": "Zonaleros",
     "extVersion": "16.27",
     "extVersionCode": 27,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "5743347900850233900",
@@ -4593,7 +4593,7 @@
     "extName": "Anime Blkom",
     "extVersion": "16.34",
     "extVersionCode": 34,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "7363299109912773155",
@@ -4604,7 +4604,7 @@
     "extName": "Tuktuk Cinema",
     "extVersion": "16.18",
     "extVersionCode": 18,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "9014633682469494124",
@@ -4615,7 +4615,7 @@
     "extName": "Cimaleek",
     "extVersion": "16.15",
     "extVersionCode": 15,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "4544379135186887077",
@@ -4626,7 +4626,7 @@
     "extName": "Arab Seed",
     "extVersion": "16.37",
     "extVersionCode": 37,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "1378291029586884571",
@@ -4637,7 +4637,7 @@
     "extName": "FASELHD",
     "extVersion": "16.32",
     "extVersionCode": 32,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "7859804793032054884",
@@ -4648,7 +4648,7 @@
     "extName": "Xiaoxintv",
     "extVersion": "16.4",
     "extVersionCode": 4,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "4928029692398241219",
@@ -4659,7 +4659,7 @@
     "extName": "Cycity",
     "extVersion": "16.5",
     "extVersionCode": 5,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "1182396933972053592",
@@ -4670,7 +4670,7 @@
     "extName": "Nivod",
     "extVersion": "16.3",
     "extVersionCode": 3,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "3164438094592800620",
@@ -4681,7 +4681,7 @@
     "extName": "iyf",
     "extVersion": "16.3",
     "extVersionCode": 3,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "8868273686324481907",
@@ -4692,7 +4692,7 @@
     "extName": "Xfani",
     "extVersion": "16.10",
     "extVersionCode": 10,
-    "nsfw": false
+    "rating": "safe"
   },
   {
     "id": "7323052797979930552",
@@ -4703,7 +4703,7 @@
     "extName": "RouVideo",
     "extVersion": "16.16",
     "extVersionCode": 16,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "1757861758959207324",
@@ -4714,7 +4714,7 @@
     "extName": "RouVideo",
     "extVersion": "16.16",
     "extVersionCode": 16,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "8210438569455151012",
@@ -4725,7 +4725,7 @@
     "extName": "RouVideo",
     "extVersion": "16.16",
     "extVersionCode": 16,
-    "nsfw": true
+    "rating": "nsfw"
   },
   {
     "id": "6055459097979921364",
@@ -4736,6 +4736,6 @@
     "extName": "RouVideo",
     "extVersion": "16.16",
     "extVersionCode": 16,
-    "nsfw": true
+    "rating": "nsfw"
   }
 ]

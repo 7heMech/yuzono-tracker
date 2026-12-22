@@ -3,6 +3,7 @@ import { and, asc, count, desc, eq, inArray, sql } from 'drizzle-orm';
 import { db } from './db/client';
 import { inIds } from './db/sql';
 import { OPEN_STATUSES, OTHER_STATUSES, STATUSES, reports, votes, type Report } from './db/schema';
+import { DEFAULT_RATINGS, RATINGS, type Rating } from './rating';
 
 export type Sort = 'demand' | 'stalled' | 'recent' | 'fixed';
 
@@ -43,7 +44,7 @@ export interface BoardFilter {
   state?: BoardState;
   lang?: string;
   cause?: string;
-  nsfw?: boolean;
+  ratings?: readonly Rating[];
   sort?: Sort;
   limit?: number;
   /** Rows to skip — the pager's position, straight off the query string. */
@@ -56,30 +57,12 @@ const WANTED_KINDS = ['request', 'feature', 'meta', 'removal'] as const;
 /** Ninety days, which is the threshold `stalledLabel` in lib/format.ts prints. */
 const STALLED_AFTER = 7_776_000;
 
-/**
- * The columns a board row renders, and nothing else.
- *
- * `.select()` with no argument pulls all 26, `body` — the entire report text —
- * included, for rows that never show it, and the ORDER BY sorter then carries
- * that payload through a temp B-tree. These fifteen are exactly what
- * ReportRow.astro touches, `reportHeadline` (title, stage, cause) and `nsfw`
- * included.
- *
- * ReportRow's prop stays typed `Report`, so the queries below cast. The cast
- * is only honest while this list is a superset of what the component reads —
- * if a row starts showing `body` or `newUrl`, add it here in the same commit.
- */
 const ROW_COLUMNS = {
   id: reports.id,
-  /* So a row can say what it is. Everything on the wanted board used to read as
-     a source request, including the 21 feature requests against sources that
-     already exist. */
   kind: reports.kind,
   sourceId: reports.sourceId,
-  // Selected so a row can say it is 18+, not just be filtered by it. The board
-  // is already scoped by the toggle, but a row reached from /me, from a source
-  // page or from a pasted link is not, and it used to give no indication at all.
   nsfw: reports.nsfw,
+  rating: reports.rating,
   proposedName: reports.proposedName,
   /* A request's address, which the row now prints as a host. A name alone does
      not say which site is being asked for, and /requests is 58% of the
@@ -101,6 +84,14 @@ const ROW_COLUMNS = {
   createdAt: reports.createdAt,
 } as const;
 
+function ratingCondition(ratings: readonly Rating[]) {
+  const unique = [...new Set(ratings)];
+  if (unique.length === 0) return inArray(reports.rating, [...DEFAULT_RATINGS]);
+  if (unique.length === 1) return eq(reports.rating, unique[0]);
+  if (unique.length < RATINGS.length) return inArray(reports.rating, unique);
+  return null;
+}
+
 export async function board(f: BoardFilter) {
   const kinds = f.family === 'broken' ? BROKEN_KINDS : WANTED_KINDS;
 
@@ -116,11 +107,8 @@ export async function board(f: BoardFilter) {
   const where = [inArray(reports.kind, [...kinds]), statusFilter];
   if (f.lang) where.push(eq(reports.lang, f.lang));
   if (f.cause) where.push(eq(reports.cause, f.cause as never));
-  // NSFW is 35% of the catalogue, so this gate is load-bearing, not cosmetic.
-  // It is also the reason the two board paths differ in the query plan: with
-  // 18+ on there is no equality on `nsfw`, so reports_board can only be seeked
-  // on `status`.
-  if (!f.nsfw) where.push(eq(reports.nsfw, false));
+  const rc = ratingCondition(f.ratings ?? DEFAULT_RATINGS);
+  if (rc) where.push(rc);
 
   /* Most recently fixed first, which is what the closed boards are for. The
      coalesce is because 468 rows came from the issue backlog already closed and
@@ -228,34 +216,7 @@ export interface BoardCounts {
   wantedOther: number;
 }
 
-/**
- * Header counters. One round trip, not four.
- *
- * Two things about the arithmetic, both of which were wrong and both of which
- * were wrong the same way — a number printed next to a list it did not
- * describe.
- *
- * Stalled is counted **per family** rather than across the whole backlog. One
- * blended figure meant the homepage printed "Stalled 90d+ 83" next to
- * "Open 75" — a stalled count larger than the open count it qualifies, in the
- * one warning colour on the page, so it was the first number anyone read and
- * it was nonsense.
- *
- * And `nsfw` is honoured, because the board it labels honours it. 18+ is 35% of
- * the catalogue and off by default, so unfiltered tallies claimed 75 broken and
- * 137 wanted while the boards listed 66 and 96 — and after pagination arrived
- * the header said "137 open requests" with "Showing 1–60 of 96" directly
- * beneath it. Whatever the board is filtering to, these count.
- *
- * Every column referenced here — status, kind, nsfw, created_at — is in
- * reports_board or reports_tallies, so the plan stays a covering index read and
- * no report row is read to print these numbers. Verified with EXPLAIN QUERY
- * PLAN against local D1: with the six-value filter below the planner runs
- * `SEARCH … USING COVERING INDEX reports_board (status=? AND nsfw=?)`, six
- * seeks; drop the filter and it degrades to a full `SCAN` of the same covering
- * index. Both stay off the table, but the seeks read less of it.
- */
-export async function boardCounts(nsfw = false): Promise<BoardCounts> {
+export async function boardCounts(ratings: readonly Rating[] = DEFAULT_RATINGS): Promise<BoardCounts> {
   const broken = sql`kind in ('bug','domain','dead')`;
   const wanted = sql`kind in ('request','feature','meta','removal')`;
   const stalled = sql`created_at < unixepoch() - ${STALLED_AFTER}`;
@@ -272,7 +233,8 @@ export async function boardCounts(nsfw = false): Promise<BoardCounts> {
   // would otherwise be silently zero. Dropping the predicate outright would
   // still be covering (verified), but a whole-index scan instead of seeks.
   const where = [inArray(reports.status, [...STATUSES])];
-  if (!nsfw) where.push(eq(reports.nsfw, false));
+  const rc = ratingCondition(ratings);
+  if (rc) where.push(rc);
 
   const [row] = await db()
     .select({
@@ -369,9 +331,6 @@ export async function edgeCachedRender(Astro: AstroGlobal): Promise<Response | n
   const cf = Astro.locals.cfContext;
   if (!cache || !cf) return null;
 
-  // The whole query string is part of the key: the language, the cause, the
-  // 18+ toggle, the sort and now the pager offset all live there, and none of
-  // those renders may be served for another.
   const key = new Request(Astro.url.toString(), { method: 'GET' });
 
   // The read is allowed to fail, for the same reason the write below is: this

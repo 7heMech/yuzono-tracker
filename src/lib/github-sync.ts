@@ -6,6 +6,7 @@ import { announceFixed } from './webhook';
 import { notifyWatchers } from './notify';
 import { logAction } from './staff';
 import { readConfig, type Config } from './settings';
+import { isLegacyNsfw, type Rating } from './rating';
 import { ALL_SOURCES } from './sources';
 import {
   classifyIssue,
@@ -73,7 +74,6 @@ export interface SyncResult {
   linked: number;
   review: number;
   announced: number;
-  /** Rows whose 18+ flag was corrected this pass. See reconcileNsfw. */
   reflagged: number;
   /** Requests that gained the address their issue always carried. */
   addressed: number;
@@ -131,17 +131,6 @@ export async function syncIssues(
     .from(reports)
     .where(and(isNotNull(reports.promotedAt), isNull(reports.githubIssue)));
 
-  /* Requests that never got the address their issue asked for.
-     
-     The original backlog import read titles and labels only, so all 198
-     imported requests name a site without saying which site — and the name
-     alone does not identify one. The address is in the issue body, which a
-     reconcile carries for every issue, so the repair belongs here rather than
-     in a one-off script: it is the same shape as reconcileNsfw, and it fixes
-     the rows adopted from /review too, where snapshotOf has no body to read.
-
-     Read once per pass, like awaitingIssue above — a reconcile carries ~470
-     issues, and a query inside the loop would be paid for all of them. */
   const missingAddress = new Map<number, number>();
   for (const row of await db()
     .select({ id: reports.id, issue: reports.githubIssue })
@@ -250,10 +239,10 @@ export async function syncIssues(
   }
 
   try {
-    result.reflagged = await reconcileNsfw(SYNC_ACTOR);
+    result.reflagged = await reconcileRating(SYNC_ACTOR);
   } catch (err) {
-    console.error('[sync] reconcileNsfw failed:', err);
-    result.failures.push('nsfw');
+    console.error('[sync] reconcileRating failed:', err);
+    result.failures.push('rating');
   }
   try {
     result.renamed = await reconcileRequestNames(SYNC_ACTOR);
@@ -339,99 +328,54 @@ export async function reconcileRequestNames(actor: Actor): Promise<number> {
   return renamed;
 }
 
-/* --- the 18+ flag --------------------------------------------------------- */
-
-/**
- * Re-derives `reports.nsfw` for every row that has an authority to derive it
- * from, and returns how many rows moved.
- *
- * Why this exists at all. `applyStatus` is the only thing a pass used to write
- * to a linked report, so every catalogue-derived column was frozen at the
- * moment the report was created and nothing could ever correct it. Two
- * consequences, both of which were live: the 468 rows from the original import
- * carried a flag taken from a GitHub label rather than the catalogue, so 46 of
- * the 174 catalogue-backed rows disagreed with the catalogue and 45 adult
- * sources sat on the default board; and adding an `18+` label upstream, or
- * upstream flipping a source's flag in the extension index, changed nothing
- * here no matter how many passes ran.
- *
- * Deliberately set-based rather than per-issue. The loop above is paid roughly
- * 470 times a pass, and doing this there would mean a read per issue to learn
- * a `source_id` this can get in bulk. These are three statements in one batch,
- * whose cost does not grow with the number of issues, and because they are
- * driven by the catalogue rather than by the issues in the payload, they also
- * repair rows whose issue was not in this pass at all.
- *
- * The rule differs by whether there is a catalogue entry, because the authority
- * differs — see nsfwFor in lib/github.ts:
- *
- *   - A row with a `source_id` in the catalogue: the catalogue decides, both
- *     ways. There is nothing to preserve, because no human input goes into that
- *     value; the moderator control on /report is gated to catalogue-less rows
- *     for exactly this reason.
- *   - A row with no catalogue entry — a source request, or an adopted issue
- *     whose source could not be matched: the GitHub label may only ever turn
- *     the flag *on*. Asymmetric on purpose. The alternative is a label removal
- *     silently undoing a moderator who marked something 18+ by hand, and
- *     between over- and under-marking an adult source, over-marking is the
- *     mistake to prefer. A moderator can still turn it off, and that decision
- *     survives every later pass.
- */
-export async function reconcileNsfw(actor: Actor): Promise<number> {
-  // ALL_SOURCES, not SOURCES: a delisted id sits in neither list otherwise,
-  // and its reports' nsfw flag freezes permanently — with no moderator control
-  // on /report for catalogue-backed rows to fix it by hand. A tombstone keeps
-  // the last known flag governing.
-  const adult = ALL_SOURCES.filter((s) => s.nsfw).map((s) => s.id);
-  const tame = ALL_SOURCES.filter((s) => !s.nsfw).map((s) => s.id);
+export async function reconcileRating(actor: Actor): Promise<number> {
+  const safeIds = ALL_SOURCES.filter((s) => s.rating === 'safe').map((s) => s.id);
+  const mixedIds = ALL_SOURCES.filter((s) => s.rating === 'mixed').map((s) => s.id);
+  const nsfwIds = ALL_SOURCES.filter((s) => s.rating === 'nsfw').map((s) => s.id);
   const d = db();
 
-  /* The id lists travel as one json_each parameter each, via inIds. D1 caps
-     bound parameters at 100 per statement, and drizzle's `inArray` spends one
-     per element — an `IN` list over the full catalogue has to go through
-     json_each or it is a guaranteed 500. (This shipped once as a hand-rolled
-     chunk-size-80 loop, sized against SQLite's default 32766-parameter limit,
-     which is not the limit that applies on D1.) One batch is also one implicit
-     transaction: a mid-sweep failure can no longer leave half the board
-     reflagged, and three statements cost one round trip instead of six. */
-  const flip = (ids: string[], to: boolean) =>
-    d
+  const setRating = (ids: string[], to: Rating) => {
+    const legacy = isLegacyNsfw(to);
+    return d
       .update(reports)
-      .set({ nsfw: to, updatedAt: sql`(unixepoch())` })
-      .where(and(inIds(reports.sourceId, ids), eq(reports.nsfw, !to)))
+      .set({ rating: to, nsfw: legacy, updatedAt: sql`(unixepoch())` })
+      .where(
+        and(
+          inIds(reports.sourceId, ids),
+          sql`(${reports.rating} <> ${to} OR ${reports.nsfw} <> ${legacy ? 1 : 0})`,
+        ),
+      )
       .returning({ id: reports.id });
+  };
 
-  const [on, off, labelled] = await d.batch([
-    flip(adult, true),
-    flip(tame, false),
+  const [safeRows, mixedRows, nsfwRows, labelled] = await d.batch([
+    setRating(safeIds, 'safe'),
+    setRating(mixedIds, 'mixed'),
+    setRating(nsfwIds, 'nsfw'),
     d
       .update(reports)
-      .set({ nsfw: true, updatedAt: sql`(unixepoch())` })
+      .set({ rating: 'nsfw', nsfw: true, updatedAt: sql`(unixepoch())` })
       .where(
         and(
           isNull(reports.sourceId),
-          eq(reports.nsfw, false),
-          sql`EXISTS (
+          eq(reports.rating, 'safe'),
+          sql`(${reports.nsfw} = 1 OR EXISTS (
             SELECT 1 FROM github_issues gi
             WHERE gi.report_id = ${reports.id} AND gi.labels LIKE '%"18+"%'
-          )`,
+          ))`,
         ),
       )
       .returning({ id: reports.id }),
   ]);
 
-  const moved = on.length + off.length + labelled.length;
+  const moved = safeRows.length + mixedRows.length + nsfwRows.length + labelled.length;
 
-  /* Audited, because a report quietly moving on or off the default board is
-     exactly the kind of change someone later asks about — and a count is
-     enough, since the ids are recoverable from the catalogue. Silent when
-     nothing moved, which is every pass after the first. */
   if (moved > 0) {
     await logAction(
       actor,
-      'sync.nsfw',
+      'sync.rating',
       null,
-      `${on.length} marked 18+, ${off.length} cleared, ${labelled.length} from labels`,
+      `${safeRows.length} safe, ${mixedRows.length} mixed, ${nsfwRows.length} nsfw, ${labelled.length} from labels`,
     );
   }
   return moved;
@@ -536,7 +480,8 @@ async function adopt(
            picks those up on the next reconcile. */
         proposedUrl: c.proposedUrl,
         lang: c.lang,
-        nsfw: c.nsfw,
+        rating: c.rating,
+        nsfw: isLegacyNsfw(c.rating),
         stage: c.stage,
         cause: c.cause,
         problem: c.problem,

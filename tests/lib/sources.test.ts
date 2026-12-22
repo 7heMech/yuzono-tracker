@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+import { RATINGS } from '../../src/lib/rating';
 import {
   ALL_SOURCES,
   PICKER_ROWS,
@@ -63,7 +64,7 @@ describe('slug derivation', () => {
       baseUrl: 'https://a.example',
       extPkg: 'pkg.a',
       extName: 'Same Name',
-      nsfw: false,
+      rating: 'safe' as const,
     };
     const rows: SourceRow[] = [
       { ...base, id: '1', extVersion: '1.0', extVersionCode: 1 },
@@ -86,7 +87,7 @@ describe('slug derivation', () => {
       baseUrl: 'https://a.example',
       extPkg: 'pkg.a',
       extName: 'Same Name',
-      nsfw: false,
+      rating: 'safe' as const,
     };
     const rows: SourceRow[] = [
       { ...base, id: '1', extVersion: '1.0', extVersionCode: 1 },
@@ -99,7 +100,7 @@ describe('slug derivation', () => {
         extName: 'Same Name En Removed',
         extVersion: '1.0',
         extVersionCode: 1,
-        nsfw: false,
+        rating: 'safe',
       },
       { ...base, id: '3', extVersion: '3.0', extVersionCode: 3, removed: '2026-08-24' },
     ];
@@ -121,7 +122,7 @@ describe('slug derivation', () => {
       baseUrl: 'https://a.example',
       extPkg: 'pkg.a',
       extName: 'Twin',
-      nsfw: false,
+      rating: 'safe' as const,
     };
     const slugged = withSlugs([
       { ...base, id: '1', extVersion: '1.0', extVersionCode: 1 },
@@ -144,7 +145,7 @@ describe('slug derivation', () => {
       baseUrl: 'https://a.example',
       extPkg: 'pkg.a',
       extName: 'Twin',
-      nsfw: false,
+      rating: 'safe' as const,
     };
     const canonical = { ...base, id: '111', extVersion: '1.0', extVersionCode: 1 };
     const survivor = { ...base, id: '222', extVersion: '2.0', extVersionCode: 2 };
@@ -173,12 +174,17 @@ describe('slug derivation', () => {
   });
 
   test('the 9 "AnimeWorld India" entries each get their own slug', () => {
-    const family = SOURCES.filter((s) => s.name === 'AnimeWorld India');
+    const family = ALL_SOURCES.filter((s) => s.name === 'AnimeWorld India');
     expect(family).toHaveLength(9);
     expect(new Set(family.map((s) => s.slug)).size).toBe(9);
-    // `lang: 'all'` is spelled `multi` to match the label the UI shows, rather
-    // than leaking the index's own word into a URL.
     expect(family.map((s) => s.slug)).toContain('animeworld-india-multi');
+  });
+
+  test('every catalogue entry carries a valid rating and live sources cover all three', () => {
+    expect(ALL_SOURCES.every((s) => (RATINGS as readonly string[]).includes(s.rating))).toBe(true);
+    expect(SOURCES.some((s) => s.rating === 'safe')).toBe(true);
+    expect(SOURCES.some((s) => s.rating === 'mixed')).toBe(true);
+    expect(SOURCES.some((s) => s.rating === 'nsfw')).toBe(true);
   });
 
   test('names with no Latin characters fall back to the package segment', () => {
@@ -300,12 +306,6 @@ describe('languageFacets', () => {
 });
 
 describe('tombstones', () => {
-  /**
-   * NoobSubs left the upstream index on 2026-08-24 and report 18 lost its
-   * name, its source page 404'd, and the row's 18+ flag froze out of
-   * reconcileNsfw's reach. These pin the partition: resolution covers
-   * tombstones, every picker/facet/count surface stays live-only.
-   */
   test('SOURCES is exactly the live half of ALL_SOURCES', () => {
     expect(SOURCES.every((s) => !s.removed)).toBe(true);
     expect(REMOVED_SOURCES.every((s) => !!s.removed)).toBe(true);

@@ -1,38 +1,50 @@
-import { and, eq } from 'drizzle-orm';
+import { and, eq, isNull, sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/bun-sqlite';
 import { beforeAll, describe, expect, test } from 'bun:test';
 import { inIds } from '../../src/lib/db/sql';
-import { reports, users } from '../../src/lib/db/schema';
+import { githubIssues, reports, users } from '../../src/lib/db/schema';
+import { isLegacyNsfw, type Rating } from '../../src/lib/rating';
 import { ALL_SOURCES, REMOVED_SOURCES, SOURCES } from '../../src/lib/sources';
 import { schemaDb } from '../helpers/schema-db';
-
-/**
- * The json_each pattern from reconcileNsfw, driven against the real schema.
- *
- * github-sync.ts itself cannot be imported under `bun test` (its db client
- * needs cloudflare:workers), so these tests rebuild its two catalogue
- * statements from the same pieces — the real `reports` table object, the real
- * `inIds`, the real catalogue — and run them against migrations replayed into
- * in-memory SQLite. What is pinned here is the SQL behaviour the D1 500s came
- * from: one parameter per statement at catalogue scale, snowflake ids matching
- * as TEXT, and rows with no source_id left alone. The tombstone block pins why
- * those lists must be built over ALL_SOURCES: over SOURCES alone, a delisted
- * id sits in neither list and its flag freezes permanently.
- */
 
 const sqlite = await schemaDb();
 const d = drizzle(sqlite);
 
-const adult = SOURCES.filter((s) => s.nsfw).map((s) => s.id);
-const tame = SOURCES.filter((s) => !s.nsfw).map((s) => s.id);
-const allAdult = ALL_SOURCES.filter((s) => s.nsfw).map((s) => s.id);
-const allTame = ALL_SOURCES.filter((s) => !s.nsfw).map((s) => s.id);
+const liveSafe = SOURCES.filter((s) => s.rating === 'safe').map((s) => s.id);
+const liveMixed = SOURCES.filter((s) => s.rating === 'mixed').map((s) => s.id);
+const liveNsfw = SOURCES.filter((s) => s.rating === 'nsfw').map((s) => s.id);
+const allSafe = ALL_SOURCES.filter((s) => s.rating === 'safe').map((s) => s.id);
+const allMixed = ALL_SOURCES.filter((s) => s.rating === 'mixed').map((s) => s.id);
+const allNsfw = ALL_SOURCES.filter((s) => s.rating === 'nsfw').map((s) => s.id);
 
-const flip = async (ids: string[], to: boolean) =>
+const setRating = async (ids: string[], to: Rating) => {
+  const legacy = isLegacyNsfw(to);
+  return d
+    .update(reports)
+    .set({ rating: to, nsfw: legacy })
+    .where(
+      and(
+        inIds(reports.sourceId, ids),
+        sql`(${reports.rating} <> ${to} OR ${reports.nsfw} <> ${legacy ? 1 : 0})`,
+      ),
+    )
+    .returning({ id: reports.id });
+};
+
+const promoteLabelled = async () =>
   d
     .update(reports)
-    .set({ nsfw: to })
-    .where(and(inIds(reports.sourceId, ids), eq(reports.nsfw, !to)))
+    .set({ rating: 'nsfw', nsfw: true })
+    .where(
+      and(
+        isNull(reports.sourceId),
+        eq(reports.rating, 'safe'),
+        sql`(${reports.nsfw} = 1 OR EXISTS (
+          SELECT 1 FROM github_issues gi
+          WHERE gi.report_id = ${reports.id} AND gi.labels LIKE '%"18+"%'
+        ))`,
+      ),
+    )
     .returning({ id: reports.id });
 
 let seeded = 0;
@@ -47,7 +59,7 @@ const seedReport = async (over: Partial<typeof reports.$inferInsert> = {}) => {
       reporterId: 'test',
       ...over,
     })
-    .returning({ id: reports.id, sourceId: reports.sourceId, nsfw: reports.nsfw });
+    .returning({ id: reports.id, sourceId: reports.sourceId, rating: reports.rating, nsfw: reports.nsfw });
   return row;
 };
 
@@ -55,141 +67,217 @@ beforeAll(async () => {
   await d.insert(users).values({ discordId: 'test', username: 'Test', accountCreatedAt: 0 });
 });
 
-describe('the reconcile statements over the real schema', () => {
-  test('an adult-source row flips off → on and a tame-source row on → off', async () => {
-    const adultId = SOURCES.find((s) => s.nsfw)!.id;
-    const tameId = SOURCES.find((s) => !s.nsfw)!.id;
-    const wrongAdult = await seedReport({ sourceId: adultId });
-    const wrongTame = await seedReport({ sourceId: tameId, nsfw: true });
+describe('the reconcileRating statements over the real schema', () => {
+  test('reconciles safe, mixed, and nsfw rows and keeps legacy nsfw in sync', async () => {
+    const safeId = liveSafe[0]!;
+    const mixedId = liveMixed[0]!;
+    const nsfwId = liveNsfw[0]!;
 
-    const [on, off] = await Promise.all([flip(adult, true), flip(tame, false)]);
-    expect(on.map((r) => r.id)).toContain(wrongAdult.id);
-    expect(off.map((r) => r.id)).toContain(wrongTame.id);
+    const wrongSafe = await seedReport({ sourceId: safeId, rating: 'nsfw', nsfw: true });
+    const wrongMixed = await seedReport({ sourceId: mixedId, rating: 'safe', nsfw: false });
+    const wrongMixedLegacy = await seedReport({ sourceId: mixedId, rating: 'mixed', nsfw: false });
+    const wrongNsfw = await seedReport({ sourceId: nsfwId, rating: 'mixed', nsfw: true });
+
+    const [s, m, n] = await Promise.all([
+      setRating(liveSafe, 'safe'),
+      setRating(liveMixed, 'mixed'),
+      setRating(liveNsfw, 'nsfw'),
+    ]);
+
+    expect(s.map((r) => r.id)).toContain(wrongSafe.id);
+    expect(m.map((r) => r.id)).toContain(wrongMixed.id);
+    expect(m.map((r) => r.id)).toContain(wrongMixedLegacy.id);
+    expect(n.map((r) => r.id)).toContain(wrongNsfw.id);
 
     const after = await d
-      .select({ id: reports.id, nsfw: reports.nsfw })
+      .select({ id: reports.id, rating: reports.rating, nsfw: reports.nsfw })
       .from(reports)
-      .where(inIds(reports.id, [wrongAdult.id, wrongTame.id]));
-    expect(after.find((r) => r.id === wrongAdult.id)?.nsfw).toBe(true);
-    expect(after.find((r) => r.id === wrongTame.id)?.nsfw).toBe(false);
+      .where(inIds(reports.id, [wrongSafe.id, wrongMixed.id, wrongMixedLegacy.id, wrongNsfw.id]));
+
+    expect(after.find((r) => r.id === wrongSafe.id)).toMatchObject({ rating: 'safe', nsfw: false });
+    expect(after.find((r) => r.id === wrongMixed.id)).toMatchObject({ rating: 'mixed', nsfw: true });
+    expect(after.find((r) => r.id === wrongMixedLegacy.id)).toMatchObject({ rating: 'mixed', nsfw: true });
+    expect(after.find((r) => r.id === wrongNsfw.id)).toMatchObject({ rating: 'nsfw', nsfw: true });
   });
 
   test('a snowflake id past Number.MAX_SAFE_INTEGER matches as TEXT', async () => {
-    // The affinity trap: pushed through Number, this id loses precision and
-    // would match nothing — silently, which is worse than the 500 it replaced.
     const SNOWFLAKE = '9200000000000000042';
     expect(Number(SNOWFLAKE)).toBeGreaterThan(Number.MAX_SAFE_INTEGER);
     const row = await seedReport({ sourceId: SNOWFLAKE });
-    const moved = await flip([SNOWFLAKE], true);
+    const moved = await setRating([SNOWFLAKE], 'mixed');
     expect(moved.map((r) => r.id)).toEqual([row.id]);
   });
 
-  test('the full 309-id catalogue runs as two single-parameter statements', async () => {
-    // One deliberately-wrong row per direction, then both full lists at once.
-    // Before json_each this shape was a guaranteed D1 500 at 100 parameters,
-    // chunked or not; here it is two statements, one parameter each.
-    const wrongAdult = SOURCES.filter((s) => s.nsfw)[5];
-    const wrongTame = SOURCES.find((s) => !s.nsfw)!;
-    const a = await seedReport({ sourceId: wrongAdult.id });
-    const t = await seedReport({ sourceId: wrongTame.id, nsfw: true });
+  test('catalogue-less rows promote safe to nsfw on legacy nsfw flag or 18+ label without overwriting mixed', async () => {
+    const safeLabelled = await seedReport({ sourceId: null, kind: 'request', rating: 'safe', nsfw: false });
+    const safeLegacyFlag = await seedReport({ sourceId: null, kind: 'request', rating: 'safe', nsfw: true });
+    const mixedLabelled = await seedReport({ sourceId: null, kind: 'request', rating: 'mixed', nsfw: true });
+    const safeUnlabelled = await seedReport({ sourceId: null, kind: 'request', rating: 'safe', nsfw: false });
 
-    const [on, off] = await Promise.all([flip(adult, true), flip(tame, false)]);
-    expect(on.map((r) => r.id)).toContain(a.id);
-    expect(off.map((r) => r.id)).toContain(t.id);
-  });
+    await d.insert(githubIssues).values([
+      {
+        number: 9001,
+        title: 'Safe labelled',
+        state: 'open',
+        labels: JSON.stringify(['Source request', '18+']),
+        reportId: safeLabelled.id,
+      },
+      {
+        number: 9002,
+        title: 'Mixed labelled',
+        state: 'open',
+        labels: JSON.stringify(['Source request', '18+']),
+        reportId: mixedLabelled.id,
+      },
+      {
+        number: 9003,
+        title: 'Safe unlabelled',
+        state: 'open',
+        labels: JSON.stringify(['Source request']),
+        reportId: safeUnlabelled.id,
+      },
+    ]);
 
-  test('rows with no source_id are untouched by the catalogue statements', async () => {
-    // The asymmetry reconcileNsfw protects: a moderator's hand-set flag on a
-    // catalogue-less row survives, because nothing without a source_id can be
-    // matched by either list.
-    const unflagged = await seedReport({ sourceId: null });
-    const flagged = await seedReport({ sourceId: null, nsfw: true });
-
-    await Promise.all([flip(adult, true), flip(tame, false)]);
+    const moved = await promoteLabelled();
+    expect(moved.map((r) => r.id).sort((a, b) => a - b)).toEqual(
+      [safeLabelled.id, safeLegacyFlag.id].sort((a, b) => a - b),
+    );
 
     const after = await d
-      .select({ id: reports.id, nsfw: reports.nsfw })
+      .select({ id: reports.id, rating: reports.rating, nsfw: reports.nsfw })
       .from(reports)
-      .where(inIds(reports.id, [unflagged.id, flagged.id]));
-    expect(after.find((r) => r.id === unflagged.id)?.nsfw).toBe(false);
-    expect(after.find((r) => r.id === flagged.id)?.nsfw).toBe(true);
+      .where(inIds(reports.id, [safeLabelled.id, safeLegacyFlag.id, mixedLabelled.id, safeUnlabelled.id]));
+
+    expect(after.find((r) => r.id === safeLabelled.id)).toMatchObject({ rating: 'nsfw', nsfw: true });
+    expect(after.find((r) => r.id === safeLegacyFlag.id)).toMatchObject({ rating: 'nsfw', nsfw: true });
+    expect(after.find((r) => r.id === mixedLabelled.id)).toMatchObject({ rating: 'mixed', nsfw: true });
+    expect(after.find((r) => r.id === safeUnlabelled.id)).toMatchObject({ rating: 'safe', nsfw: false });
   });
 });
 
 describe('tombstones', () => {
-  /**
-   * A delisted source's id is in neither SOURCES-derived list, so under the
-   * old lists its rows never moved again — and the 18+ toggle on /report is
-   * gated to catalogue-less rows, so nothing could fix it by hand. Building
-   * the lists over ALL_SOURCES restores governance from the last known flag.
-   */
-  test.skipIf(!REMOVED_SOURCES.some((s) => s.nsfw))(
-    'a tombstoned adult id reconciles only when the lists see tombstones',
+  test.skipIf(!REMOVED_SOURCES.some((s) => s.rating === 'mixed'))(
+    'a tombstoned mixed id reconciles only when the lists see ALL_SOURCES',
     async () => {
-      const dead = REMOVED_SOURCES.find((s) => s.nsfw)!;
-      expect(allAdult).toContain(dead.id);
-      expect(adult).not.toContain(dead.id);
+      const dead = REMOVED_SOURCES.find((s) => s.rating === 'mixed')!;
+      expect(allMixed).toContain(dead.id);
+      expect(liveMixed).not.toContain(dead.id);
 
-      // Under the live-only lists: frozen at whatever the row says.
-      const frozen = await seedReport({ sourceId: dead.id });
-      await Promise.all([flip(adult, true), flip(tame, false)]);
+      const frozen = await seedReport({ sourceId: dead.id, rating: 'safe', nsfw: false });
+      await Promise.all([
+        setRating(liveSafe, 'safe'),
+        setRating(liveMixed, 'mixed'),
+        setRating(liveNsfw, 'nsfw'),
+      ]);
       const mid = await d
-        .select({ id: reports.id, nsfw: reports.nsfw })
+        .select({ rating: reports.rating, nsfw: reports.nsfw })
         .from(reports)
         .where(eq(reports.id, frozen.id));
-      expect(mid[0]?.nsfw).toBe(false);
+      expect(mid[0]).toEqual({ rating: 'safe', nsfw: false });
 
-      // Under the full catalogue: corrected, both ways like any live row.
-      await Promise.all([flip(allAdult, true), flip(allTame, false)]);
+      await Promise.all([
+        setRating(allSafe, 'safe'),
+        setRating(allMixed, 'mixed'),
+        setRating(allNsfw, 'nsfw'),
+      ]);
       const after = await d
-        .select({ id: reports.id, nsfw: reports.nsfw })
+        .select({ rating: reports.rating, nsfw: reports.nsfw })
         .from(reports)
         .where(eq(reports.id, frozen.id));
-      expect(after[0]?.nsfw).toBe(true);
+      expect(after[0]).toEqual({ rating: 'mixed', nsfw: true });
     },
   );
 
-  test.skipIf(REMOVED_SOURCES.every((s) => s.nsfw))(
-    'a tombstoned tame id clears a wrongly-set flag through the full catalogue',
+  test.skipIf(!REMOVED_SOURCES.some((s) => s.rating === 'nsfw'))(
+    'a tombstoned nsfw id reconciles only when the lists see ALL_SOURCES',
     async () => {
-      const dead = REMOVED_SOURCES.find((s) => !s.nsfw)!;
-      expect(allTame).toContain(dead.id);
-      expect(tame).not.toContain(dead.id);
-
-      // The live-only lists cannot reach it: wrongly marked 18+, it stays
-      // marked no matter how many passes run.
-      const wrong = await seedReport({ sourceId: dead.id, nsfw: true });
-      await Promise.all([flip(adult, true), flip(tame, false)]);
-      const mid = await d
-        .select({ id: reports.id, nsfw: reports.nsfw })
-        .from(reports)
-        .where(eq(reports.id, wrong.id));
-      expect(mid[0]?.nsfw).toBe(true);
-
-      // The full catalogue clears it from the last known flag.
-      await Promise.all([flip(allAdult, true), flip(allTame, false)]);
+      const dead = REMOVED_SOURCES.find((s) => s.rating === 'nsfw')!;
+      const frozen = await seedReport({ sourceId: dead.id, rating: 'safe', nsfw: false });
+      await Promise.all([
+        setRating(allSafe, 'safe'),
+        setRating(allMixed, 'mixed'),
+        setRating(allNsfw, 'nsfw'),
+      ]);
       const after = await d
-        .select({ id: reports.id, nsfw: reports.nsfw })
+        .select({ rating: reports.rating, nsfw: reports.nsfw })
         .from(reports)
-        .where(eq(reports.id, wrong.id));
-      expect(after[0]?.nsfw).toBe(false);
+        .where(eq(reports.id, frozen.id));
+      expect(after[0]).toEqual({ rating: 'nsfw', nsfw: true });
     },
   );
 
-  test('an id in neither partition is untouched even by the full catalogue', async () => {
-    // Not in the catalogue at all — an adopted row whose source was never
-    // matched. Neither list may claim it; that is reconcileNsfw's asymmetry,
-    // unchanged by tombstones.
-    const unflagged = await seedReport({ sourceId: '9200000000000000042' });
-    const flagged = await seedReport({ sourceId: '9200000000000000042', nsfw: true });
+  test.skipIf(!REMOVED_SOURCES.some((s) => s.rating === 'safe'))(
+    'a tombstoned safe id clears a wrongly-set rating through ALL_SOURCES',
+    async () => {
+      const dead = REMOVED_SOURCES.find((s) => s.rating === 'safe')!;
+      const wrong = await seedReport({ sourceId: dead.id, rating: 'nsfw', nsfw: true });
+      await Promise.all([
+        setRating(allSafe, 'safe'),
+        setRating(allMixed, 'mixed'),
+        setRating(allNsfw, 'nsfw'),
+      ]);
+      const after = await d
+        .select({ rating: reports.rating, nsfw: reports.nsfw })
+        .from(reports)
+        .where(eq(reports.id, wrong.id));
+      expect(after[0]).toEqual({ rating: 'safe', nsfw: false });
+    },
+  );
 
-    await Promise.all([flip(allAdult, true), flip(allTame, false)]);
+  test('an id in neither partition is untouched even by ALL_SOURCES', async () => {
+    const unflagged = await seedReport({ sourceId: '9200000000000000042', rating: 'safe', nsfw: false });
+    const mixed = await seedReport({ sourceId: '9200000000000000042', rating: 'mixed', nsfw: true });
+
+    await Promise.all([
+      setRating(allSafe, 'safe'),
+      setRating(allMixed, 'mixed'),
+      setRating(allNsfw, 'nsfw'),
+    ]);
 
     const after = await d
-      .select({ id: reports.id, nsfw: reports.nsfw })
+      .select({ id: reports.id, rating: reports.rating, nsfw: reports.nsfw })
       .from(reports)
-      .where(inIds(reports.id, [unflagged.id, flagged.id]));
-    expect(after.find((r) => r.id === unflagged.id)?.nsfw).toBe(false);
-    expect(after.find((r) => r.id === flagged.id)?.nsfw).toBe(true);
+      .where(inIds(reports.id, [unflagged.id, mixed.id]));
+    expect(after.find((r) => r.id === unflagged.id)).toMatchObject({ rating: 'safe', nsfw: false });
+    expect(after.find((r) => r.id === mixed.id)).toMatchObject({ rating: 'mixed', nsfw: true });
+  });
+});
+
+describe('migration 0011 backfill', () => {
+  test('backfills existing legacy nsfw rows and catalogue sources accurately', async () => {
+    const db = await schemaDb();
+    db.run(`INSERT INTO users (discord_id, username, account_created_at) VALUES ('mig', 'Mig', 0)`);
+    const mixedId = allMixed[0]!;
+    const nsfwId = allNsfw[0]!;
+    const safeId = allSafe[0]!;
+    db.run(
+      `INSERT INTO reports (kind, source_id, lang, nsfw, rating, title, reporter_id, updated_at) VALUES
+        ('bug', '${mixedId}', 'en', 1, 'safe', 'Mixed', 'mig', 111),
+        ('bug', '${nsfwId}', 'en', 0, 'safe', 'Nsfw', 'mig', 222),
+        ('bug', '${safeId}', 'en', 1, 'safe', 'Safe', 'mig', 333),
+        ('request', NULL, 'en', 1, 'safe', 'LegacyReq', 'mig', 444),
+        ('request', NULL, 'en', 0, 'safe', 'SafeReq', 'mig', 555)`,
+    );
+    const sqlText = await Bun.file(new URL('../../drizzle/0011_tranquil_the_hunter.sql', import.meta.url)).text();
+    const updates = sqlText
+      .split('--> statement-breakpoint')
+      .map((stmt) => stmt.trim())
+      .filter((stmt) => stmt.startsWith('UPDATE '));
+    expect(updates).toHaveLength(4);
+    for (const stmt of updates) {
+      db.run(stmt);
+    }
+    const rows = db
+      .query<{ title: string; rating: string; nsfw: number; updated_at: number }, []>(
+        `SELECT title, rating, nsfw, updated_at FROM reports ORDER BY id`,
+      )
+      .all();
+    expect(rows).toEqual([
+      { title: 'Mixed', rating: 'mixed', nsfw: 1, updated_at: 111 },
+      { title: 'Nsfw', rating: 'nsfw', nsfw: 1, updated_at: 222 },
+      { title: 'Safe', rating: 'safe', nsfw: 0, updated_at: 333 },
+      { title: 'LegacyReq', rating: 'nsfw', nsfw: 1, updated_at: 444 },
+      { title: 'SafeReq', rating: 'safe', nsfw: 0, updated_at: 555 },
+    ]);
   });
 });

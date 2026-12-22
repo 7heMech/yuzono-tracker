@@ -1,4 +1,5 @@
 import type { OpenRequest } from './requests';
+import { ratingFromCode, type Rating } from './rating';
 
 /**
  * The open asks, fetched once per page and decoded in one place.
@@ -20,20 +21,17 @@ export interface RequestRow extends OpenRequest {
   url: string;
   text: null;
   votes: number;
-  nsfw: boolean;
+  rating: Rating;
 }
 
-/** A feature request against a source that already exists. */
 export interface FeatureRow extends OpenRequest {
   id: number;
-  /** The catalogue id, or '' on the three imported rows that never matched one. */
   sourceId: string;
   name: string;
   url: null;
-  /** The ask itself, which is the only thing that identifies one of these. */
   text: string;
   votes: number;
-  nsfw: boolean;
+  rating: Rating;
 }
 
 export interface RequestFeed {
@@ -66,22 +64,22 @@ export function loadRequestFeed(): Promise<RequestFeed> {
       return res.json() as Promise<Payload>;
     })
     .then(({ r, f = [] }) => ({
-      requests: r.map(([id, name, host, votes, nsfw]) => ({
+      requests: r.map(([id, name, host, votes, ratingCode]) => ({
         id,
         name,
         url: host,
         text: null,
         votes,
-        nsfw: nsfw === 1,
+        rating: ratingFromCode(ratingCode),
       })),
-      features: f.map(([id, sourceId, name, ask, votes, nsfw]) => ({
+      features: f.map(([id, sourceId, name, ask, votes, ratingCode]) => ({
         id,
         sourceId,
         name,
         url: null,
         text: ask,
         votes,
-        nsfw: nsfw === 1,
+        rating: ratingFromCode(ratingCode),
       })),
     }))
     .catch((err) => {

@@ -7,6 +7,7 @@ import { OPEN_STATUSES, reports } from '../lib/db/schema';
 import { canWriteNow, currentUser } from '../lib/auth';
 import { ensureVote } from '../lib/vote';
 import { getLiveSource, getSource, PICKER_LANGS, PICKER_ROWS } from '../lib/sources';
+import { isLegacyNsfw } from '../lib/rating';
 import { normaliseUrl, problemByKey, problemNeedsDetail, problemNeedsUrl, PROBLEMS } from '../lib/problems';
 import { APP_OTHER, isOutdated, isUnreadableVersion } from '../lib/version';
 import { FILING_COOLDOWN_MESSAGE, overFilingLimit } from '../lib/writes';
@@ -187,7 +188,8 @@ if (Astro.request.method === 'POST') {
         kind: problem.kind,
         sourceId,
         lang: source.lang,
-        nsfw: source.nsfw,
+        rating: source.rating,
+        nsfw: isLegacyNsfw(source.rating),
         stage: problem.stage,
         cause: problem.cause,
         problem: problem.key,

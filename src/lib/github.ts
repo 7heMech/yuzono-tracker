@@ -1,4 +1,5 @@
 import { CAUSES, KINDS, STAGES, STATUSES } from './db/schema';
+import { type Rating } from './rating';
 import { normaliseUrl, problemKeyFor, type ProblemKey } from './problems';
 import { langLabel, getSource, SOURCES, REMOVED_SOURCES } from './sources';
 import { absoluteDate, reportHeadline } from './format';
@@ -337,7 +338,7 @@ export interface Classified {
   proposedUrl: string | null;
   kind: Kind;
   lang: string;
-  nsfw: boolean;
+  rating: Rating;
   stage: Stage | null;
   cause: Cause | null;
   problem: ProblemKey | null;
@@ -353,36 +354,11 @@ export interface Classified {
   why: string;
 }
 
-/**
- * Whether a report is 18+, given the source it matched and the issue's labels.
- *
- * The catalogue owns the answer for a known source, exactly as filing through
- * /new does: the flag comes from the upstream extension index, which is the
- * same signal the apps themselves use to hide a source, and a GitHub label is
- * neither maintained nor authoritative next to it. The label is trusted only
- * when there is no catalogue entry to ask — a request for a site that does not
- * exist yet, or an adopted issue whose source could not be matched.
- *
- * A note on what the flag actually means, because it is coarser than it looks.
- * Upstream sets it on 108 of 310 sources, including Miruro.tv, KissKH, Anikage
- * and Animenosub, which are not adult sites but do carry some adult content.
- * The extension repos are preparing a three-state SAFE / MIXED / NSFW
- * classification in which those land in MIXED, but neither the library nor the
- * apps support it yet, so a boolean is all there is to read. When that lands,
- * this function is the seam: it is the one place that decides, and the column
- * behind it can widen without touching any caller.
- *
- * Exported and shared rather than inlined because two callers have to agree —
- * `classifyIssue` below, and the one-off importer in scripts/import-issues.ts.
- * They disagreed for months: the importer trusted the label unconditionally, so
- * 46 of 174 catalogue-backed rows were stored with the wrong flag and 45 adult
- * sources sat on the default board.
- */
-export function nsfwFor(
-  source: { nsfw: boolean } | undefined | null,
+export function ratingFor(
+  source: { rating: Rating } | undefined | null,
   labels: string[],
-): boolean {
-  return source ? source.nsfw : labels.includes('18+');
+): Rating {
+  return source ? source.rating : labels.includes('18+') ? 'nsfw' : 'safe';
 }
 
 /**
@@ -464,7 +440,7 @@ export function classifyIssue(issue: IssueSnapshot): Classified {
     proposedUrl: kind === 'request' ? sourceLinkFromBody(issue.body) : null,
     kind,
     lang,
-    nsfw: nsfwFor(source, issue.labels),
+    rating: ratingFor(source, issue.labels),
     stage,
     cause,
     problem,
@@ -505,9 +481,7 @@ export interface PromotableReport {
   newUrl?: string | null;
   /** Free-form detail from the report form, prefilled into other-details or feature-description. */
   body?: string | null;
-  /** Whether the reporter marked a request 18+. Mirrored into other-details as `18+/NSFW = yes`. */
-  nsfw?: boolean | null;
-  /** Versions and app for bug/domain reports. */
+  rating?: Rating | null;
   extVersion?: string | null;
   appName?: string | null;
   appVersion?: string | null;
@@ -592,7 +566,12 @@ export function promoteUrl(r: PromotableReport, repo: string, origin: string): s
   };
   const truncate = (s: string) => fitEncoded(s, LIMIT);
   const buildOtherDetails = () => {
-    const nsfwPart = r.nsfw ? '18+/NSFW = yes' : '';
+    const nsfwPart =
+      r.rating === 'nsfw'
+        ? '18+/NSFW = yes'
+        : r.rating === 'mixed'
+          ? '18+/NSFW = mixed'
+          : '';
     let bodyPart = r.body ?? '';
     const sep = '\n\n';
     const encodedBacklink = encodeURIComponent(backlink).length;

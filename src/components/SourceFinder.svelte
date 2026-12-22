@@ -1,7 +1,7 @@
 <script module lang="ts">
-  /** One row of /sources.json, decoded. */
-  type Row = { name: string; path: string; lang: string; nsfw: boolean; extName: string };
-  /** The positional payload /sources.json emits — see src/pages/sources.json.ts. */
+  import { ratingFromCode, type Rating } from '../lib/rating';
+
+  type Row = { name: string; path: string; lang: string; rating: Rating; extName: string };
   type Payload = { l: string[]; s: [string, string, number, number, string?][] };
 
   /**
@@ -19,12 +19,11 @@
         return res.json() as Promise<Payload>;
       })
       .then(({ l, s }) =>
-        s.map(([name, path, lang, nsfw, extName]) => ({
+        s.map(([name, path, lang, ratingCode, extName]) => ({
           name,
           path,
           lang: l[lang] ?? '',
-          nsfw: nsfw === 1,
-          // Absent on the 263 sources whose extension is named after them.
+          rating: ratingFromCode(ratingCode),
           extName: extName ?? name,
         })),
       )
@@ -180,7 +179,8 @@
               <span class="hit-name">{s.name}</span>
               <span class="hit-meta">
                 <span class="lang">{s.lang}</span>
-                {#if s.nsfw}<span class="hit-nsfw">18+</span>{/if}
+                {#if s.rating === 'mixed'}<span class="hit-mixed">Mixed</span>{/if}
+                {#if s.rating === 'nsfw'}<span class="hit-nsfw">NSFW</span>{/if}
               </span>
             </button>
           </li>
@@ -237,6 +237,7 @@
   .hit:hover, .hit.active { background: var(--surface-active); }
   .hit-name { font-size: var(--text-sm); font-weight: var(--weight-medium); }
   .hit-meta { display: flex; align-items: center; gap: var(--space-2); flex: none; }
+  .hit-mixed { font-family: var(--font-data); font-size: var(--text-xs); color: var(--mixed); }
   .hit-nsfw { font-family: var(--font-data); font-size: var(--text-xs); color: var(--dead); }
   .none {
     display: grid;

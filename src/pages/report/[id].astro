@@ -13,6 +13,7 @@ import { isResponse, levelOf, logAction, requireStaff } from '../../lib/staff';
 import { announceFixed } from '../../lib/webhook';
 import { notifyWatchers } from '../../lib/notify';
 import { promoteUrl } from '../../lib/github';
+import { isLegacyNsfw, isRating, RATING_LABELS, RATINGS, type Rating } from '../../lib/rating';
 import { getSource, langLabel, sourcePath } from '../../lib/sources';
 import {
   CAUSE_LABELS,
@@ -37,19 +38,13 @@ const id = Number(Astro.params.id);
    idea why. Rewrite, not redirect, so the bad URL stays visible in the bar. */
 if (!Number.isInteger(id)) return Astro.rewrite('/404');
 
-/* Moderator actions. Authorisation is re-read from D1 here rather than taken
-   from the session, so a revoked moderator loses this immediately instead of
-   when they next sign in.
-
-   One form, two fields: a status button submits `status`, the 18+ button
-   submits `nsfw`, and only the button that was pressed is sent. That keeps a
-   single POST handler behind a single `requireStaff` gate. */
 if (Astro.request.method === 'POST') {
   const gate = await requireStaff(Astro, 'mod');
   if (isResponse(gate)) return gate;
 
   const form = await Astro.request.formData();
   const wanted = String(form.get('status') ?? '');
+  const ratingWanted = form.get('rating');
   const nsfwWanted = form.get('nsfw');
 
   if ((STATUSES as readonly string[]).includes(wanted)) {
@@ -126,19 +121,32 @@ if (Astro.request.method === 'POST') {
     return Astro.redirect(promoteUrl(claimed, repoName(), Astro.url.origin), 303);
   }
 
-  if (nsfwWanted === '0' || nsfwWanted === '1') {
-    const nsfw = nsfwWanted === '1';
-    /* Only on a source request. A report against a catalogue source inherits
-       `nsfw` from the catalogue, so editing it here would be overwritten by
-       the next sync and would disagree with the source page — the same rule
-       as `isRequest` below. */
+  if (ratingWanted !== null && isRating(String(ratingWanted))) {
+    const nextRating = String(ratingWanted) as Rating;
     const [updated] = await db()
       .update(reports)
-      .set({ nsfw, updatedAt: sql`(unixepoch())` })
+      .set({ rating: nextRating, nsfw: isLegacyNsfw(nextRating), updatedAt: sql`(unixepoch())` })
       .where(and(eq(reports.id, id), eq(reports.kind, 'request')))
       .returning({ id: reports.id });
-    if (updated) await logAction(gate.user, 'report.nsfw', String(id), nsfw ? 'on' : 'off');
-    return Astro.redirect(`/report/${id}?saved=${nsfw ? 'nsfw-on' : 'nsfw-off'}`, 303);
+    if (updated) {
+      await logAction(gate.user, 'report.rating', String(id), nextRating);
+      return Astro.redirect(`/report/${id}?saved=rating-${nextRating}`, 303);
+    }
+    return Astro.redirect(`/report/${id}`, 303);
+  }
+
+  if (nsfwWanted === '0' || nsfwWanted === '1') {
+    const nextRating: Rating = nsfwWanted === '1' ? 'nsfw' : 'safe';
+    const [updated] = await db()
+      .update(reports)
+      .set({ rating: nextRating, nsfw: isLegacyNsfw(nextRating), updatedAt: sql`(unixepoch())` })
+      .where(and(eq(reports.id, id), eq(reports.kind, 'request')))
+      .returning({ id: reports.id });
+    if (updated) {
+      await logAction(gate.user, 'report.rating', String(id), nextRating);
+      return Astro.redirect(`/report/${id}?saved=rating-${nextRating}`, 303);
+    }
+    return Astro.redirect(`/report/${id}`, 303);
   }
 
   return Astro.redirect(`/report/${id}`, 303);
@@ -174,18 +182,6 @@ const saved = Astro.url.searchParams.get('saved');
    the GitHub issue can still find it verbatim. */
 const headline = reportHeadline(report);
 
-/* A source request is the only report whose 18+ flag lives on the row: for
-   everything else the catalogue owns it, which is now enforced rather than
-   merely intended — reconcileNsfw in lib/github-sync.ts re-derives it from the
-   catalogue on every sync pass, so an edit here to a catalogue-backed row would
-   genuinely be overwritten. The moderator control below is gated to
-   catalogue-less rows for that reason.
-
-   Keyed on the kind rather than on `proposed_name` being set: three of the
-   imported feature requests carry a proposed_name too (the import could not
-   match their source), and for those the panel offered to re-flag a row whose
-   hint talks about "18+ requests" and a requester who ticked a box that was
-   never on screen. */
 const isRequest = report.kind === 'request';
 
 /* Said in words, and only where the rest of the page would not say it. A
@@ -194,13 +190,7 @@ const isRequest = report.kind === 'request';
    what it is looking at is somebody asking for something. */
 const askKind = report.kind === 'feature' ? KIND_LABELS.feature : null;
 
-/* Whether to warn a visitor, and on whose authority. The catalogue answers for
-   a source that exists; a request has only what the person filing it ticked,
-   which a moderator can correct. Shown to everyone, not just moderators: report
-   links get pasted into Discord and outlive the report, and until now the page
-   they land on said nothing at all — report 126 was about hanime.tv and read
-   like any other. */
-const adult = source ? source.nsfw : report.nsfw;
+const rating: Rating = source ? source.rating : report.rating;
 
 // The repo is configuration, not a constant — a fork points GITHUB_REPO at its
 // own issues rather than sending its visitors to this one.
@@ -221,15 +211,17 @@ Astro.response.headers.set(
   {
     saved && (
       <p class="flash" role="status">
-        {saved === 'nsfw-on'
-          ? 'Marked 18+. It now shows only when 18+ is on.'
-          : saved === 'nsfw-off'
-            ? 'No longer marked 18+.'
-            : saved === 'promote-already'
-              ? report.githubIssue
-                ? 'This one has already been sent to GitHub.'
-                : 'This one was sent to GitHub just now. If no issue came of that, you can try again in half an hour.'
-              : 'Status updated.'}
+        {saved === 'rating-safe' || saved === 'nsfw-off'
+          ? 'Rated Safe.'
+          : saved === 'rating-mixed'
+            ? 'Rated Mixed. It shows by default alongside Safe reports.'
+            : saved === 'rating-nsfw' || saved === 'nsfw-on'
+              ? 'Rated NSFW. It now shows only when NSFW is on.'
+              : saved === 'promote-already'
+                ? report.githubIssue
+                  ? 'This one has already been sent to GitHub.'
+                  : 'This one was sent to GitHub just now. If no issue came of that, you can try again in half an hour.'
+                : 'Status updated.'}
       </p>
     )
   }
@@ -244,16 +236,29 @@ Astro.response.headers.set(
   }
 
   {
-    adult && (
-      <p class="adult">
+    rating === 'mixed' && (
+      <p class="rating-notice mixed">
         {source
           ? source.removed
-            ? 'This source was marked 18+ while it was in the catalogue.'
-            : 'This source is marked 18+ in the extension catalogue.'
-          : 'Whoever asked for this site marked it 18+.'}{' '}
-        <span class="adult-why">
-          Reports on 18+ sources are hidden from the boards unless a visitor asks
-          for them.
+            ? 'This source was rated Mixed while it was in the catalogue.'
+            : 'This source is rated Mixed in the extension catalogue.'
+          : 'This request is rated Mixed.'}{' '}
+        <span class="rating-why">
+          Mixed sources carry some adult content and show by default alongside Safe sources.
+        </span>
+      </p>
+    )
+  }
+  {
+    rating === 'nsfw' && (
+      <p class="rating-notice nsfw">
+        {source
+          ? source.removed
+            ? 'This source was rated NSFW while it was in the catalogue.'
+            : 'This source is rated NSFW in the extension catalogue.'
+          : 'This request is rated NSFW.'}{' '}
+        <span class="rating-why">
+          Reports on NSFW sources are hidden from the boards unless a visitor turns NSFW on.
         </span>
       </p>
     )
@@ -434,16 +439,16 @@ Astro.response.headers.set(
 
           {isRequest && (
             <div class="mod-extra">
-              <p class="mod-label">Audience</p>
+              <p class="mod-label">Content rating</p>
               <div class="mod-row">
-                <button class="btn" type="submit" name="nsfw" value={report.nsfw ? '0' : '1'}>
-                  {report.nsfw ? 'Not 18+ after all' : 'Mark 18+'}
-                </button>
+                {RATINGS.filter((rt) => rt !== report.rating).map((rt) => (
+                  <button class="btn" type="submit" name="rating" value={rt}>
+                    Mark {RATING_LABELS[rt]}
+                  </button>
+                ))}
               </div>
               <p class="mod-hint">
-                {report.nsfw
-                  ? 'Currently hidden unless a visitor turns 18+ on.'
-                  : 'The requester ticked this themselves. 18+ requests are hidden until a visitor asks for them.'}
+                Currently {RATING_LABELS[report.rating]}. Safe and Mixed show by default; NSFW is hidden until a visitor turns it on.
               </p>
             </div>
           )}
@@ -470,7 +475,7 @@ Astro.response.headers.set(
      words in it, not a badge to decode. The removal notice below shares the
      box: same job, telling a visitor something about the source before they
      read the report. */
-  .adult,
+  .rating-notice,
   .removed {
     padding: var(--space-2) var(--space-3);
     margin-block-end: var(--space-5);
@@ -480,7 +485,8 @@ Astro.response.headers.set(
     font-size: var(--text-sm);
     color: var(--text-secondary);
   }
-  .adult-why { color: var(--text-tertiary); }
+  .rating-notice.mixed { border-inline-start-color: var(--mixed); }
+  .rating-why { color: var(--text-tertiary); }
 
   .flash {
     padding: var(--space-3);

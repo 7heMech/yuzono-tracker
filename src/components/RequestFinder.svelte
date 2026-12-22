@@ -123,7 +123,8 @@
     <p class="found-what">
       <b>{twin.name}</b>
       {#if twin.url}<span class="host">{twin.url}</span>{/if}
-      {#if twin.nsfw}<span class="adult">18+</span>{/if}
+      {#if twin.rating === 'mixed'}<span class="rating-mixed">Mixed</span>{/if}
+      {#if twin.rating === 'nsfw'}<span class="rating-nsfw">NSFW</span>{/if}
     </p>
     <p class="found-why">
       {people(twin.votes)} asked for it so far. Add your vote and it moves up the
@@ -148,7 +149,8 @@
           <a class="near-name" href={`/report/${r.id}`}>
             <b>{r.name}</b>
             {#if r.url}<span class="host">{r.url}</span>{/if}
-            {#if r.nsfw}<span class="adult">18+</span>{/if}
+            {#if r.rating === 'mixed'}<span class="rating-mixed">Mixed</span>{/if}
+            {#if r.rating === 'nsfw'}<span class="rating-nsfw">NSFW</span>{/if}
             <span class="near-votes">{people(r.votes)}</span>
           </a>
           <button class="btn" type="submit" name="join" value={r.id} formnovalidate>
@@ -242,8 +244,8 @@
 
   /* The domain, in the data face, because it is a value and not prose. */
   .host { font-family: var(--font-data); color: var(--text-tertiary); overflow-wrap: anywhere; }
-  /* Same red the rest of the site gives it, and it says what it means. */
-  .adult { color: var(--dead); font-weight: var(--weight-medium); font-size: var(--text-xs); }
+  .rating-mixed { color: var(--mixed); font-weight: var(--weight-medium); font-size: var(--text-xs); }
+  .rating-nsfw { color: var(--dead); font-weight: var(--weight-medium); font-size: var(--text-xs); }
 
   /* The name and the host wrap inside their own cell rather than stacking the
      row: four suggestions with a full-width button under each turned the form

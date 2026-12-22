@@ -24,12 +24,13 @@ import {
   langOf,
   matchSource,
   norm,
-  nsfwFor,
+  ratingFor,
   problemOf,
   requestedName,
   stageOf,
 } from '../src/lib/github';
 import { problemKeyFor } from '../src/lib/problems';
+import { isLegacyNsfw } from '../src/lib/rating';
 import { getSource } from '../src/lib/sources';
 
 type Issue = {
@@ -94,12 +95,7 @@ for (const iss of issues) {
   // A regenerated seed that disagreed with the backfilled production rows would
   // not error; it would just dedupe differently.
   const problemKey = problemKeyFor(kind, stage, cause, !!sourceId);
-  // The catalogue decides for a matched source; the label only speaks when
-  // there is nothing to match. This line used to read
-  // `iss.labels.includes('18+')` unconditionally, which is how 46 rows ended up
-  // disagreeing with the catalogue — hanime.tv's issue carried no label, so a
-  // report about an adult source sat on the default board. See nsfwFor.
-  const nsfw = nsfwFor(getSource(sourceId), iss.labels);
+  const rating = ratingFor(getSource(sourceId), iss.labels);
 
   let status: string;
   if (iss.state === 'closed') status = 'fixed';
@@ -125,18 +121,15 @@ for (const iss of issues) {
   stats.votes += votes;
 
   out.push(
-    `INSERT INTO reports (kind, source_id, proposed_name, proposed_url, lang, nsfw, stage, cause, problem, title, status, reporter_id, github_issue, votes, created_at, updated_at, status_changed_at) VALUES (` +
+    `INSERT INTO reports (kind, source_id, proposed_name, proposed_url, lang, nsfw, rating, stage, cause, problem, title, status, reporter_id, github_issue, votes, created_at, updated_at, status_changed_at) VALUES (` +
       [
         esc(kind),
         nul(sourceId ?? null),
-        // Requests have no source; unmatched bugs still need a display name.
         !sourceId ? esc(named.slice(0, 80) || 'Unknown') : 'NULL',
-        // The address the request form asked for, out of the issue body. It
-        // used to be hardcoded NULL here, which is what left every imported
-        // request naming a site it could not identify.
         kind === 'request' ? nul(sourceLinkFromBody(iss.body ?? null)) : 'NULL',
         esc(lang),
-        nsfw ? 1 : 0,
+        isLegacyNsfw(rating) ? 1 : 0,
+        esc(rating),
         nul(stage),
         nul(cause),
         nul(problemKey),
