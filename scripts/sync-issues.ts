@@ -57,6 +57,7 @@ type ApiIssue = {
   created_at: string;
   updated_at: string;
   reactions?: Record<string, number>;
+  user?: { login?: string } | null;
   pull_request?: unknown;
 };
 
@@ -92,6 +93,7 @@ for (let page = 1; page <= 20; page++) {
       createdAt: unix(iss.created_at),
       updatedAt: unix(iss.updated_at),
       reactions: iss.reactions?.['+1'] ?? 0,
+      author: iss.user?.login ?? null,
     });
   }
   if (batch.length < 100) break;

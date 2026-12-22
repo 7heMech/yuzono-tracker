@@ -58,6 +58,7 @@ export const POST: APIRoute = async (ctx) => {
       created_at: string;
       updated_at: string;
       reactions?: Record<string, number>;
+      user?: { login?: string } | null;
       pull_request?: unknown;
     };
   };
@@ -92,6 +93,7 @@ export const POST: APIRoute = async (ctx) => {
     createdAt: unix(issue.created_at),
     updatedAt: unix(issue.updated_at),
     reactions: issue.reactions?.['+1'] ?? 0,
+    author: issue.user?.login ?? null,
   };
 
   const result = await syncIssues([snapshot], { origin: ctx.url.origin });

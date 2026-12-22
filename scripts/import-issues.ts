@@ -19,6 +19,7 @@
 import {
   causeOf,
   headOf,
+  isIgnoredIssue,
   kindOf,
   sourceLinkFromBody,
   langOf,
@@ -49,6 +50,7 @@ type Issue = {
    * the addresses.
    */
   body?: string | null;
+  author?: string | null;
 };
 
 const file = process.argv[2];
@@ -77,6 +79,7 @@ const stats = { matched: 0, unmatched: 0, byKind: {} as Record<string, number>, 
 const seenOpen = new Set<string>();
 
 for (const iss of issues) {
+  if (isIgnoredIssue({ labels: iss.labels, author: iss.author ?? null })) continue;
   const kind = kindOf(iss.labels);
   const sourceId = kind === 'request' ? undefined : matchSource(iss.title);
   const lang = langOf(iss.title, sourceId);

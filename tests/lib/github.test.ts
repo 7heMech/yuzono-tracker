@@ -1,9 +1,13 @@
 import { describe, expect, test } from 'bun:test';
 import {
+  causeOf,
   classifyIssue,
   closedStatusFor,
+  isIgnoredIssue,
   isMismatch,
+  langOf,
   matchSourceHow,
+  problemOf,
   ratingFor,
   promoteTitle,
   promoteUrl,
@@ -12,6 +16,7 @@ import {
   sign,
   sourceLinkFromBody,
   signatureHex,
+  stageOf,
   transitionFor,
   verifySignature,
   type IssueSnapshot,
@@ -744,4 +749,171 @@ describe('tombstoned sources', () => {
       expect(ratingFor(dead, [])).toBe(dead.rating);
     },
   );
+});
+
+describe('isIgnoredIssue', () => {
+  test('ignores dependency and workflow bot labels and authors', () => {
+    expect(isIgnoredIssue({ labels: ['dependencies'], author: 'octocat' })).toBe(true);
+    expect(isIgnoredIssue({ labels: ['github_actions'], author: 'octocat' })).toBe(true);
+    expect(isIgnoredIssue({ labels: [], author: 'renovate[bot]' })).toBe(true);
+    expect(isIgnoredIssue({ labels: [], author: 'dependabot[bot]' })).toBe(true);
+    expect(isIgnoredIssue({ labels: [], author: 'github-actions[bot]' })).toBe(true);
+    expect(isIgnoredIssue({ labels: ['Bug'], author: 'octocat' })).toBe(false);
+    expect(isIgnoredIssue({ labels: [], author: null })).toBe(false);
+  });
+});
+
+describe('non-Latin, accent, and multi-language matching', () => {
+  test('matches non-Latin sources by package tail, slug, and native name', () => {
+    const xiaoxintv = matchSourceHow('Xiaoxintv [ZH]: Missing Thumbnails');
+    expect(xiaoxintv).toEqual({ sourceId: '7859804793032054884', how: 'exact' });
+
+    const iyf = matchSourceHow('IYF [ZH]: Domain Changed');
+    expect(iyf).toEqual({ sourceId: '3164438094592800620', how: 'exact' });
+
+    const native = matchSourceHow('小宝影院 [ZH]: broken');
+    expect(native).toEqual({ sourceId: '7859804793032054884', how: 'exact' });
+
+    const turk = matchSourceHow('Turk Anime TV [TR]: broken');
+    expect(turk.how).toBe('exact');
+    expect(getSource(turk.sourceId)?.name).toBe('Türk Anime TV');
+  });
+
+  test('picks the matching language for multi-language sources', () => {
+    const rouZh = matchSourceHow('RouVideo [ZH]: broken');
+    const rouEn = matchSourceHow('RouVideo [EN]: broken');
+    expect(rouZh).toEqual({ sourceId: '6055459097979921364', how: 'exact' });
+    expect(rouEn).toEqual({ sourceId: '1757861758959207324', how: 'exact' });
+
+    const supJa = matchSourceHow('SupJav [JA]: broken');
+    const supEn = matchSourceHow('SupJav [EN]: broken');
+    expect(supJa.how).toBe('exact');
+    expect(supEn.how).toBe('exact');
+    expect(getSource(supJa.sourceId)?.lang).toBe('ja');
+    expect(getSource(supEn.sourceId)?.lang).toBe('en');
+  });
+});
+
+describe('title parsing with colons, parens, and missing separators', () => {
+  test('preserves colons inside source names and supports missing separator after lang tag', () => {
+    const reAnime = matchSourceHow("Re:ANIME [EN]: Video won't play");
+    expect(reAnime).toEqual({ sourceId: '7105156973687362431', how: 'exact' });
+    expect(problemOf("Re:ANIME [EN]: Video won't play")).toBe("Video won't play");
+
+    const samato = matchSourceHow("Samato's Den: Videos [ES]: No videos");
+    expect(samato).toEqual({ sourceId: '9061916959875958361', how: 'exact' });
+    expect(problemOf("Samato's Den: Videos [ES]: No videos")).toBe('No videos');
+
+    const tightColon = matchSourceHow('AnimeFire:broken');
+    expect(tightColon.how).toBe('exact');
+    expect(getSource(tightColon.sourceId)?.name).toBe('Anime Fire');
+
+    const noColon = matchSourceHow('Kuramanime [ID] No Available Video');
+    expect(noColon.how).toBe('exact');
+    expect(getSource(noColon.sourceId)?.name).toBe('Kuramanime');
+    expect(problemOf('Kuramanime [ID] No Available Video')).toBe('No Available Video');
+
+    const parenLang = matchSourceHow('Jutsu tv (ru) new player');
+    expect(parenLang.how).toBe('exact');
+    expect(getSource(parenLang.sourceId)?.name).toBe('Jutsu TV');
+    expect(langOf('Jutsu tv (ru) new player', parenLang.sourceId)).toBe('ru');
+    expect(problemOf('Jutsu tv (ru) new player')).toBe('New player');
+
+    const spacedColon = classifyIssue(
+      issue({ title: 'Anime-Stream [DE] : Browsing broken', labels: ['Bug'] }),
+    );
+    expect(spacedColon.how).toBe('exact');
+    expect(spacedColon.title).toBe('Browsing broken');
+    expect(spacedColon.stage).toBe('browse');
+    expect(spacedColon.problem).toBe('no-browse');
+    expect(spacedColon.confident).toBe(true);
+  });
+});
+
+describe('causeOf and stageOf refinements', () => {
+  test('maps geo, cloudflare, browsing, listings, accented episodios, and cant play', () => {
+    const geo = classifyIssue(
+      issue({
+        title: 'SmartAnimes [PT]: Cover images are not shown',
+        labels: ['Bug', 'Geo-blocked'],
+      }),
+    );
+    expect(geo.cause).toBe('geo');
+    expect(geo.stage).toBe('browse');
+    expect(geo.problem).toBe('blocked');
+    expect(geo.confident).toBe(true);
+
+    expect(stageOf('Access denied', 'cloudflare')).toBe('browse');
+    expect(stageOf('StackOverflowError on all listings', 'other')).toBe('browse');
+    expect(stageOf('Nenhum Episódio Encontrado', 'other')).toBe('episodes');
+    expect(causeOf([], "Can't Play")).toBe('extractor');
+    expect(stageOf("Can't Play", causeOf([], "Can't Play"))).toBe('video');
+  });
+});
+
+describe('sourceLinkFromBody punctuation stripping', () => {
+  test('strips quotes and angle brackets around URLs', () => {
+    expect(sourceLinkFromBody('### Source link\n\n"https://kawaii-anime.com"\n')).toBe(
+      'https://kawaii-anime.com',
+    );
+    expect(sourceLinkFromBody('### Source link\n\n<https://example.com/>\n')).toBe(
+      'https://example.com',
+    );
+  });
+});
+
+describe('request, feature, and meta classification confidence', () => {
+  test('scores source requests, feature requests, and meta requests accurately', () => {
+    const goodReq = classifyIssue(
+      issue({
+        title: 'Add PirateXplay',
+        labels: ['Source request'],
+        body: '### Source link\n\nhttps://piratexplay.cc\n',
+      }),
+    );
+    expect(goodReq.kind).toBe('request');
+    expect(goodReq.confident).toBe(true);
+    expect(goodReq.proposedUrl).toBe('https://piratexplay.cc');
+    expect(goodReq.why).toBe('Source request for "PirateXplay" with site link.');
+
+    const noLinkReq = classifyIssue(
+      issue({
+        title: 'MovieBox [Multi]: Source Request',
+        labels: ['Source request'],
+        body: '### Source link\n\nmentioned below\n',
+      }),
+    );
+    expect(noLinkReq.confident).toBe(false);
+    expect(noLinkReq.why).toBe('Source request for "MovieBox", with no site link in the issue body.');
+
+    const genericReq = classifyIssue(
+      issue({
+        title: 'Source request',
+        labels: ['Source request'],
+        body: '### Source link\n\nhttps://example.com\n',
+      }),
+    );
+    expect(genericReq.confident).toBe(false);
+    expect(genericReq.why).toBe('Source request title does not name a specific site.');
+
+    const goodFeature = classifyIssue(
+      issue({
+        title: 'AniDB [EN]: Add subtitle toggle',
+        labels: ['Feature request'],
+      }),
+    );
+    expect(goodFeature.kind).toBe('feature');
+    expect(goodFeature.confident).toBe(true);
+    expect(goodFeature.why).toBe('Feature request for AniDB.');
+
+    const meta = classifyIssue(
+      issue({
+        title: 'Improve docs',
+        labels: ['Meta request'],
+      }),
+    );
+    expect(meta.kind).toBe('meta');
+    expect(meta.confident).toBe(false);
+    expect(meta.why).toBe('Meta request awaiting moderator review.');
+  });
 });

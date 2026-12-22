@@ -1,7 +1,7 @@
 import { CAUSES, KINDS, STAGES, STATUSES } from './db/schema';
 import { type Rating } from './rating';
 import { normaliseUrl, problemKeyFor, type ProblemKey } from './problems';
-import { langLabel, getSource, SOURCES, REMOVED_SOURCES } from './sources';
+import { langLabel, getSource, SOURCES, REMOVED_SOURCES, type Source } from './sources';
 import { absoluteDate, reportHeadline } from './format';
 
 /**
@@ -44,6 +44,15 @@ export interface IssueSnapshot {
   updatedAt: number;
   /** 👍 count, used to seed votes on adoption as the original import did. */
   reactions: number;
+  author?: string | null;
+}
+
+const IGNORED_LABELS = new Set(['dependencies', 'github_actions']);
+const IGNORED_AUTHORS = new Set(['renovate[bot]', 'dependabot[bot]', 'github-actions[bot]']);
+
+export function isIgnoredIssue(issue: Pick<IssueSnapshot, 'labels' | 'author'>): boolean {
+  if (issue.author && IGNORED_AUTHORS.has(issue.author.toLowerCase())) return true;
+  return issue.labels.some((l) => IGNORED_LABELS.has(l.toLowerCase()));
 }
 
 /* --- signatures ----------------------------------------------------------- */
@@ -174,12 +183,41 @@ export const isMismatch = (trackerStatus: Status, current: IssueState) =>
  * second copy in the Worker would drift from the seed and dedupe differently.
  */
 
-export const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+export const norm = (s: string) =>
+  s
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]/gu, '');
 
-/** Titles follow `Name [LANG]: problem`, so the head is before `[` or `:`. */
+const LANG_TAG: Record<string, string> = {
+  en: 'en', es: 'es', pt: 'pt-BR', 'pt-br': 'pt-BR', fr: 'fr', ar: 'ar',
+  id: 'id', it: 'it', ita: 'it', de: 'de', ru: 'ru', vi: 'vi', zh: 'zh',
+  tr: 'tr', pl: 'pl', hi: 'hi', ko: 'ko', ja: 'ja', sr: 'sr', uk: 'uk',
+  multi: 'all', all: 'all',
+};
+
+export function explicitLangOf(title: string): string | null {
+  const bracket = title.match(/\[([A-Za-z-]{2,6})\]/)?.[1]?.toLowerCase();
+  if (bracket && LANG_TAG[bracket]) return LANG_TAG[bracket];
+  for (const m of title.matchAll(/\(([A-Za-z-]{2,6})\)/g)) {
+    const tag = m[1].toLowerCase();
+    if (LANG_TAG[tag]) return LANG_TAG[tag];
+  }
+  return null;
+}
+
 export function headOf(title: string) {
-  const cut = title.search(/[[:(]/);
-  return (cut === -1 ? title : title.slice(0, cut)).trim();
+  const bracket = title.search(/\s*\[[A-Za-z-]{2,6}\]/);
+  if (bracket !== -1) return title.slice(0, bracket).trim();
+  for (const m of title.matchAll(/\s*\(([A-Za-z-]{2,6})\)/g)) {
+    if (LANG_TAG[m[1].toLowerCase()]) return title.slice(0, m.index).trim();
+  }
+  const sep = title.search(/:\s|:$|\s+[-–]\s+/);
+  if (sep !== -1) return title.slice(0, sep).trim();
+  const paren = title.indexOf('(');
+  if (paren !== -1) return title.slice(0, paren).trim();
+  return title.trim();
 }
 
 /* The three shapes a request title takes around the name of the site.
@@ -228,36 +266,78 @@ export function requestedName(head: string): string | null {
   return v === head.trim().replace(/\s+/g, ' ') ? null : v;
 }
 
+export function isGenericRequestName(name: string): boolean {
+  let v = name.trim().replace(/\s+/g, ' ');
+  v = v.replace(FILLER, '');
+  v = v.replace(ASK, '');
+  v = v.replace(FILLER, '');
+  v = v.replace(THANKS, '');
+  v = v.replace(/^[\s:,\-–]+|[\s:,\-–]+$/g, '');
+  return norm(v).length < 2 || norm(name) === 'unknown';
+}
+
+const hasLatinOrDigit = (s: string) => /[a-z0-9]/i.test(s);
+
 const nameIndex = (() => {
-  const index = new Map<string, string>();
-  // Live first: `if (!index.has(k))` means iteration order decides the winner
-  // on a name tie, and catalogue order says nothing about liveness. A source
-  // delisted and re-added under a fresh id must not let its tombstone claim
-  // the match.
-  for (const s of [...SOURCES, ...REMOVED_SOURCES]) {
-    const k = norm(s.name);
-    if (!index.has(k)) index.set(k, s.id);
+  const index = new Map<string, Source[]>();
+  const add = (k: string, s: Source) => {
+    if (!k) return;
+    const existing = index.get(k);
+    if (!existing) {
+      index.set(k, [s]);
+    } else if (!existing.some((x) => x.id === s.id)) {
+      existing.push(s);
+    }
+  };
+  const ordered = [...SOURCES, ...REMOVED_SOURCES];
+  for (const s of ordered) {
+    add(norm(s.name), s);
+  }
+  for (const s of ordered) {
+    if (hasLatinOrDigit(s.name)) continue;
+    const pkgTail = norm(s.extPkg.split('.').pop() ?? '');
+    if (pkgTail) {
+      const existing = index.get(pkgTail);
+      if (!existing || existing.every((x) => !hasLatinOrDigit(x.name))) {
+        add(pkgTail, s);
+      }
+    }
+    const slugKey = norm(s.slug);
+    if (slugKey && !index.has(slugKey)) {
+      add(slugKey, s);
+    }
   }
   return index;
 })();
 
 export type MatchHow = 'exact' | 'prefix' | 'none';
 
-/**
- * How confidently a title names a catalogue source. The distinction is the
- * whole point: an exact normalised hit is safe to act on unattended, while the
- * prefix fallback — which exists because titles carry TLDs and suffixes
- * ("Miruro.tv", "AnimeWorld India") — guesses often enough that it belongs in
- * front of a moderator instead.
- */
 export function matchSourceHow(title: string): { sourceId?: string; how: MatchHow } {
-  const head = norm(headOf(title));
+  if (title.trimStart().startsWith(':')) return { how: 'none' };
+  const lang = explicitLangOf(title);
+  const pickCandidate = (candidates: Source[]) =>
+    (lang ? (candidates.find((s) => s.lang === lang) ?? candidates[0]) : candidates[0]).id;
+
+  const rawHead = headOf(title);
+  const heads = [rawHead];
+  const noParen = rawHead.replace(/\s*\([^)]*\)\s*$/, '').trim();
+  if (noParen && noParen !== rawHead) heads.push(noParen);
+  const colonIdx = rawHead.indexOf(':');
+  if (colonIdx !== -1) {
+    const beforeColon = rawHead.slice(0, colonIdx).trim();
+    if (beforeColon && beforeColon !== rawHead) heads.push(beforeColon);
+  }
+  for (const h of heads) {
+    const k = norm(h);
+    if (!k) continue;
+    const exact = nameIndex.get(k);
+    if (exact) return { sourceId: pickCandidate(exact), how: 'exact' };
+  }
+  const head = norm(rawHead);
   if (!head) return { how: 'none' };
-  const exact = nameIndex.get(head);
-  if (exact) return { sourceId: exact, how: 'exact' };
-  for (const [k, id] of nameIndex) {
+  for (const [k, cands] of nameIndex) {
     if (k.length >= 4 && (head.startsWith(k) || k.startsWith(head))) {
-      return { sourceId: id, how: 'prefix' };
+      return { sourceId: pickCandidate(cands), how: 'prefix' };
     }
   }
   return { how: 'none' };
@@ -266,16 +346,9 @@ export function matchSourceHow(title: string): { sourceId?: string; how: MatchHo
 /** Kept for the importer, which only ever wanted the id. */
 export const matchSource = (title: string) => matchSourceHow(title).sourceId;
 
-const LANG_TAG: Record<string, string> = {
-  en: 'en', es: 'es', pt: 'pt-BR', 'pt-br': 'pt-BR', fr: 'fr', ar: 'ar',
-  id: 'id', it: 'it', ita: 'it', de: 'de', ru: 'ru', vi: 'vi', zh: 'zh',
-  tr: 'tr', pl: 'pl', hi: 'hi', ko: 'ko', ja: 'ja', sr: 'sr', uk: 'uk',
-  multi: 'all', all: 'all',
-};
-
 export function langOf(title: string, sourceId?: string) {
-  const tag = title.match(/\[([A-Za-z-]{2,6})\]/)?.[1]?.toLowerCase();
-  if (tag && LANG_TAG[tag]) return LANG_TAG[tag];
+  const tag = explicitLangOf(title);
+  if (tag) return tag;
   if (sourceId) return getSource(sourceId)?.lang ?? 'all';
   return 'all';
 }
@@ -301,7 +374,7 @@ export function causeOf(l: string[], problemText: string): Cause {
   if (l.includes('Domain changed')) return 'domain';
   if (l.includes('Source is down')) return 'down';
   const t = problemText.toLowerCase();
-  if (/video|playback|black screen|ffmpeg|server|player|not loading|no stream/.test(t)) return 'extractor';
+  if (/video|playback|black screen|ffmpeg|server|player|not loading|no stream|can'?t play|won'?t play/.test(t)) return 'extractor';
   if (/domain|url change|moved|new (site|url)/.test(t)) return 'domain';
   if (/redesign|switched to|2\.0|new version|site chang/.test(t)) return 'redesign';
   if (/cloudflare|\bcf\b|captcha|challenge/.test(t)) return 'cloudflare';
@@ -310,22 +383,31 @@ export function causeOf(l: string[], problemText: string): Cause {
   return 'other';
 }
 
-/** Reads the problem text only, for the same reason as causeOf. */
 export function stageOf(problemText: string, cause: Cause): Stage | null {
   const t = problemText.toLowerCase();
-  if (/search|latest|popular|\btab\b|browse|filter|library|results?/.test(t)) return 'browse';
-  if (/episode|chapter|eplist|season/.test(t)) return 'episodes';
+  if (/search|latest|popular|\btab\b|brows(?:e|ing)|filter|library|results?|listings?/.test(t)) return 'browse';
+  if (/epis[oó]d|chapter|eplist|season/.test(t)) return 'episodes';
   if (/video|black screen|ffmpeg|server|download|stream|player|playback|subtitle/.test(t)) return 'video';
-  // A redesign or a moved domain breaks at the first hop.
-  if (cause === 'redesign' || cause === 'domain' || cause === 'down') return 'browse';
+  if (cause === 'redesign' || cause === 'domain' || cause === 'down' || cause === 'cloudflare' || cause === 'geo') return 'browse';
   if (cause === 'extractor') return 'video';
   return null;
 }
 
-/** Strip the `Name [LANG]:` prefix so the title column holds the problem. */
 export function problemOf(title: string) {
-  const m = title.match(/^[^[:(]{1,48}(?:\[[^\]]+\])?\s*[:\-–]\s*(.+)$/);
-  const rest = (m?.[1] ?? title).trim();
+  let rest = title;
+  const bracket = title.match(/^.+?\[[A-Za-z-]{2,6}\]\s*(?:[:\-–]\s*)?(.+)$/);
+  if (bracket) {
+    rest = bracket[1];
+  } else {
+    const paren = title.match(/^.+?\(([A-Za-z-]{2,6})\)\s*(?:[:\-–]\s*)?(.+)$/);
+    if (paren && LANG_TAG[paren[1].toLowerCase()]) {
+      rest = paren[2];
+    } else {
+      const sep = title.match(/^.{1,48}?(?::\s+|\s+[-–]\s+)(.+)$/);
+      if (sep) rest = sep[1];
+    }
+  }
+  rest = rest.trim();
   return (rest.charAt(0).toUpperCase() + rest.slice(1)).slice(0, 160);
 }
 
@@ -388,7 +470,8 @@ export function sourceLinkFromBody(body: string | null): string | null {
     // People paste a bare URL, but a markdown link happens often enough to be
     // worth the one regex — the target, not the words wrapped around it.
     const md = /\((https?:\/\/[^)\s]+)\)/.exec(line);
-    return normaliseUrl(md ? md[1] : line.split(/\s+/)[0]);
+    const tok = (md ? md[1] : line.split(/\s+/)[0]).replace(/^["'`<(\[]+|["'`>)\],.;]+$/g, '');
+    return normaliseUrl(tok);
   }
   return null;
 }
@@ -412,32 +495,48 @@ export function classifyIssue(issue: IssueSnapshot): Classified {
   const problem = problemKeyFor(kind, stage, cause, !!sourceId);
   const source = sourceId ? getSource(sourceId) : undefined;
 
+  const proposedName = sourceId ? null : named.slice(0, 80) || 'Unknown';
+  const proposedUrl = kind === 'request' ? sourceLinkFromBody(issue.body) : null;
   const cleanProblem = problem !== null && problem !== 'other';
-  const confident = m.how === 'exact' && cleanProblem;
-  // A tombstoned match is a live trap for the auto-adoption path: confident,
-  // yet pointing at a source nobody can file against any more. /review needs
-  // to see why.
+  const confident =
+    kind === 'request'
+      ? proposedUrl !== null && !isGenericRequestName(proposedName ?? '')
+      : kind === 'feature'
+        ? m.how === 'exact' && sourceId !== null && title.trim().length >= 3
+        : kind === 'meta' || kind === 'removal'
+          ? false
+          : m.how === 'exact' && cleanProblem;
   const goneNote = source?.removed
     ? ` That source was removed from the catalogue on ${absoluteDate(source.removed)}.`
     : '';
   const why =
-    m.how === 'none'
-      ? `No catalogue source matches "${headOf(issue.title) || issue.title}".`
-      : m.how === 'prefix'
-        ? `Matched ${source?.name ?? 'a source'} by name prefix, not exactly.${goneNote}`
-        : cleanProblem
-          ? `Matched ${source?.name ?? 'a source'} exactly.${goneNote}`
-          : `Matched ${source?.name ?? 'a source'} exactly, but the problem is unclear from the labels.${goneNote}`;
+    kind === 'request'
+      ? confident
+        ? `Source request for "${proposedName}" with site link.`
+        : !proposedUrl
+          ? `Source request for "${proposedName}", with no site link in the issue body.`
+          : 'Source request title does not name a specific site.'
+      : kind === 'feature'
+        ? m.how === 'exact'
+          ? `Feature request for ${source?.name ?? 'a source'}.${goneNote}`
+          : m.how === 'none'
+            ? `No catalogue source matches "${headOf(issue.title) || issue.title}".`
+            : `Matched ${source?.name ?? 'a source'} by name prefix, not exactly.${goneNote}`
+        : kind === 'meta' || kind === 'removal'
+          ? 'Meta request awaiting moderator review.'
+          : m.how === 'none'
+            ? `No catalogue source matches "${headOf(issue.title) || issue.title}".`
+            : m.how === 'prefix'
+              ? `Matched ${source?.name ?? 'a source'} by name prefix, not exactly.${goneNote}`
+              : cleanProblem
+                ? `Matched ${source?.name ?? 'a source'} exactly.${goneNote}`
+                : `Matched ${source?.name ?? 'a source'} exactly, but the problem is unclear from the labels.${goneNote}`;
 
   return {
     how: m.how,
     sourceId,
-    proposedName: sourceId ? null : named.slice(0, 80) || 'Unknown',
-    /* Requests only, deliberately: `proposed_url` carries the request dedupe
-       index, so putting a link from a bug report's body in it would make that
-       report collide with an unrelated source request. A domain change has
-       `new_url` for the same reason. */
-    proposedUrl: kind === 'request' ? sourceLinkFromBody(issue.body) : null,
+    proposedName,
+    proposedUrl,
     kind,
     lang,
     rating: ratingFor(source, issue.labels),
