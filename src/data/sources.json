@@ -2941,6 +2941,17 @@
     "rating": "safe"
   },
   {
+    "id": "1400058236067941198",
+    "name": "Lunar",
+    "lang": "en",
+    "baseUrl": "https://lunarx.cz",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.en.lunar",
+    "extName": "Lunar",
+    "extVersion": "16.1",
+    "extVersionCode": 1,
+    "rating": "safe"
+  },
+  {
     "id": "4419717598017841435",
     "name": "Mapple",
     "lang": "en",
