@@ -253,8 +253,8 @@
     "baseUrl": "https://animee4up.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ar.anime4up",
     "extName": "Anime4up",
-    "extVersion": "16.87",
-    "extVersionCode": 87,
+    "extVersion": "16.88",
+    "extVersionCode": 88,
     "rating": "safe"
   },
   {
@@ -457,8 +457,8 @@
     "baseUrl": "https://animelek.me",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ar.animelek",
     "extName": "AnimeLek",
-    "extVersion": "16.44",
-    "extVersionCode": 44,
+    "extVersion": "16.45",
+    "extVersionCode": 45,
     "rating": "safe"
   },
   {
@@ -591,8 +591,8 @@
     "baseUrl": "https://jet.animerco.org",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ar.animerco",
     "extName": "Animerco",
-    "extVersion": "16.68",
-    "extVersionCode": 68,
+    "extVersion": "16.69",
+    "extVersionCode": 69,
     "rating": "safe"
   },
   {
@@ -1777,8 +1777,8 @@
     "baseUrl": "https://www.az-animex.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.azanimex",
     "extName": "az-animex",
-    "extVersion": "16.6",
-    "extVersionCode": 6,
+    "extVersion": "16.7",
+    "extVersionCode": 7,
     "rating": "safe"
   },
   {
@@ -2479,8 +2479,8 @@
     "baseUrl": "https://hentaila.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.hentaila",
     "extName": "Hentaila",
-    "extVersion": "16.56",
-    "extVersionCode": 56,
+    "extVersion": "16.57",
+    "extVersionCode": 57,
     "rating": "nsfw"
   },
   {
@@ -2715,8 +2715,8 @@
     "baseUrl": "https://jkanime.net",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.jkanime",
     "extName": "Jkanime",
-    "extVersion": "16.61",
-    "extVersionCode": 61,
+    "extVersion": "16.62",
+    "extVersionCode": 62,
     "rating": "safe"
   },
   {
@@ -2903,8 +2903,8 @@
     "baseUrl": "https://legionanime.club/api",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.legionanime",
     "extName": "LegionAnime",
-    "extVersion": "16.57",
-    "extVersionCode": 57,
+    "extVersion": "16.58",
+    "extVersionCode": 58,
     "rating": "safe"
   },
   {
@@ -4532,11 +4532,11 @@
     "id": "8940958730943730988",
     "name": "WIT ANIME",
     "lang": "ar",
-    "baseUrl": "https://www.witanime.net",
+    "baseUrl": "https://witanime.site",
     "extPkg": "eu.kanade.tachiyomi.animeextension.ar.witanime",
     "extName": "WIT ANIME",
-    "extVersion": "16.71",
-    "extVersionCode": 71,
+    "extVersion": "16.72",
+    "extVersionCode": 72,
     "rating": "safe"
   },
   {
