@@ -963,6 +963,17 @@
     "rating": "safe"
   },
   {
+    "id": "164516129791591247",
+    "name": "Animex",
+    "lang": "en",
+    "baseUrl": "https://animex.one",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.en.animex",
+    "extName": "Animex",
+    "extVersion": "16.1",
+    "extVersionCode": 1,
+    "rating": "safe"
+  },
+  {
     "id": "4620219025406449669",
     "name": "AnimeXin",
     "lang": "all",
@@ -1826,6 +1837,17 @@
     "rating": "nsfw"
   },
   {
+    "id": "2505380552862183475",
+    "name": "Castle TV",
+    "lang": "all",
+    "baseUrl": "https://api.hlowb.com",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.all.castletv",
+    "extName": "Castle TV",
+    "extVersion": "16.1",
+    "extVersionCode": 1,
+    "rating": "mixed"
+  },
+  {
     "id": "4754747369317005541",
     "name": "Chikianimation",
     "lang": "en",
@@ -2513,8 +2535,8 @@
     "baseUrl": "https://hexa.su",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.hexawatch",
     "extName": "HexaWatch",
-    "extVersion": "16.11",
-    "extVersionCode": 11,
+    "extVersion": "16.12",
+    "extVersionCode": 12,
     "rating": "mixed"
   },
   {
@@ -3515,6 +3537,17 @@
     "extVersionCode": 28,
     "rating": "safe",
     "removed": "2026-12-10"
+  },
+  {
+    "id": "2876617969688770665",
+    "name": "Nepu",
+    "lang": "en",
+    "baseUrl": "https://nepu.io",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.en.nepu",
+    "extName": "Nepu",
+    "extVersion": "16.1",
+    "extVersionCode": 1,
+    "rating": "safe"
   },
   {
     "id": "3283448669051288826",
