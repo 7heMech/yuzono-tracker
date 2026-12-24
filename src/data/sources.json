@@ -89,6 +89,17 @@
     "rating": "mixed"
   },
   {
+    "id": "5664336936615709295",
+    "name": "Anigato",
+    "lang": "en",
+    "baseUrl": "https://anigato.lol",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.en.anigato",
+    "extName": "Anigato",
+    "extVersion": "16.1",
+    "extVersionCode": 1,
+    "rating": "safe"
+  },
+  {
     "id": "3771329310132042509",
     "name": "AniHQ",
     "lang": "en",
@@ -3659,6 +3670,17 @@
     "extVersion": "16.32",
     "extVersionCode": 32,
     "rating": "safe"
+  },
+  {
+    "id": "4648047320965787791",
+    "name": "OneTouch TV",
+    "lang": "en",
+    "baseUrl": "https://onetouchtv.xyz",
+    "extPkg": "eu.kanade.tachiyomi.animeextension.en.onetouchtv",
+    "extName": "OneTouch TV",
+    "extVersion": "16.1",
+    "extVersionCode": 1,
+    "rating": "mixed"
   },
   {
     "id": "2573103800968432770",
