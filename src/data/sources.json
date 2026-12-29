@@ -95,8 +95,8 @@
     "baseUrl": "https://anigato.lol",
     "extPkg": "eu.kanade.tachiyomi.animeextension.en.anigato",
     "extName": "Anigato",
-    "extVersion": "16.2",
-    "extVersionCode": 2,
+    "extVersion": "16.3",
+    "extVersionCode": 3,
     "rating": "safe"
   },
   {
@@ -1869,8 +1869,8 @@
     "baseUrl": "https://api.hlowb.com",
     "extPkg": "eu.kanade.tachiyomi.animeextension.all.castletv",
     "extName": "Castle TV",
-    "extVersion": "16.2",
-    "extVersionCode": 2,
+    "extVersion": "16.3",
+    "extVersionCode": 3,
     "rating": "mixed"
   },
   {
@@ -2741,8 +2741,8 @@
     "baseUrl": "https://jkanime.net",
     "extPkg": "eu.kanade.tachiyomi.animeextension.es.jkanime",
     "extName": "Jkanime",
-    "extVersion": "16.63",
-    "extVersionCode": 63,
+    "extVersion": "16.64",
+    "extVersionCode": 64,
     "rating": "safe"
   },
   {
